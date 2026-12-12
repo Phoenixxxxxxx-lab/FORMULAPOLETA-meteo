@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.4';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.5';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -244,7 +244,7 @@ FP.chrome = (opts={})=>{FP.metaTheme();
     e.preventDefault();root.classList.add('fp-leave');setTimeout(()=>{location.href=u.href},380);
   });
   FP.reveal(document);
-  FP.news();
+  FP.news();FP.cookie();
 };
 
 /* ---------- видео-предисловие ----------
@@ -299,7 +299,7 @@ FP.LEGAL = `
 <h3><span>04</span>Наименования воздушных судов и оборудования</h3>
 <p>Наименования DA&nbsp;40&nbsp;NG, Garmin G1000 и SSJ&nbsp;100 используются только для обозначения типа воздушного судна или оборудования; соответствующие обозначения принадлежат их правообладателям. Тренажёр не связан с Diamond Aircraft Industries, Garmin и разработчиками SSJ&nbsp;100 и не одобрен ими. Изображения приборов – собственная упрощённая реконструкция. Обращения правообладателей: Milleinelium@yandex.ru.</p>
 <h3><span>05</span>Персональные данные</h3>
-<p>Тренажёр не собирает и не передаёт персональные данные, не использует файлы cookie и счётчики посещений. Выбранная тема оформления, положения ползунков и ответы самопроверки хранятся только в браузере на Вашем устройстве и не покидают его; удалить их можно очисткой данных сайта в браузере. Сайт размещён на GitHub Pages: при обращении к странице хостинг может обрабатывать технические данные (например, IP-адрес) по своим правилам.</p>
+<p>Тренажёр не собирает и не передаёт персональные данные, не использует файлы cookie и счётчики посещений. Выбранная тема оформления, настройки, положения ползунков, ответы самопроверки, отметки прогресса и последний открытый раздел хранятся только в браузере на Вашем устройстве (localStorage) и не покидают его; удалить их можно очисткой данных сайта в браузере. Сайт размещён на GitHub Pages: при обращении к странице хостинг может обрабатывать технические данные (например, IP-адрес) по своим правилам.</p>
 <h3><span>06</span>Шрифты и сторонние компоненты</h3>
 <p>Шрифты Unbounded, Cormorant Garamond, Golos Text и JetBrains Mono – лицензия SIL Open Font License 1.1. Формулы набраны с помощью MathJax (лицензия Apache 2.0). Анимации интерфейса – библиотеки Motion (лицензия MIT) и GSAP с модулями ScrollTrigger и SplitText (стандартная бесплатная лицензия GreenSock). Объёмные облака, графика истории «от парты до кабины», модель высотомера и остальные модели – собственный программный код и графика. Трёхмерные сцены – библиотека three.js (лицензия MIT).</p>
 <p>Карты поверхности в разделе 1.1: Земля, Марс, Луна, Церера и спутники планет – снимки NASA, JPL, USGS и NASA Earth Observatory (Blue Marble), общественное достояние; кольца Сатурна – NASA / JPL / Space Science Institute (Cassini), общественное достояние. Солнце, Сатурн и Нептун – Solar System Scope; Меркурий – Shady Tex и Solar System Scope; Юпитер и Уран – Nestaeric (Sketchfab); все по лицензии CC BY 4.0 (creativecommons.org/licenses/by/4.0). Карты подготовлены в пакете Wakusei Planets (J. Morris, MIT).</p>
@@ -310,11 +310,27 @@ FP.LEGAL = `
 <p>«Формула полёта» – инициативная разработка авторов. Тренажёр не является официальным ресурсом СПбГУ ГА, не размещается университетом и не выражает его официальную позицию. Альфа-версия: возможны неточности, сообщения о них принимаются по почте.</p>
 <h3><span>09</span>Связь с авторами</h3>
 <p>Назаркин Максим Дмитриевич, Milleinelium@yandex.ru.</p>`;
-FP.legal = ()=>{let m=document.getElementById('fpLegal');
-  if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="legal" id="fpLegal" role="dialog" aria-modal="true" aria-labelledby="fpLegalT" hidden><div class="legal-box glass"><div class="legal-head"><h2 id="fpLegalT">Правовая информация</h2><button class="legal-x" type="button" aria-label="Закрыть">×</button></div><div class="legal-body">${FP.LEGAL}</div></div></div>`);
+FP.legal = (at)=>{let m=document.getElementById('fpLegal');
+  if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="legal" id="fpLegal" role="dialog" aria-modal="true" aria-labelledby="fpLegalT" hidden><div class="legal-box glass"><div class="legal-head"><h2 id="fpLegalT">Правовая информация</h2><button class="legal-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="legal-body">${FP.LEGAL}</div></div></div>`);
     m=document.getElementById('fpLegal');const close=()=>{m.hidden=true;document.body.style.overflow=''};
+    /* пункты правовой информации раскрываются по одному: заголовок и его абзацы – в <details> */
+    const bd=m.querySelector('.legal-body');[...bd.querySelectorAll('h3')].forEach(h=>{const d=document.createElement('details');d.className='lg-item';d.id='lg'+h.querySelector('span').textContent;
+      const sm=document.createElement('summary');sm.innerHTML=h.innerHTML+'<i class="car" aria-hidden="true"></i>';d.appendChild(sm);let n=h.nextElementSibling;
+      while(n&&n.tagName==='P'){const x=n.nextElementSibling;d.appendChild(n);n=x}h.replaceWith(d)});
+    bd.insertAdjacentHTML('beforeend','<p class="lg-all"><button type="button" class="pill">Раскрыть всё</button></p>');
+    bd.querySelector('.lg-all button').onclick=e=>{const ds=[...bd.querySelectorAll('details')],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);e.target.textContent=o?'Свернуть всё':'Раскрыть всё'};
     m.querySelector('.legal-x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()})}
+  if(typeof at==='string'){const d=m.querySelector('#lg'+at);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),30)}}
   m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.legal-x').focus()};
+/* ---------- плашка о хранении данных в браузере (один раз, ключ fp-meteo-cookie-ok) ---------- */
+FP.cookie=()=>{const K='fp-meteo-cookie-ok';if(FP.store.get(K)==='1'||document.getElementById('fpCookie'))return;
+  const busy=()=>root.classList.contains('lecture')||document.querySelector('#fpIntro:not([hidden]),.fp-news-ov,.fp-modal,.fp-dlg.on');
+  const show=()=>{if(busy())return void setTimeout(show,1500);
+    document.body.insertAdjacentHTML('beforeend',`<div class="fp-cookie" id="fpCookie" role="region" aria-label="Хранение данных"><p><b>Файлы cookie не используются.</b> В браузере на Вашем устройстве хранятся только настройки, тема, ответы самопроверки и прогресс – на сервер они не передаются.</p><div class="ck-b"><button type="button" class="pill" data-more>Подробнее</button><button type="button" class="btn lime" data-ok>Понятно</button></div></div>`);
+    const c=document.getElementById('fpCookie');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));
+    const hide=()=>{FP.store.set(K,'1');c.classList.remove('on');setTimeout(()=>c.remove(),400)};
+    c.querySelector('[data-ok]').onclick=hide;c.querySelector('[data-more]').onclick=()=>{hide();FP.legal('05')}};
+  setTimeout(show,2500)};
 /* ---------- номер версии и окно «Что нового» ----------
    При каждом выпуске: поднять FP.VERSION и заменить пункты FP.NEWS (3–5 пунктов). Окно показывается один раз на версию. */
 const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10.5c.8-.9 2-1.2 3-1"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
@@ -332,10 +348,9 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['phone','Нижнее меню на телефоне','темы, поиск, настройки и оформление – овалами внизу экрана. При прокрутке вниз меню прячется, при прокрутке вверх возвращается.'],
-  ['nav','Главная на телефоне','без закреплённых сцен: блоки идут в одну колонку и плавно появляются, меню разделов прокручивается вбок.'],
-  ['chart','Бережнее к батарее','без действий и на телефоне анимации идут не чаще 30 кадров в секунду, в неактивном окне – около 12, в скрытой вкладке стоят; облака не рисуются за пределами шапки.'],
-  ['glass','Стекло и батарея','от батареи и на телефоне стекло выключено; включить можно в настройках после вопроса «А Вы уверены?».']];
+  ['doc','Правовая информация пунктами','каждый пункт раскрывается отдельно, есть кнопка «Раскрыть всё».'],
+  ['tag','Что хранится в браузере','при первом входе – короткая плашка: файлы cookie не используются, настройки и прогресс хранятся только на Вашем устройстве.'],
+  ['star','Мелкие исправления','крестики окон и стрелки нарисованы значками, пункт о персональных данных дополнен.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -635,7 +650,7 @@ FP.findIn=(pane,find)=>{if(!pane||!find)return null;const f=norm(find);
 /* кнопка «Вернуться к …» */
 FP.backBtn=()=>{const b=ss.get(BACK);let el=document.getElementById('fpBack');if(!b){if(el)el.remove();return}
   if(!el){el=document.createElement('button');el.id='fpBack';el.type='button';el.className='fp-back';document.body.appendChild(el)}
-  el.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Вернуться к ${esc(b.label)}</span><i class="x" aria-label="Скрыть">×</i>`;
+  el.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Вернуться к ${esc(b.label)}</span><i class="x" aria-label="Скрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i>`;
   el.onclick=e=>{ss.del(BACK);el.remove();if(e.target.closest('.x'))return;FP.go(b.href,{tab:b.tab,y:b.y})};
   requestAnimationFrame(()=>el.classList.add('on'))};
 /* ссылки на другие разделы в тексте: <a href="t2.html#s25" data-tab="theory" data-find="начало абзаца"> */

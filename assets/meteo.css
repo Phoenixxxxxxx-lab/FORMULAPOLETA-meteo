@@ -820,3 +820,30 @@ body{overflow-x:clip}
 }
 @media (max-width:760px){.fh-row:first-child{padding-right:0}}
 @media (max-width:760px){.chain,.topics{grid-template-columns:minmax(0,1fr)}.tcard{min-height:0}}
+
+/* ===== 3.5: правовая информация пунктами, плашка о хранении данных ===== */
+.legal-x{display:grid;place-items:center}
+.legal-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.lg-item{border-bottom:1px solid var(--line)}
+.lg-item summary{list-style:none;display:flex;align-items:center;gap:0;padding:16px 4px;cursor:pointer;font-weight:600;font-size:.95rem;color:var(--ink);border-radius:10px}
+.lg-item summary::-webkit-details-marker{display:none}
+.lg-item summary span{font-family:var(--f-mono);color:var(--lime-ink);margin-right:12px}
+.lg-item summary .car{margin-left:auto;width:7px;height:7px;flex:none;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .3s ease}
+.lg-item[open] summary .car{transform:rotate(225deg)}
+.lg-item summary:hover{color:var(--lime-ink)}
+.lg-item summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.lg-item>p{padding:0 4px 4px}
+.lg-item[open]{padding-bottom:12px}
+.lg-all{margin-top:18px!important}
+.fp-cookie{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:57;width:min(440px,calc(100vw - 40px));padding:16px 18px;border-radius:20px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.1),0 20px 50px -16px rgba(0,0,0,.7);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:.8rem;color:var(--ink-2);opacity:0;transform:translateY(16px);transition:opacity .4s ease,transform .5s cubic-bezier(.32,.72,0,1)}
+.fp-cookie.on{opacity:1;transform:none}
+.fp-cookie b{color:var(--ink)}
+.fp-cookie p{margin:0 0 12px;line-height:1.55}
+.ck-b{display:flex;gap:8px;justify-content:flex-end}
+.ck-b .btn{height:38px}
+.ck-b .pill{height:38px}
+html.lecture .fp-cookie{display:none}
+@media (max-width:760px){.fp-cookie{left:12px;right:12px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+.fp-back .x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block}
