@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.0';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.1';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -62,15 +62,15 @@ FP.brand = (href)=>`<a class="logo" href="${href}">${FP.logo()}<span><b>Форм
 FP.TOPICS=[
  {sem:'2 семестр',items:[
   {n:1,t:'Введение в дисциплину. Состав и строение атмосферы',href:'t1.html',rpdT:'Введение. Состав и строение атмосферы',rpd:'состав и строение атмосферы, стандартная атмосфера, реальная атмосфера, влияние отклонений от стандартной атмосферы на безопасность полётов',pz:'«Анализ параметров стандартной атмосферы и отклонений от неё реальных условий»',secs:[['1.1','Общие сведения','s11'],['1.2','Газовый состав','s12'],['1.3','Строение атмосферы','s13'],['1.4','Стандартная атмосфера','s14'],['1.5','Реальная атмосфера','s15']]},
-  {n:2,t:'Физические характеристики атмосферы',href:'t2.html',rpdT:'Физические характеристики атмосферы',rpd:'температура, влажность, давление и плотность воздуха, барометрические формулы, барометрическая высота, QFE, QNH, QFF, барическое поле, влияние на взлётно-посадочные характеристики и полёт на эшелоне',pz:'«Влияние параметров атмосферы на полёт и лётно-технические характеристики ВС»',secs:[['2.1','Параметры атмосферы','s21'],['2.2','Практика 01','s22'],['2.3','Измерения','s23'],['2.4','Влияние на полёт','s24'],['2.5','Барометрическая высота','s25'],['2.6','Барическое поле','s26'],['2.7','Практика 02','s27']]},
-  {n:3,t:'Динамика атмосферы. Ветер и его влияние на полёт',plan:['характеристики ветра и его измерение','ветер на картах погоды','ветер в барических системах','изменение ветра с высотой','опасные явления, связанные с ветром']},
-  {n:4,t:'Термодинамические процессы в атмосфере',plan:['адиабатические процессы','сухо- и влажноадиабатический градиенты','вертикальные движения воздуха','устойчивость атмосферы','температурно-ветровое зондирование']},
-  {n:5,t:'Туманы, облака, осадки. Видимость',plan:['конденсация и сублимация','туманы и дымки','облака и их классификация','осадки','видимость, минимумы погоды']}]},
+  {n:2,t:'Физические характеристики атмосферы',href:'t2.html',rpdT:'Физические характеристики атмосферы',rpd:'температура, влажность, давление и плотность воздуха, барометрические формулы, барометрическая высота, QFE, QNH, QFF, барическое поле, влияние на взлётно-посадочные характеристики и полёт на эшелоне',pz:'«Влияние параметров атмосферы на полёт и лётно-технические характеристики ВС»',secs:[['2.1','Параметры атмосферы','s21'],['2.2','Практика 01','s22'],['2.3','Измерения','s23'],['2.4','Влияние на полёт','s24'],['2.5','Барометрическая высота','s25'],['2.6','Барическое поле','s26'],['2.7','Практика 02','s27','soon']]},
+  {n:3,page:'t3.html',t:'Динамика атмосферы. Ветер и его влияние на полёт',plan:['характеристики ветра и его измерение','ветер на картах погоды','ветер в барических системах','изменение ветра с высотой','опасные явления, связанные с ветром']},
+  {n:4,page:'t4.html',t:'Термодинамические процессы в атмосфере',plan:['адиабатические процессы','сухо- и влажноадиабатический градиенты','вертикальные движения воздуха','устойчивость атмосферы','температурно-ветровое зондирование']},
+  {n:5,page:'t5.html',t:'Туманы, облака, осадки. Видимость',plan:['конденсация и сублимация','туманы и дымки','облака и их классификация','осадки','видимость, минимумы погоды']}]},
  {sem:'3 семестр',items:[
-  {n:6,t:'Наблюдения за фактической погодой в аэропортах',plan:['метеорологические органы и наблюдения','MET REPORT и SPECIAL','METAR и SPECI','предупреждения по аэродрому и о сдвиге ветра']},
-  {n:7,t:'Синоптические процессы. Карты погоды. Прогноз погоды. Авиационные прогнозы',plan:['воздушные массы и фронты','циклоны и антициклоны','приземные и высотные карты','авиационные прогнозы, GAMET']},
-  {n:8,t:'Опасные для авиации явления погоды',plan:['турбулентность и болтанка','обледенение','грозы и микропорыв','статическое электричество','сдвиг ветра']},
-  {n:9,t:'Основы метеорологического обеспечения полётов',plan:['принципы метеообеспечения','виды и источники метеоинформации','сроки и формы предоставления','автоматизированные системы']}]}];
+  {n:6,page:'t6.html',t:'Наблюдения за фактической погодой в аэропортах',plan:['метеорологические органы и наблюдения','MET REPORT и SPECIAL','METAR и SPECI','предупреждения по аэродрому и о сдвиге ветра']},
+  {n:7,page:'t7.html',t:'Синоптические процессы. Карты погоды. Прогноз погоды. Авиационные прогнозы',plan:['воздушные массы и фронты','циклоны и антициклоны','приземные и высотные карты','авиационные прогнозы, GAMET']},
+  {n:8,page:'t8.html',t:'Опасные для авиации явления погоды',plan:['турбулентность и болтанка','обледенение','грозы и микропорыв','статическое электричество','сдвиг ветра']},
+  {n:9,page:'t9.html',t:'Основы метеорологического обеспечения полётов',plan:['принципы метеообеспечения','виды и источники метеоинформации','сроки и формы предоставления','автоматизированные системы']}]}];
 
 /* боковая панель со всеми темами, как в тренажёре по аэродинамике.
    cur – номер открытой темы (0 – главная). На странице темы её подразделы заполняет FP.topic в #snav */
@@ -78,9 +78,9 @@ FP.side = (cur)=>{
   const openSet=new Set(FP.store.json('fp-meteo-side',cur?[cur]:[]));if(cur)openSet.add(cur);
   const item=tp=>{
     const on=tp.n===cur, ready=!!tp.href, op=openSet.has(tp.n);
-    const list=ready?(on?'<ul class="snav" id="snav"></ul>':`<ul class="snav sub">${tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro><span class="num">${x[0]}</span><span>${x[1]}</span><span class="dot"></span></a></li>`).join('')}</ul>`)
-                    :`<ul class="snav plan">${tp.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('')}</ul><span class="soon-tag">в разработке</span>`;
-    return `<div class="tp ${on?'cur':''} ${ready?'':'off'} ${op?'open':''}" data-n="${tp.n}"><button class="tp-h" type="button" aria-expanded="${op}"><span class="tn">${tp.n}</span><span class="tt">${tp.t}</span><i class="car" aria-hidden="true"></i></button><div class="tp-b"><div>${list}</div></div></div>`;
+    const list=on?'<ul class="snav" id="snav"></ul>':ready?`<ul class="snav sub">${tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro${x[3]?' class="is-soon"':''}><span class="num">${x[0]}</span><span>${x[1]}</span>${x[3]?'<span class="soon-b">скоро</span>':'<span class="dot"></span>'}</a></li>`).join('')}</ul>`
+                    :`<ul class="snav plan">${tp.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('')}</ul><a class="soon-tag" href="${tp.page}">План раздела →</a>`;
+    return `<div class="tp ${on?'cur':''} ${ready?'':'off'} ${op?'open':''}" data-n="${tp.n}"><button class="tp-h" type="button" aria-expanded="${op}"><span class="tn">${tp.n}</span><span class="tt">${tp.t}</span>${ready?'':'<span class="soon-b">скоро</span>'}<i class="car" aria-hidden="true"></i></button><div class="tp-b"><div>${list}</div></div></div>`;
   };
   return `<aside class="side glass" id="fpSide" aria-label="Темы дисциплины">
   <div class="side-head"><a class="sbrand" href="index.html">${FP.logo()}<b>Формула<br>полёта</b></a><p class="sbrand-sub">Компьютерная тренировка по авиационной метеорологии</p></div>
@@ -133,7 +133,7 @@ FP.head = ()=>{
   const menu=tp=>{
     const items=tp.href?tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro><b>${x[0]}</b><span>${x[1]}</span></a></li>`).join('')
                        :tp.plan.map(x=>`<li><span class="later"><b></b><span>${x}</span></span></li>`).join('');
-    const go=tp.href?`<a class="fh-open" href="${tp.href}" data-intro>Открыть раздел ${tp.n} →</a>`:'<p class="fh-wip">Раздел в разработке</p>';
+    const go=tp.href?`<a class="fh-open" href="${tp.href}" data-intro>Открыть раздел ${tp.n} →</a>`:`<p class="fh-wip">Раздел готовится</p><a class="fh-open soon" href="${tp.page}">Что здесь будет →</a>`;
     return `<div class="fh-item"><button class="fh-link${tp.href?'':' wip'}" type="button" aria-haspopup="true"><span>Раздел ${tp.n}</span><i class="car" aria-hidden="true"></i></button>
       <div class="fh-menu${tp.n>6?' right':''}"><p class="fh-mt">${tp.t}</p><ul>${items}</ul>${go}</div></div>`;
   };
@@ -293,12 +293,18 @@ FP.legal = ()=>{let m=document.getElementById('fpLegal');
 const NI={phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
   text:'<path d="M5 6h14M5 10.5h14M5 15h9"/><path d="M17 14l2.5 2.5L17 19"/>',
   tag:'<path d="M4 12.5V5h7.5L20 13.5 13.5 20z"/><circle cx="8.3" cy="8.8" r="1.3"/>',
-  star:'<path d="M12 3.5l1.9 5 5.1 1.9-5.1 1.9-1.9 5-1.9-5L5 10.4l5.1-1.9z"/>'};
+  star:'<path d="M12 3.5l1.9 5 5.1 1.9-5.1 1.9-1.9 5-1.9-5L5 10.4l5.1-1.9z"/>',
+  chart:'<path d="M4 19.5h16"/><path d="M6 16l4-5 3.5 3 4.5-7"/>',
+  doc:'<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M15 3.5v3h3M9 11h6M9 14.5h6"/>',
+  reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
+  nav:'<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>',
+  plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['phone','Удобнее на телефоне','шапка раздела и главная страница выстроены в одну колонку: заголовок, формула и параметры атмосферы больше не сжимаются и не уходят за край экрана.'],
-  ['tag','Плашка «АЛЬФА» не закрывает текст','на телефоне она перенесена в подвал страницы.'],
-  ['text','Заголовки появляются ровнее','слова на главной разбиваются для анимации только после загрузки шрифта.'],
-  ['star','Номер версии','его видно в правовой информации, а это окно рассказывает, что изменилось в новом выпуске.']];
+  ['chart','Модель – отдельная вкладка','Теория, Модель, В полёте, Проверь себя. Модель можно развернуть на весь экран, а при первом показе подсказка покажет, что ползунки можно тянуть.'],
+  ['doc','Шапка раздела','строка рабочей программы спрятана в кнопку «Эта тема в РПД», рядом – «Нашли ошибку?» с адресом для письма.'],
+  ['reset','«Сброс» и память','кнопка «Сброс» возвращает все ползунки, а вкладка и положения ползунков запоминаются, когда Вы возвращаетесь в раздел.'],
+  ['nav','Соседние разделы внизу','«Предыдущий раздел», «В начало» и «Следующий раздел» – в том числе с переходом на следующую страницу.'],
+  ['plan','Разделы 2.7 и 3–9','пока они готовятся, в меню у них метка «скоро», а на странице – план того, что там будет.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -348,63 +354,134 @@ FP.quiz = (host,secId,Q)=>{
 /* ---------- страница темы ----------
    cfg = {topic:'t1', n:1, title, sections:[{id,n,title,rpd,f,tabs:{theory,model,flight,quiz},mount:{model(el),flight(el)},quiz:[...]}]} */
 const TAB_NAMES={theory:'Теория',model:'Модель',flight:'В полёте',quiz:'Проверь себя'};
+const TAB_ORDER=['theory','model','flight','quiz'];
+const ICO={rpd:'<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M15 3.5v3h3M9 11h6M9 14.5h6M9 18h4"/>',
+  bug:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16v.5"/>',
+  reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
+  full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  shrink:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  up:'<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>',
+  hand:'<path d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3M12.2 10V8.6a1.6 1.6 0 0 1 3.2 0V11M15.4 10.2a1.6 1.6 0 0 1 3.2 0v4.3c0 3.6-2.5 6-6 6h-.7c-2 0-3.4-.9-4.5-2.5L4.6 14a1.6 1.6 0 0 1 2.6-1.9L9 14"/>'};
+FP.ico=(k,cls='')=>`<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+
+/* ---------- окно поверх страницы: закрывается крестиком, нажатием мимо и Esc ---------- */
+FP.modal=(title,body,o={})=>{
+  const m=document.createElement('div');m.className='fp-modal'+(o.cls?' '+o.cls:'');
+  m.innerHTML=`<div class="fm-box" role="dialog" aria-modal="true" aria-label="${title.replace(/<[^>]+>/g,'')}"><div class="fm-head"><h2>${title}</h2><button class="fm-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fm-body">${body}</div></div>`;
+  const back=document.activeElement;
+  const onKey=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};
+  const close=()=>{document.removeEventListener('keydown',onKey,true);m.classList.remove('on');setTimeout(()=>m.remove(),300);if(back&&back.focus)back.focus({preventScroll:true});if(o.onclose)o.onclose()};
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.fm-x,[data-close]'))close()});
+  document.addEventListener('keydown',onKey,true);document.body.appendChild(m);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('on')));
+  FP.typeset(m);return {el:m,close};
+};
+
+/* соседние разделы по всей дисциплине: для перехода между страницами тем */
+FP.allSecs=()=>FP.TOPICS.flatMap(g=>g.items).flatMap(t=>t.href?t.secs.map(x=>({n:x[0],title:x[1],href:`${t.href}#${x[2]}`,soon:!!x[3]})):[{n:String(t.n),title:t.t,href:`${t.page}#s${t.n}`,soon:true}]);
+
+/* ---------- страница темы ----------
+   cfg = {topic:'t1', n:1, title, sections:[{id,n,title,rpd,f,tabs:{theory,model,flight,quiz},mount:{theory(el),model(el),flight(el)},quiz:[...]}]} */
 FP.topic = cfg=>{
   const stKey='fp-meteo-state', state=FP.store.json(stKey,{}), visKey='fp-meteo-visited', visited=new Set(FP.store.json(visKey,[]));
   const app=document.createElement('div');app.className='app';
   app.innerHTML=FP.side(cfg.n)+`
-    <main class="work"><div class="whead"><div><div class="kick" id="sKick"></div><p class="rpd" id="sRpd"></p><h1 id="sTitle"></h1></div><div class="fbox" id="sF"></div></div>
-    <div id="views"></div><div class="pager" id="pager"></div>${FP.footer()}</main>`;
+    <main class="work"><div class="whead"><div><div class="kick" id="sKick"></div><h1 id="sTitle"></h1>
+      <div class="wh-act"><button class="wh-b" type="button" id="sRpdB">${FP.ico('rpd')}<span>Эта тема в РПД</span></button><button class="wh-b" type="button" id="sErrB">${FP.ico('bug')}<span>Нашли ошибку?</span></button></div></div>
+      <div class="fbox" id="sF"></div></div>
+    <div id="views"></div><nav class="sec-foot" id="pager" aria-label="Соседние разделы"></nav>${FP.footer()}</main>`;
   const TP=FP.TOPICS.flatMap(g=>g.items).find(t=>t.n===cfg.n)||{};
   document.body.appendChild(app);FP.sideInit();
-  const views={}, secs=cfg.sections;
+  const views={}, secs=cfg.sections;let cur=null;
+  const save=()=>FP.store.put(stKey,state);
   function build(sec){
     const st=state[sec.id]||{}, v=document.createElement('div');v.className='sec-view';
     /* раздел-история: одна длинная страница без вкладок */
     if(sec.story){v.classList.add('is-story');v.innerHTML=`<div class="story">${sec.story}</div>`;FP.$('#views').appendChild(v);
       if(sec.mount&&sec.mount.story)sec.mount.story(v);FP.typeset(v);return v}
-    /* модель – прямо в теории, без отдельной вкладки */
-    if(sec.tabs.model){sec.tabs={...sec.tabs,theory:(sec.tabs.theory||'')+`<div class="inmodel"><div class="kick">Модель</div>${sec.tabs.model}</div>`};delete sec.tabs.model;
-      if(sec.mount&&sec.mount.model){const mt=sec.mount.theory,mm=sec.mount.model;sec.mount={...sec.mount,theory:el=>{if(mt)mt(el);mm(el)}};delete sec.mount.model;sec.hasModel=1}}
-    const tabs=Object.keys(sec.tabs);
-    v.innerHTML=`<div class="row"><div class="tabs glass" role="tablist">${tabs.map(t=>`<button class="tab" role="tab" data-t="${t}" type="button">${TAB_NAMES[t]}</button>`).join('')}</div>${sec.hasModel||(sec.mount&&sec.mount.flight)?'<button class="reset" type="button">Сбросить параметры</button>':''}</div>`+
-      tabs.map(t=>`<div class="pane" data-p="${t}">${sec.tabs[t]}</div>`).join('');
+    const tabs=[...TAB_ORDER.filter(t=>sec.tabs[t]!=null),...Object.keys(sec.tabs).filter(t=>!TAB_ORDER.includes(t))];
+    const one=tabs.length<2;
+    v.innerHTML=`<div class="sec-bar"${one?' hidden':''}><div class="tabs glass" role="tablist">${tabs.map(t=>`<button class="tab" role="tab" data-t="${t}" type="button">${TAB_NAMES[t]||sec.tabNames&&sec.tabNames[t]||t}</button>`).join('')}</div><button class="reset" type="button" hidden title="Вернуть все ползунки в начальное положение">${FP.ico('reset')}<span>Сброс</span></button></div>`+
+      tabs.map(t=>`<div class="pane" data-p="${t}" role="tabpanel">${t==='model'?`<div class="pane-tools"><button class="pt-b fs-b" type="button">${FP.ico('full')}<span>На весь экран</span></button></div>`:''}${sec.tabs[t]}</div>`).join('');
     // восстановить ползунки до запуска моделей
     v.querySelectorAll('input[type=range]').forEach(r=>{if(st[r.id]!=null)r.value=st[r.id]});
-    v.addEventListener('input',e=>{if(e.target.type==='range'){(state[sec.id]=state[sec.id]||{})[e.target.id]=e.target.value;FP.store.put(stKey,state)}});
-    const pick=t=>{v.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));v.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==t);(state[sec.id]=state[sec.id]||{}).tab=t;FP.store.put(stKey,state)};
+    v.addEventListener('input',e=>{if(e.target.type==='range'){(state[sec.id]=state[sec.id]||{})[e.target.id]=e.target.value;save()}});
+    const pick=t=>{v.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));v.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==t);
+      (state[sec.id]=state[sec.id]||{}).tab=t;save();
+      const seen=new Set(FP.store.json('fp-meteo-tabs-'+sec.id,[]));seen.add(t);FP.store.put('fp-meteo-tabs-'+sec.id,[...seen]);
+      document.dispatchEvent(new CustomEvent('fp-tab',{detail:{sec:sec.id,tab:t}}));
+      FP.hint(v.querySelector(`[data-p="${t}"]`));dispatchEvent(new Event('resize'))};
     v.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)pick(b.dataset.t)});
-    pick(st.tab&&tabs.includes(st.tab)?st.tab:tabs[0]);
-    let clearQuiz=null;
     requestAnimationFrame(()=>FP.slide(v.querySelector('.tabs'),{item:'.tab'}));
-    if(sec.mount)Object.keys(sec.mount).forEach(t=>sec.mount[t](v.querySelector(`[data-p="${t}"]`)));
-    if(sec.quiz)clearQuiz=FP.quiz(v.querySelector('[data-p="quiz"] .quiz-host'),sec.id,sec.quiz);
+    if(sec.mount)Object.keys(sec.mount).forEach(t=>{const p=v.querySelector(`[data-p="${t}"]`);if(p)sec.mount[t](p)});
+    if(sec.quiz)FP.quiz(v.querySelector('[data-p="quiz"] .quiz-host'),sec.id,sec.quiz);
+    /* «Сброс» – только там, где есть ползунки или переключатели */
     const rb=v.querySelector('.reset');
-    if(rb)rb.onclick=()=>{const tab=(state[sec.id]||{}).tab;state[sec.id]={tab};FP.store.put(stKey,state);v.remove();delete views[sec.id];show(sec.id)};
+    if(v.querySelector('.pane input[type=range],.pane .seg'))rb.hidden=false;
+    rb.onclick=()=>{const tab=(state[sec.id]||{}).tab;state[sec.id]={tab};save();const y=scrollY;v.remove();delete views[sec.id];show(sec.id,{keep:1});scrollTo(0,y)};
+    /* модель на весь экран */
+    v.querySelectorAll('.fs-b').forEach(b=>b.onclick=()=>FP.fullPane(b.closest('.pane'),b));
     FP.$('#views').appendChild(v);FP.typeset(v);
+    pick(st.tab&&tabs.includes(st.tab)?st.tab:tabs[0]);
     return v;
   }
-  function nav(cur){
-    FP.$('#snav').innerHTML=secs.map(s=>`<li><a href="#${s.id}" ${s.id===cur?'aria-current="page"':''}><span class="num">${s.n}</span><span class="${s.stub?'soon':''}">${s.title}</span><span class="dot ${visited.has(s.id)?'done':''}"></span></a></li>`).join('');
+  function nav(cid){
+    if(cfg.plan){FP.$('#snav').innerHTML=cfg.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('');FP.$('#snav').classList.add('plan');return}
+    FP.$('#snav').innerHTML=secs.map(s=>`<li><a href="#${s.id}" ${s.id===cid?'aria-current="page"':''}${s.stub?' class="is-soon"':''}><span class="num">${s.n}</span><span>${s.short||s.title}</span>${s.stub?'<span class="soon-b">скоро</span>':`<span class="dot ${visited.has(s.id)?'done':''}"></span>`}</a></li>`).join('');
   }
-  function show(id){
-    const sec=secs.find(s=>s.id===id)||secs[0];
+  function show(id,o={}){
+    const sec=secs.find(s=>s.id===id)||secs[0];cur=sec;
     visited.add(sec.id);FP.store.put(visKey,[...visited]);
+    FP.store.put('fp-meteo-last',{href:location.pathname.split('/').pop()+'#'+sec.id,n:sec.n,title:sec.short||sec.title});
     Object.values(views).forEach(x=>x.hidden=true);
     if(!views[sec.id])views[sec.id]=build(sec);
     views[sec.id].hidden=false;
     FP.$('#sKick').textContent=`Раздел ${sec.n}`;FP.$('#sTitle').innerHTML=`<span class="shine">${(sec.h1||sec.title).replace(/<\/?em[^>]*>/g,'')}</span>`;
-    FP.$('#sRpd').textContent=TP.rpd?`По рабочей программе дисциплины: Раздел ${cfg.n} «${TP.rpdT}»: ${TP.rpd}. Практическое занятие ${TP.pz}`:'По рабочей программе дисциплины: '+sec.rpd;
     const f=FP.$('#sF');f.hidden=!sec.f;f.innerHTML=sec.f||'';FP.typeset(f);
     nav(sec.id);
-    const i=secs.indexOf(sec),pr=secs[i-1],nx=secs[i+1];
-    FP.$('#pager').innerHTML=(pr?`<a class="btn" href="#${pr.id}">← ${pr.n} ${pr.title}</a>`:`<a class="btn" href="index.html">← Все темы</a>`)+(nx?`<a class="btn lime" href="#${nx.id}">${nx.n} ${nx.title} →</a>`:(cfg.next?`<a class="btn lime" href="${cfg.next[0]}">${cfg.next[1]} →</a>`:`<a class="btn lime" href="index.html">К списку тем →</a>`));
-    window.scrollTo(0,0);
+    /* низ раздела: предыдущий – в начало – следующий, в том числе на соседних страницах */
+    const all=FP.allSecs(),here=location.pathname.split('/').pop()||'index.html',gi=all.findIndex(x=>x.href===`${here}#${sec.id}`);
+    const pr=gi>0?all[gi-1]:null,nx=gi>=0&&gi<all.length-1?all[gi+1]:null;
+    const lnk=(x,dir)=>x?`<a class="sf-${dir}${x.soon?' soon':''}" href="${x.href.startsWith(here+'#')?x.href.slice(here.length):x.href}"><small>${dir==='prev'?'← Предыдущий раздел':'Следующий раздел →'}</small><b>${x.n} ${x.title}</b></a>`
+      :`<a class="sf-${dir}" href="index.html"><small>${dir==='prev'?'← На главную':'На главную →'}</small><b>Формула полёта. Метеорология</b></a>`;
+    FP.$('#pager').innerHTML=lnk(pr,'prev')+`<button class="sf-top" type="button">${FP.ico('up')}<span>В начало</span></button>`+lnk(nx,'next');
+    FP.$('#pager .sf-top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(!o.keep)window.scrollTo(0,0);
   }
+  /* «Эта тема в РПД» и «Нашли ошибку?» */
+  FP.$('#sRpdB').onclick=()=>FP.modal('Эта тема в РПД',`<p class="fm-kick">Дисциплина «Авиационная метеорология», раздел ${cfg.n}${TP.rpdT?` «${TP.rpdT}»`:''}</p>${TP.rpd?`<p>${TP.rpd[0].toUpperCase()+TP.rpd.slice(1)}.</p>`:''}${TP.pz?`<p><b>Практическое занятие:</b> ${TP.pz}.</p>`:''}${cur&&cur.rpd&&!TP.rpd?`<p>${cur.rpd}</p>`:''}<p class="fm-note">Названия разделов и тем – по рабочей программе дисциплины для профиля ЛЭГВС (25.03.03 «Аэронавигация»).</p>`);
+  FP.$('#sErrB').onclick=()=>{const s=cur?`раздел ${cur.n} «${(cur.short||cur.title)}»`:'';
+    FP.modal('Нашли ошибку?',`<p>Опечатка в тексте, неверная формула или странное поведение модели – напишите нам, мы поправим.</p><p>Укажите, где это: ${s}, вкладка и что именно не так. Снимок экрана очень помогает.</p><p class="fm-mail"><a href="mailto:Milleinelium@yandex.ru?subject=${encodeURIComponent('Метеорология, '+s)}">Milleinelium@yandex.ru</a></p><div class="fm-row"><a class="btn lime" href="mailto:Milleinelium@yandex.ru?subject=${encodeURIComponent('Метеорология, '+s)}">Написать письмо</a><button class="btn" type="button" data-copy>Скопировать адрес</button></div>`);
+    const c=document.querySelector('.fp-modal:last-child [data-copy]');if(c)c.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('Milleinelium@yandex.ru'):Promise.reject()).then(()=>{c.textContent='Адрес скопирован'}).catch(()=>{c.textContent='Milleinelium@yandex.ru'})}};
   const route=()=>show(location.hash.slice(1)||secs[0].id);
   addEventListener('hashchange',route);route();
   if(FP.introPending())setTimeout(()=>FP.intro({label:'К теме →'}),500);
   document.addEventListener('fp-theme',()=>{Object.values(views).forEach(v=>v.dispatchEvent(new Event('rerender')))});
 };
+
+/* модель на весь экран: панель занимает всё окно, Esc или кнопка возвращают обратно */
+FP.fullPane=(p,b)=>{const on=!p.classList.contains('fs');p.classList.toggle('fs',on);root.classList.toggle('pane-fs',on);
+  b.innerHTML=on?`${FP.ico('shrink')}<span>Свернуть</span>`:`${FP.ico('full')}<span>На весь экран</span>`;
+  if(on){p.scrollTop=0;const k=e=>{if(e.key==='Escape'&&p.classList.contains('fs')){FP.fullPane(p,b)}if(!p.classList.contains('fs'))removeEventListener('keydown',k)};addEventListener('keydown',k)}
+  dispatchEvent(new Event('resize'))};
+
+/* подсказка «потяните» при первом показе модели с ползунками */
+FP.hint=pane=>{if(!pane||FP.store.get('fp-meteo-hint-drag')==='1')return;
+  const r=pane.querySelector('input[type=range]');if(!r||pane.hidden)return;
+  setTimeout(()=>{if(pane.hidden||pane.querySelector('.drag-hint')||FP.store.get('fp-meteo-hint-drag')==='1')return;
+    const ctl=r.closest('.ctl')||r.parentNode;ctl.classList.add('has-hint');
+    ctl.insertAdjacentHTML('beforeend',`<div class="drag-hint" role="note">${FP.ico('hand')}<span>Потяните ползунок – модель пересчитается сразу</span></div>`);
+    const h=ctl.querySelector('.drag-hint');
+    const off=()=>{FP.store.set('fp-meteo-hint-drag','1');h.classList.add('out');setTimeout(()=>{h.remove();ctl.classList.remove('has-hint')},500);pane.removeEventListener('input',off)};
+    pane.addEventListener('input',off);h.onclick=off;setTimeout(()=>{if(h.isConnected)off()},7000)},600)};
+
+/* страница раздела, который ещё готовится: план «что здесь будет» */
+FP.soonPage=n=>{const tp=FP.TOPICS.flatMap(g=>g.items).find(t=>t.n===n);
+  FP.topic({topic:'t'+n,n,title:tp.t,plan:tp.plan,sections:[{id:'s'+n,n:String(n),title:tp.t,short:tp.t,stub:1,
+    tabs:{theory:`<div class="wip glass"><div class="wip-ic">${FP.ico('rpd')}</div><div><div class="kick">Раздел готовится</div><h3 class="h">Что здесь будет</h3>
+      <ul>${tp.plan.map(x=>`<li>${x[0].toUpperCase()+x.slice(1)}</li>`).join('')}</ul>
+      <p class="note">Как и в готовых разделах: сначала теория научным языком и «Простыми словами», затем интерактивная модель, примеры «В полёте» на DA&nbsp;40&nbsp;NG и SSJ&nbsp;100 и «Проверь себя».</p>
+      <div class="row"><a class="btn lime" href="t1.html" data-intro>Раздел 1</a><a class="btn" href="t2.html">Раздел 2</a></div></div></div>`}}]})};
 FP.slider=(id,label,min,max,step,val)=>`<div class="ctl"><div class="top"><label for="${id}">${label}</label><output id="o-${id}"></output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></div>`;
 FP.vals=(el,ids)=>ids.map(i=>+el.querySelector('#'+i).value);
 FP.out=(el,id,txt)=>{el.querySelector('#o-'+id).textContent=txt};

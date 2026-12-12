@@ -362,7 +362,7 @@ document.querySelector('.fin-logo').innerHTML=FP.logoAnim();
    requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('pre');old.classList.add('out')}));setTimeout(()=>old.remove(),1200)},2600)}}
 
 /* темы по рабочей программе дисциплины */
-document.getElementById('tcards').innerHTML=FP.TOPICS.map(g=>`<div class="sem-row"><span class="kick">${g.sem} ЛЭГВС</span></div>`+g.items.map(t=>`<div class="tcard glass ${t.href?'on':'off'}"><div class="tn">${t.n}</div><h3>${t.t}</h3><ul>${t.href?t.secs.map(x=>`<li><a href="${t.href}#${x[2]}" data-intro>${x[0]} ${x[1]}</a></li>`).join(''):t.plan.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${t.href?`<a class="btn lime go" href="${t.href}" data-intro>Открыть раздел ${t.n}</a>`:'<span class="soon">в разработке</span>'}</div>`).join('')).join('');
+document.getElementById('tcards').innerHTML=FP.TOPICS.map(g=>`<div class="sem-row"><span class="kick">${g.sem} ЛЭГВС</span></div>`+g.items.map(t=>`<div class="tcard glass ${t.href?'on':'off'}"><div class="tn">${t.n}</div><h3>${t.t}</h3><ul>${t.href?t.secs.map(x=>`<li><a href="${t.href}#${x[2]}" data-intro>${x[0]} ${x[1]}</a></li>`).join(''):t.plan.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${t.href?`<a class="btn lime go" href="${t.href}" data-intro>Открыть раздел ${t.n}</a>`:`<a class="soon" href="${t.page}">скоро – план раздела →</a>`}</div>`).join('')).join('');
 
 /* объёмные облака WebGL; если WebGL нет – рисованные облака в шапке */
 let webgl=null;
