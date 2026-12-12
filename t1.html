@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ТЕСТ – Раздел 1. Состав и строение атмосферы</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="stylesheet" href="assets/meteo.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{if(window.FP)FP.typeset(document.body)})}}};</script>
+<script src="assets/tex-svg.js" async></script>
+<script src="assets/three.min.js"></script>
+<script src="assets/meteo.js"></script>
+<style>
+.col{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:1000px){.col{grid-template-columns:minmax(0,1fr)}}
+.gas{display:grid;gap:10px;margin-top:8px}
+.gas .r{display:grid;grid-template-columns:150px minmax(0,1fr) 80px;gap:12px;align-items:center;font-size:.9rem}
+.gas .bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.gas .bar i{display:block;height:100%;background:var(--lime);border-radius:999px;transition:width .5s}
+.gas .v{font-family:var(--f-mono);text-align:right;font-size:.82rem}
+.layers{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;margin-top:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:.88rem}
+.layer:first-child{border-top:0}
+.layer b{font-weight:600;color:var(--lime-ink)}
+.layer.pz{background:var(--lime-soft)}
+.princ{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.princ .glass{padding:16px 18px;border-radius:20px}
+.princ h4{margin:0 0 6px;font-family:var(--f-serif);font-size:1.25rem;font-weight:600}
+.princ p{margin:0;font-size:.88rem;color:var(--ink-2)}
+#colInfo h4{margin:0 0 6px;font-family:var(--f-serif);font-size:1.6rem;font-weight:600;color:var(--lime-ink)}
+.plain{border-left:3px solid var(--lime-line);padding:6px 0 6px 20px;max-width:78ch}
+.plain .kick{color:var(--lime-ink);margin-bottom:6px}
+.plain p{margin:.45em 0}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.stages .glass{padding:16px 18px;border-radius:20px}
+.stages b{display:block;font-family:var(--f-mono);color:var(--lime-ink);font-size:.8rem;margin-bottom:4px}
+.stages p{margin:0;font-size:.86rem;color:var(--ink-2)}
+.tl-row{display:flex;gap:6px;flex-wrap:wrap}
+.tl-row button{font:inherit;font-size:.78rem;padding:6px 12px;border-radius:999px;border:0;cursor:pointer;color:var(--ink);background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line)}
+.tl-row button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--lime-line);color:var(--lime-ink);background:var(--lime-soft)}
+.tl-card .yr{font-family:var(--f-serif);font-size:2rem;font-weight:600;color:var(--lime-ink);line-height:1.1}
+.task-in{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.task-in input{font:inherit;width:120px;height:42px;padding:0 14px;border-radius:999px;border:0;color:var(--ink);background:var(--glass-2);box-shadow:inset 0 0 0 1px var(--line)}
+.task-in input:focus{outline:none;box-shadow:inset 0 0 0 1px var(--lime-line)}
+/* ===== 1.1 – непрерывная страница-история ===== */
+.is-story .story{--wp:clamp(24px,3.5vw,64px);margin:0 calc(-1*var(--wp))}
+.ch{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+.ch .cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ch-space .stage{background:radial-gradient(120% 90% at 50% 40%,#0B1018 0%,#020304 70%)}
+.ch-space .cap,.ch-space .lb{color:#fff}
+.cap{position:absolute;left:50%;top:50%;width:min(980px,88%);text-align:center;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity,transform;z-index:3}
+.cap.low{top:74%}.cap.top{top:16%}
+.cap h2{font-family:var(--f-brand);font-weight:700;font-size:clamp(2rem,4.6vw,4.6rem);line-height:1.04;letter-spacing:-.035em;margin:0}
+.cap h2 em{font-style:normal;color:var(--lime-ink)}
+.ch-space .cap h2{text-shadow:0 4px 40px rgba(0,0,0,.8)}
+.cap p{margin:18px auto 0;max-width:56ch;font-size:clamp(.86rem,1.1vw,1.05rem);line-height:1.6;opacity:.8}
+.cap.dark{color:var(--ink)}
+.cap .big{font-size:clamp(1.05rem,1.8vw,1.6rem);line-height:1.5;opacity:1;max-width:46ch;text-align:left;margin:16px auto 0;font-weight:400}
+.cap .big b{color:var(--lime-ink);font-weight:700}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lime-ink);margin-bottom:14px;font-weight:600}
+.ch-space .eyebrow{color:#C6F432}
+.lbls{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.lb{position:absolute;left:0;top:0;font-size:.7rem;letter-spacing:.02em;white-space:nowrap;display:flex;align-items:center;gap:8px;opacity:0;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.9);will-change:transform}
+.lb i{width:7px;height:7px;border-radius:50%;border:1.5px solid #C6F432;flex:none;margin-left:-3.5px}
+.lb.big{font-size:1rem;font-weight:600}
+.scroll-hint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);color:#fff;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.8;z-index:3}
+.scroll-hint i{width:22px;height:36px;border-radius:12px;border:1.5px solid rgba(255,255,255,.6);position:relative}
+.scroll-hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:#C6F432;transform:translateX(-50%);animation:sh 1.8s ease-in-out infinite}
+@keyframes sh{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+/* древние представления – кольцо карточек в 3D */
+.ch-anc .stage{background:radial-gradient(80% 70% at 50% 45%,color-mix(in srgb,var(--lime) 12%,var(--bg)),var(--bg) 75%)}
+.ring-wrap{position:absolute;inset:0;perspective:1600px;display:grid;place-items:center;opacity:0;z-index:1}
+.ring{position:relative;width:min(400px,78vw);height:470px;transform-style:preserve-3d;will-change:transform}
+.anc{position:absolute;inset:0;margin:0;padding:22px 22px 20px;border-radius:28px;color:var(--ink);transform:rotateY(calc(var(--i)*60deg)) translateZ(640px);backface-visibility:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 70%,#fff 8%),color-mix(in srgb,var(--bg) 88%,transparent));box-shadow:0 30px 80px -30px rgba(0,0,0,.55),inset 0 0 0 1px var(--line);transition:box-shadow .6s,filter .6s;filter:saturate(.6) brightness(.85)}
+.anc.front{filter:none;box-shadow:0 40px 90px -30px rgba(0,0,0,.6),inset 0 0 0 1px var(--lime-line),0 0 60px -20px var(--lime)}
+.anc svg{width:100%;height:auto;display:block;color:var(--ink)}
+.anc figcaption{margin-top:12px}
+.anc b{display:block;font-family:var(--f-brand);font-size:1.55rem;font-weight:700}
+.anc span{display:block;font-size:1.02rem;line-height:1.5;color:var(--ink-2);margin-top:8px}
+.cv-arm{opacity:0;z-index:1}
+/* учёные */
+.ch-sci .stage{display:flex;align-items:center;background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--lime) 6%,var(--bg)))}
+.yr-bg-old{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-family:var(--f-brand);font-weight:700;font-size:clamp(5rem,16vw,15rem);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--ink) 14%,transparent);white-space:nowrap;pointer-events:none}
+.track{display:flex;gap:clamp(36px,5vw,80px);padding:0 calc(50% - 190px);will-change:transform;position:relative;z-index:2;margin-top:6vh}
+.sci{flex:none;width:380px;margin:0;cursor:pointer;transform:scale(calc(1 - var(--d,1)*.12));opacity:calc(1 - var(--d,1)*.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.sci:focus-visible{outline:2px solid var(--lime-line);outline-offset:8px;border-radius:24px}
+.sci-3d{position:relative;width:100%;aspect-ratio:200/240;transform-style:preserve-3d;perspective:900px;border-radius:30px;background:linear-gradient(160deg,color-mix(in srgb,var(--ink) 6%,transparent),transparent);box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s}
+.sci-3d .pl{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(calc(var(--z)*1px));filter:drop-shadow(0 calc(var(--z)*.25px) calc(var(--z)*.3px) rgba(0,0,0,.25))}
+.sci.zoom{z-index:5}.sci.zoom .sci-3d{transform-origin:center}
+.sci.zoom{transform:scale(1.18)!important;opacity:1!important}
+.sci figcaption{margin-top:18px}
+.sci .yr{display:block;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime-ink);font-weight:600}
+.sci b{display:block;font-family:var(--f-brand);font-size:1.55rem;font-weight:700;margin:4px 0 6px;line-height:1.2}
+.sci p{margin:0;font-size:1.02rem;line-height:1.55;color:var(--ink-2)}
+.sci-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:.85rem;color:var(--ink-2);margin:0;white-space:nowrap}
+/* этапы авиационной метеорологии */
+.ch-stg .stage{background:radial-gradient(70% 60% at 50% 60%,color-mix(in srgb,var(--lime) 10%,var(--bg)),var(--bg))}
+.stg{position:absolute;left:50%;top:54%;width:min(1040px,88%);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;opacity:0;visibility:hidden}
+@media (max-width:800px){.stg{grid-template-columns:1fr}}
+.stg-ic svg{width:100%;height:auto}
+.stg-ic .ln,.ch-wc .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stg-ic .fl,.ch-wc .fl{fill:var(--lime)}
+.stg-ic .tx,.ch-wc .tx{fill:var(--ink-2);font-size:11px;font-family:var(--f-mono)}
+.stg-y{display:block;font-family:var(--f-brand);font-weight:700;font-size:clamp(2.6rem,6vw,5.4rem);letter-spacing:-.04em;line-height:1;background:linear-gradient(100deg,var(--ink),var(--lime-ink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stg h3{font-family:var(--f-brand);font-weight:700;font-size:clamp(1.2rem,2vw,1.8rem);margin:16px 0 10px;line-height:1.2}
+.stg p{margin:0;font-size:1.15rem;line-height:1.65;color:var(--ink-2);max-width:48ch}
+.stg-dots{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);display:flex;gap:10px}
+.stg-dots i{width:34px;height:4px;border-radius:4px;background:var(--line);transition:background .4s}
+.stg-dots i.on{background:var(--lime)}
+/* определения */
+.ch-def .stage{background:var(--bg)}
+.greek{position:absolute;inset:0;opacity:0;pointer-events:none}
+.greek span{position:absolute;left:50%;top:50%;font-family:var(--f-brand);font-weight:700;font-size:clamp(2.2rem,6vw,5.8rem);letter-spacing:-.03em;color:var(--ink);text-align:center;white-space:nowrap}
+.greek small{display:block;font-size:.22em;letter-spacing:.1em;color:var(--lime-ink);font-weight:500;margin-top:10px}
+.greek .g1{transform:translate(-70%,-50%)}.greek .g1{margin-left:-24%}.greek .g2{margin-left:4%}
+.greek .gw{transform:translate(-50%,-50%);opacity:0;background:linear-gradient(100deg,var(--ink) 20%,var(--lime-ink) 50%,var(--ink) 80%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+/* погода и климат */
+.ch-wc .stage{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--lime) 7%,var(--bg)))}
+.wc{position:absolute;left:50%;top:52%;width:min(1000px,90%);text-align:center;opacity:0;visibility:hidden;z-index:2}
+.metar{font-family:var(--f-mono);font-size:clamp(1rem,2.4vw,2rem);font-weight:600;letter-spacing:.02em;display:flex;flex-wrap:wrap;justify-content:center;gap:.4em .55em;margin:10px 0 22px}
+.metar span{opacity:.18;transition:opacity .5s,color .5s}.metar span.on{opacity:1;color:var(--lime-ink)}
+.metar-d{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.metar-d span{font-size:.8rem;padding:7px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);background:var(--glass);opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.metar-d span.on{opacity:1;transform:none}
+.wc .note{margin:18px auto 0}
+.clim{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:280px;margin:10px auto 0;max-width:820px}
+.cb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cb i{position:absolute;left:18%;right:18%;bottom:50%;height:calc(var(--h)*45%);border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--lime),color-mix(in srgb,var(--lime) 30%,transparent));transform-origin:bottom;transform:scaleY(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cb i[style*="--up:0"]{bottom:auto;top:50%;border-radius:0 0 8px 8px;background:linear-gradient(0deg,#6FD3FF,color-mix(in srgb,#6FD3FF 30%,transparent));transform-origin:top}
+.cb.on i{transform:none}
+.cb em{position:absolute;top:2px;font-style:normal;font-size:.72rem;font-family:var(--f-mono);opacity:0;transition:opacity .6s}.cb.on em{opacity:1}
+.cb span{position:absolute;bottom:2px;font-size:.66rem;color:var(--ink-2)}
+.clim::before{content:"";position:absolute}
+.facs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:12px;text-align:left}
+@media (max-width:800px){.facs{grid-template-columns:1fr}}
+.fac{padding:18px;border-radius:24px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.fac svg{width:100%;height:auto;max-height:130px}
+.fac b{display:block;font-family:var(--f-brand);font-size:.95rem;margin:10px 0 6px}
+.fac span{font-size:.78rem;line-height:1.5;color:var(--ink-2)}
+.fac .am{stroke:#F2B33D}
+.fac .rays{animation:rays 3s ease-in-out infinite}@keyframes rays{50%{transform:translateX(8px)}}
+.fac .flow{stroke-dasharray:14 10;animation:flow 2.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-48}}
+.wc .small{font-size:.82rem;color:var(--ink-2);max-width:70ch;margin:16px auto 0}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px;text-align:left}
+.uses div{padding:22px;border-radius:24px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px}
+.uses b{font-family:var(--f-brand);font-size:1.4rem}
+.uses span{font-size:.86rem;padding-left:18px;position:relative}.uses span::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--lime)}
+/* модель атмосферы */
+.ch-atm{padding:12vh 0 4vh}
+.atm-head{text-align:center;padding:0 var(--wp);margin-bottom:28px}
+.atm-head h2{font-family:var(--f-brand);font-weight:700;font-size:clamp(1.8rem,3.6vw,3.4rem);letter-spacing:-.03em;margin:0}
+.try{font-size:1.02rem;margin:14px auto 0;max-width:52ch;color:var(--ink-2)}
+.atm-box{position:relative;height:min(82vh,820px);margin:0 var(--wp);border-radius:32px;overflow:hidden;background:#020304;box-shadow:0 40px 100px -40px rgba(0,0,0,.6)}
+.atm-box .cv{cursor:grab;touch-action:none}.atm-box .cv:active{cursor:grabbing}
+.lbls-atm .lb{font-size:.72rem}
+.atm-ui{position:absolute;left:20px;right:20px;bottom:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:14px;align-items:end;z-index:3;color:#fff;
+  padding:16px 18px;border-radius:24px;background:rgba(10,12,8,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+@media (max-width:900px){.atm-ui{grid-template-columns:1fr}}
+.atm-ui .ctl label{color:rgba(255,255,255,.7)}.atm-ui .ctl output{color:#C6F432}
+.atm-ro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.atm-ro .ro{background:rgba(255,255,255,.06);padding:10px 12px}.atm-ro .ro .v{font-size:1.2rem;color:#fff}.atm-ro .ro.hl .v{color:#C6F432}.atm-ro .ro .l,.atm-ro .ro .s{color:rgba(255,255,255,.6)}
+.atm-btn{display:flex;flex-direction:column;gap:8px}.atm-btn .btn{height:36px;color:#fff;font-size:.78rem}
+.drag-hint{position:absolute;left:50%;top:22px;transform:translateX(-50%);color:#fff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;opacity:.85;transition:opacity .8s;z-index:3;pointer-events:none}
+.drag-hint i{width:26px;height:26px;border-radius:50%;border:1.5px solid #C6F432;animation:dh 2.4s ease-in-out infinite}
+@keyframes dh{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+.atm-box.used .drag-hint{opacity:0}
+.atm-box.no-gl::after{content:"Для модели нужен браузер с поддержкой WebGL";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:.9rem}
+.atm-def{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);padding:60px var(--wp) 0;align-items:start}
+@media (max-width:900px){.atm-def{grid-template-columns:1fr}}
+.atm-def p{line-height:1.7;max-width:70ch}
+.atm-def b{color:var(--lime-ink)}
+.mass{display:flex;flex-direction:column;gap:14px;padding-top:44px}
+.mrow{display:grid;grid-template-columns:110px 1fr 60px;gap:12px;align-items:center;font-size:.82rem}
+.mrow i{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.mrow i b{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--lime-line),var(--lime));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.mrow.in i b{width:var(--w)}
+.mrow em{font-style:normal;font-family:var(--f-mono);color:var(--lime-ink)}
+.no-gl .ch-space .stage{background:radial-gradient(60% 50% at 50% 50%,#2a1a06,#000)}
+@media (prefers-reduced-motion:reduce){.scroll-hint i::after,.drag-hint i,.fac .rays,.fac .flow{animation:none}}
+/* ===== 1.1 – космос: подпись слева, объект справа ===== */
+.is-story .story::before{content:none!important;display:none!important}
+.ch-space .scrim{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(2,3,5,.82) 0%,rgba(2,3,5,.55) 30%,rgba(2,3,5,0) 58%)}
+.ch-space .cap.sp{left:clamp(28px,6vw,120px);top:50%;width:min(600px,40vw);text-align:left;transform:translateY(calc(-50% + var(--y,0px)))}
+.ch-space .cap.sp h2{font-size:clamp(2.3rem,4.3vw,4.4rem);line-height:1.02;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.ch-space .cap.sp p{margin:22px 0 0;max-width:34ch;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.55;opacity:.9}
+.ch-space .cap.sp .eyebrow{font-size:.8rem;margin-bottom:16px}
+.ch-space .lb{font-size:.8rem;z-index:3}
+.sp-dots{position:absolute;right:clamp(16px,2.2vw,34px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:3}
+.sp-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28);transition:background .4s,transform .4s}
+.sp-dots i.on{background:#C6F432;transform:scale(1.5)}
+@media (max-width:900px),(max-aspect-ratio:9/10){
+ .ch-space .scrim{background:linear-gradient(0deg,rgba(2,3,5,.88) 0%,rgba(2,3,5,.6) 32%,rgba(2,3,5,0) 58%)}
+ .ch-space .cap.sp{left:20px;right:20px;width:auto;top:auto;bottom:56px;transform:translateY(var(--y,0px))}
+ .ch-space .cap.sp h2{font-size:clamp(1.9rem,8vw,2.8rem)}
+ .ch-space .cap.sp p{font-size:1rem;max-width:none}
+ .sp-dots{display:none}}
+
+/* ===== 01.12 (часть 3): бесшовные переходы, подписи сбоку, крупнее текст ===== */
+.stage>.veil{position:absolute;inset:0;z-index:20;background:var(--bg);pointer-events:none;opacity:0}
+.cap.side{left:clamp(28px,6vw,120px);top:50%;width:min(560px,38vw);text-align:left;z-index:3}
+.cap.side h2{font-size:clamp(2.2rem,4vw,4rem)}
+.cap.side p{margin:20px 0 0;max-width:32ch;font-size:clamp(1.05rem,1.35vw,1.3rem)}
+.scrim-anc{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 30%,transparent 55%)}
+.cap p{font-size:clamp(1rem,1.3vw,1.25rem)}
+.cap h2{font-size:clamp(2.2rem,4.6vw,4.6rem)}
+.sci-3d .pl.prop{filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+.sci-tl{position:absolute;left:12%;right:12%;bottom:64px;height:34px;z-index:3}
+.sci-tl .bar{position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.sci-tl .bar b{position:absolute;inset:0;background:var(--lime-line);transform-origin:left;transform:scaleX(0)}
+.sci-tl span{position:absolute;left:calc(var(--x)*100%);top:11px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);transition:box-shadow .4s,background .4s,transform .4s}
+.sci-tl span.past{box-shadow:inset 0 0 0 2px var(--lime-line)}
+.sci-tl span.on{background:var(--lime);box-shadow:0 0 0 5px color-mix(in srgb,var(--lime) 25%,transparent);transform:scale(1.2)}
+.sci-tl em{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:.85rem;font-weight:600;color:var(--lime-ink);opacity:0;transition:opacity .4s}
+.sci-tl span.on em{opacity:1}
+@media (max-width:900px),(max-aspect-ratio:9/10){
+ .cap.side{left:20px;right:20px;width:auto;top:auto;bottom:48px;transform:none}
+ .scrim-anc{background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 35%,transparent 60%)}
+ .sci{width:300px}.track{padding:0 calc(50% - 150px)}.sci-tl{left:6%;right:6%}}
+@media (min-width:901px) and (min-aspect-ratio:9/10){.cap.side{top:50%!important;bottom:auto!important;height:auto!important}}
+.ch-sci .cap.top{top:12%}
+.ch-sci .cap.top h2{font-size:clamp(2rem,3.6vw,3.6rem)}
+.sci{width:clamp(250px,33vh,380px)}
+.track{padding:0 calc(50% - clamp(125px,16.5vh,190px));margin-top:18vh}
+.sci-tl{bottom:56px}
+/* крупнее текст на карточках (экраны ноутбуков) */
+.metar-d span{font-size:1rem;padding:9px 16px}
+.cb em{font-size:.95rem}.cb span{font-size:.85rem}
+.fac b{font-size:1.25rem}.fac span{font-size:1.02rem}
+.wc .small,.wc .note{font-size:1rem}
+.uses b{font-size:1.6rem}.uses span{font-size:1.05rem}
+.fac{padding:24px}
+
+</style>
+</head>
+<body>
+<script>
+(function(){
+const {f,sg,ro,ISA,slider,vals,out,bind}=FP; const FT=ISA.FT;
+const hs=[];for(let h=0;h<=20000;h+=250)hs.push(h);
+const PLAIN=b=>`<div class="plain"><div class="kick">Простыми словами</div>${b}</div>`;
+
+/* ---------- векторные портреты учёных (собственная стилизованная графика) ----------
+   Каждый портрет – пять слоёв (фон, одежда, лицо, волосы, предмет-символ), которые разносятся по глубине для объёма.
+   Лица различаются формой, цветом кожи, глазами, носом, морщинами, причёской и бородой. */
+const PORT=(()=>{
+ const INK='#1A1C17';
+ const FACE={oval:'M70 92 Q70 52 100 50 Q130 52 130 92 Q131 128 100 146 Q69 128 70 92Z',
+  round:'M66 96 Q66 54 100 52 Q134 54 134 96 Q134 134 100 146 Q66 134 66 96Z',
+  long:'M72 90 Q72 48 100 46 Q128 48 128 90 Q129 134 100 154 Q71 134 72 90Z',
+  square:'M68 90 Q68 52 100 50 Q132 52 132 90 L131 120 Q126 140 100 146 Q74 140 69 120Z',
+  wide:'M62 98 Q62 54 100 52 Q138 54 138 98 Q138 136 100 148 Q62 136 62 98Z'};
+ const face=(o)=>{const sk=o.skin||'#EAC9A6',skd=o.skind||'#C99C78',w=o.face==='wide'||o.face==='round'?4:0;
+  let s=`<path d="${FACE[o.face||'oval']}" fill="${sk}" stroke="${INK}" stroke-width="2"/>`;
+  s+=`<path d="M${70-w} 96 q-8 2 -6 12 q2 9 9 8" fill="${sk}" stroke="${INK}" stroke-width="2"/><path d="M${130+w} 96 q8 2 6 12 q-2 9 -9 8" fill="${sk}" stroke="${INK}" stroke-width="2"/>`;
+  const by=o.brow||88,bw=o.browW||2.6,bc=o.browc||INK;
+  s+=o.browT==='arch'?`<path d="M78 ${by+1} q9 -9 18 -1 M104 ${by} q9 -8 18 1" stroke="${bc}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`
+   :o.browT==='heavy'?`<path d="M78 ${by} l18 -2 l0 3 l-18 2Z M104 ${by-2} l18 2 l0 3 l-18 -2Z" fill="${bc}" stroke="${bc}" stroke-width="2" stroke-linejoin="round"/>`
+   :`<path d="M80 ${by} q8 -5 15 -1 M105 ${by-1} q7 -4 15 1" stroke="${bc}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+  const ey=by+9;
+  if(o.eyes==='almond')s+=`<path d="M82 ${ey} q6 -5 12 0 q-6 4 -12 0Z M106 ${ey} q6 -5 12 0 q-6 4 -12 0Z" fill="#fff" stroke="${INK}" stroke-width="1.4"/><circle cx="88" cy="${ey-.5}" r="2.4" fill="${INK}"/><circle cx="112" cy="${ey-.5}" r="2.4" fill="${INK}"/>`;
+  else if(o.eyes==='tired')s+=`<path d="M82 ${ey} q6 4 12 0 M106 ${ey} q6 4 12 0" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M83 ${ey+5} q5 2 10 0 M107 ${ey+5} q5 2 10 0" stroke="${skd}" stroke-width="1.4" fill="none"/>`;
+  else if(o.eyes==='round')s+=`<circle cx="88" cy="${ey}" r="4.2" fill="#fff" stroke="${INK}" stroke-width="1.4"/><circle cx="112" cy="${ey}" r="4.2" fill="#fff" stroke="${INK}" stroke-width="1.4"/><circle cx="88.5" cy="${ey+.5}" r="2.2" fill="${INK}"/><circle cx="112.5" cy="${ey+.5}" r="2.2" fill="${INK}"/>`;
+  else s+=`<ellipse cx="88" cy="${ey}" rx="3.2" ry="2.4" fill="${INK}"/><ellipse cx="112" cy="${ey}" rx="3.2" ry="2.4" fill="${INK}"/>`;
+  if(o.glasses)s+=`<circle cx="88" cy="${ey}" r="8.5" fill="rgba(255,255,255,.12)" stroke="${INK}" stroke-width="1.8"/><circle cx="112" cy="${ey}" r="8.5" fill="rgba(255,255,255,.12)" stroke="${INK}" stroke-width="1.8"/><path d="M96.5 ${ey}h7 M79.5 ${ey-1} l-9 -3 M120.5 ${ey-1} l9 -3" stroke="${INK}" stroke-width="1.6"/>`;
+  if(o.nose==='hook')s+=`<path d="M100 ${ey-1} q8 10 4 18 q-4 3 -9 0" fill="none" stroke="${skd}" stroke-width="2.2" stroke-linecap="round"/>`;
+  else if(o.nose==='button')s+=`<path d="M99 ${ey+6} q-5 8 0 11 q5 1 7 -2" fill="none" stroke="${skd}" stroke-width="2.2" stroke-linecap="round"/>`;
+  else if(o.nose==='long')s+=`<path d="M100 ${ey-2} l-5 22 q5 4 11 0" fill="none" stroke="${skd}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  else s+=`<path d="M100 ${ey-1} q-4 12 -6 18 q5 3 10 0" fill="none" stroke="${skd}" stroke-width="2" stroke-linecap="round"/>`;
+  if(o.wr)s+=`<path d="M84 ${by-9} q16 -4 32 0 M86 ${by-14} q14 -3 28 0 M78 ${ey+2} l-4 3 M122 ${ey+2} l4 3 M86 118 q-4 6 -2 12 M114 118 q4 6 2 12" stroke="${skd}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  if(o.blush)s+=`<ellipse cx="80" cy="${ey+15}" rx="7" ry="4" fill="#E58C7A" opacity=".35"/><ellipse cx="120" cy="${ey+15}" rx="7" ry="4" fill="#E58C7A" opacity=".35"/>`;
+  if(!o.beard||o.beard==='short'||o.beard==='goatee')s+=o.mouth==='smile'?`<path d="M89 127 q11 8 22 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`:`<path d="M91 128 q9 4 18 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+  if(o.chin)s+=`<path d="M94 140 q6 3 12 0" stroke="${skd}" stroke-width="1.4" fill="none"/>`;
+  return s};
+ const hair=(o)=>{const c=o.hairc||'#5A4632',b=o.beardc||c;let s='';
+  switch(o.hair){
+   case 'bald':s+=`<path d="M69 98 q-4 -22 6 -30 M131 98 q4 -22 -6 -30" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M86 58 q10 -4 20 -2" stroke="#fff" stroke-width="3" opacity=".35" fill="none" stroke-linecap="round"/>`;break;
+   case 'curly':for(let i=0;i<11;i++){const a=Math.PI*(1.05+i*.09);s+=`<circle cx="${100+Math.cos(a)*33}" cy="${84+Math.sin(a)*36}" r="9" fill="${c}" stroke="${INK}" stroke-width="1.4"/>`}break;
+   case 'recede':s+=`<path d="M68 96 q-2 -26 12 -36 M132 96 q2 -26 -12 -36" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M84 54 q16 -6 32 0" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`;break;
+   case 'long':s+=`<path d="M64 140 Q56 70 80 50 Q100 38 120 50 Q144 70 136 140 Q128 108 128 84 Q120 60 100 58 Q80 60 72 84 Q72 108 64 140Z" fill="${c}" stroke="${INK}" stroke-width="1.6"/><path d="M76 70 q-6 30 -6 60 M124 70 q6 30 6 60" stroke="${INK}" stroke-width="1" opacity=".35" fill="none"/>`;break;
+   case 'longcurl':s+=`<path d="M64 140 Q54 70 80 50 Q100 38 120 50 Q146 70 136 140 Q126 116 128 86 Q120 60 100 60 Q80 60 72 86 Q74 116 64 140Z" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`;for(let i=0;i<6;i++)s+=`<circle cx="${64+i%2*6}" cy="${96+i*8}" r="5" fill="${c}" stroke="${INK}" stroke-width="1"/><circle cx="${136-i%2*6}" cy="${96+i*8}" r="5" fill="${c}" stroke="${INK}" stroke-width="1"/>`;break;
+   case 'wig':s+=`<path d="M68 82 Q70 46 100 44 Q130 46 132 82 Q118 62 100 62 Q82 62 68 82Z" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`;for(let i=0;i<3;i++)s+=`<ellipse cx="60" cy="${90+i*14}" rx="10" ry="7" fill="${c}" stroke="${INK}" stroke-width="1.4"/><ellipse cx="140" cy="${90+i*14}" rx="10" ry="7" fill="${c}" stroke="${INK}" stroke-width="1.4"/>`;s+=`<path d="M100 62 v-14" stroke="${INK}" stroke-width="1" opacity=".3"/>`;break;
+   case 'side':s+=`<path d="M68 104 q-3 -30 10 -44 q22 -14 44 0 q13 14 10 44 q-4 -26 -16 -34 q-16 -8 -32 0 q-12 8 -16 34Z" fill="${c}" stroke="${INK}" stroke-width="1.4"/><path d="M80 62 q10 -8 34 -4" stroke="${INK}" stroke-width="1.2" opacity=".5" fill="none"/>`;break;
+   case 'short':s+=`<path d="M70 90 Q68 54 100 50 Q132 54 130 90 Q126 66 100 64 Q74 66 70 90Z" fill="${c}" stroke="${INK}" stroke-width="1.6"/>`;break;
+   case 'crop':s+=`<path d="M70 86 Q70 50 100 48 Q130 50 130 86 Q124 60 108 58 Q100 64 90 58 Q76 62 70 86Z" fill="${c}" stroke="${INK}" stroke-width="1.6"/><path d="M90 58 q-6 6 -6 14" stroke="${INK}" stroke-width="1.2" fill="none" opacity=".5"/>`;break;}
+  switch(o.beard){
+   case 'short':s+=`<path d="M74 112 Q78 146 100 150 Q122 146 126 112 Q120 132 100 134 Q80 132 74 112Z" fill="${b}" stroke="${INK}" stroke-width="1.4"/>`;break;
+   case 'goatee':s+=`<path d="M92 134 Q100 152 108 134 Q100 138 92 134Z" fill="${b}" stroke="${INK}" stroke-width="1.4"/>`;break;
+   case 'full':s+=`<path d="M72 106 Q72 156 100 164 Q128 156 128 106 Q122 134 100 136 Q78 134 72 106Z" fill="${b}" stroke="${INK}" stroke-width="1.6"/><path d="M90 142 q2 10 6 16 M110 142 q-2 10 -6 16" stroke="${INK}" stroke-width="1" fill="none" opacity=".4"/>`;break;
+   case 'curly':s+=`<path d="M72 106 Q72 156 100 164 Q128 156 128 106 Q122 134 100 136 Q78 134 72 106Z" fill="${b}" stroke="${INK}" stroke-width="1.6"/>`;for(let i=0;i<7;i++)s+=`<circle cx="${80+i*6.7}" cy="${148+Math.sin(i*1.3)*6}" r="6" fill="${b}" stroke="${INK}" stroke-width="1"/>`;break;
+   case 'long':s+=`<path d="M72 106 Q70 170 100 196 Q130 170 128 106 Q122 134 100 136 Q78 134 72 106Z" fill="${b}" stroke="${INK}" stroke-width="1.6"/><path d="M92 150 q-2 20 6 36 M108 150 q2 20 -6 36" stroke="${INK}" stroke-width="1" fill="none" opacity=".5"/>`;break;
+   case 'fork':s+=`<path d="M74 108 Q74 150 92 176 L100 160 L108 176 Q126 150 126 108 Q120 134 100 136 Q80 134 74 108Z" fill="${b}" stroke="${INK}" stroke-width="1.6"/>`;break;}
+  if(o.moust==='curl')s+=`<path d="M86 124 Q93 117 100 122 Q107 117 114 124 q6 -2 8 -8 q-2 9 -10 11 Q106 126 100 125 Q94 126 88 127 q-8 -2 -10 -11 q2 6 8 8Z" fill="${o.beardc||c}" stroke="${INK}" stroke-width="1.1"/>`;
+  else if(o.moust)s+=`<path d="M84 124 Q92 116 100 122 Q108 116 116 124 Q108 128 100 126 Q92 128 84 124Z" fill="${o.beardc||c}" stroke="${INK}" stroke-width="1.2"/>`;
+  if(o.side)s+=`<path d="M70 96 q-2 22 8 32 M130 96 q2 22 -8 32" stroke="${b}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  if(o.hat==='wreath')for(let i=0;i<9;i++){const a=Math.PI*(1.08+i*.105);s+=`<ellipse cx="${100+Math.cos(a)*34}" cy="${86+Math.sin(a)*36}" rx="7" ry="3.4" transform="rotate(${a*180/Math.PI+90} ${100+Math.cos(a)*34} ${86+Math.sin(a)*36})" fill="#7FA600" stroke="${INK}" stroke-width="1"/>`}
+  if(o.hat==='cap')s+=`<path d="M64 72 Q68 32 104 34 Q140 36 138 72 Q100 58 64 72Z" fill="#3B2A22" stroke="${INK}" stroke-width="1.6"/>`;
+  if(o.hat==='band')s+=`<path d="M70 70 Q100 60 130 70" stroke="#B9965A" stroke-width="5" fill="none"/>`;
+  return s};
+ const body=(o)=>{const c=o.cloth||'#C9C2B0';let s=`<path d="M30 240 Q34 176 82 160 L118 160 Q166 176 170 240Z" fill="${c}" stroke="${INK}" stroke-width="2"/>`;
+  switch(o.wear){
+   case 'toga':s+=`<path d="M60 186 Q100 214 150 176 M52 206 Q100 236 160 196 M118 162 Q130 200 126 240" stroke="${INK}" stroke-width="1.4" fill="none" opacity=".55"/>`+(o.sash?`<path d="M118 162 Q150 200 156 240 L140 240 Q134 204 108 166Z" fill="${o.sash}" stroke="${INK}" stroke-width="1.4"/>`:'');break;
+   case 'robe':s+=`<path d="M100 166 V240" stroke="${INK}" stroke-width="1.4" opacity=".5"/><path d="M82 160 Q100 176 118 160" stroke="#8C7B5A" stroke-width="4" fill="none"/>`;break;
+   case 'ruff':s+=`<ellipse cx="100" cy="162" rx="40" ry="11" fill="#F4F1E8" stroke="${INK}" stroke-width="1.6"/>`;for(let i=0;i<9;i++)s+=`<path d="M${64+i*9} 156 q4 6 0 12" stroke="${INK}" stroke-width="1" fill="none" opacity=".6"/>`;break;
+   case 'lace':s+=`<path d="M70 160 L100 196 L130 160 Q118 182 100 184 Q82 182 70 160Z" fill="#F4F1E8" stroke="${INK}" stroke-width="1.6"/>`;break;
+   case 'coat18':s+=`<path d="M86 160 L100 210 L114 160" fill="#F4F1E8" stroke="${INK}" stroke-width="1.6"/><path d="M90 162 q10 12 20 0 q-4 14 -10 18 q-6 -4 -10 -18Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.2"/><path d="M82 162 L96 232 M118 162 L104 232" stroke="${INK}" stroke-width="1.6" fill="none"/>`;for(let i=0;i<4;i++)s+=`<circle cx="${90-i*1.5}" cy="${196+i*11}" r="2.6" fill="#D9B44A" stroke="${INK}" stroke-width=".8"/>`;break;
+   case 'frock':s+=`<path d="M86 160 L100 206 L114 160" fill="#FFFFFF" stroke="${INK}" stroke-width="1.6"/><path d="M92 166 l8 6 l8 -6 l-2 8 l-6 -2 l-6 2Z" fill="${INK}"/><path d="M82 162 L94 236 M118 162 L106 236" stroke="${INK}" stroke-width="1.6" fill="none"/>`;break;
+   case 'suit':s+=`<path d="M86 160 L100 204 L114 160" fill="#FFFFFF" stroke="${INK}" stroke-width="1.6"/><path d="M96 166 h8 l-2 8 l4 30 l-6 8 l-6 -8 l4 -30Z" fill="#7A2E2E" stroke="${INK}" stroke-width="1.2"/><path d="M82 162 L96 232 M118 162 L104 232" stroke="${INK}" stroke-width="1.6" fill="none"/>`;break;}
+  return s};
+ const neck=(o)=>`<path d="M88 140 L88 164 Q100 172 112 164 L112 140Z" fill="${o.skin||'#EAC9A6'}" stroke="${INK}" stroke-width="2"/>`;
+ /* предметы-символы: что прославило учёного */
+ const L2='#C6F432',ln=`stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
+ const PROP={
+  star:`<circle cx="160" cy="196" r="26" fill="#13202E" stroke="${INK}" stroke-width="2"/><circle cx="160" cy="196" r="11" fill="#FFD25A"/><circle cx="165" cy="193" r="10" fill="#13202E"/><path d="M146 182 l2 4 l4 1 l-4 1 l-2 4 l-1 -4 l-4 -1 l4 -1Z M174 206 l1.5 3 l3 1 l-3 1 l-1.5 3 l-1 -3 l-3 -1 l3 -1Z" fill="#fff"/>`,
+  scroll:`<path d="M134 178 h48 v40 h-48Z" fill="#F1E6C8" ${ln}/><path d="M130 176 a6 6 0 0 1 12 0 v44 a6 6 0 0 1 -12 0Z M178 176 a6 6 0 0 1 12 0 v44 a6 6 0 0 1 -12 0Z" fill="#E2D2A6" ${ln}/><path d="M146 188 h26 M146 196 h22 M146 204 h26 M146 212 h16" stroke="#8C7B5A" stroke-width="1.6"/>`,
+  halo:`<circle cx="160" cy="196" r="27" fill="#0F1A28" stroke="${INK}" stroke-width="2"/><circle cx="160" cy="196" r="19" fill="none" stroke="#BFE7FF" stroke-width="2.4" opacity=".9"/><circle cx="160" cy="196" r="7" fill="#FFE07A"/>`,
+  bath:`<path d="M134 196 h52 l-6 24 h-40Z" fill="#7FC4E8" ${ln}/><rect x="150" y="184" width="20" height="16" fill="#C9A46A" ${ln}/><path d="M160 180 v-14 M154 172 l6 -6 l6 6" stroke="${L2}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  anemo:`<path d="M160 230 V176 M160 176 h22 M182 176 v10" ${ln}/><path d="M176 186 h12 v22 h-12Z" fill="#E8D7B0" ${ln} transform="rotate(-18 182 186)"/><path d="M150 230 h20" ${ln}/><path d="M136 190 q8 -6 16 0 M134 200 q10 -6 18 0" stroke="#9FD0F0" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  thermo:`<circle cx="160" cy="174" r="11" fill="#E9F4FF" ${ln}/><path d="M157 184 v34 h6 v-34" fill="#E9F4FF" ${ln}/><path d="M146 206 h28 v22 h-28Z" fill="#7FC4E8" opacity=".8" ${ln}/><path d="M160 212 v-22" stroke="#E0503A" stroke-width="3"/>`,
+  baro:`<path d="M156 160 v58 h8 v-58" fill="#F2F2F2" ${ln}/><path d="M160 186 v32" stroke="#9AA3AD" stroke-width="5"/><path d="M140 212 h40 v16 h-40Z" fill="#B7C0C9" ${ln}/><text x="168" y="186" font-size="10" font-family="Arial" font-weight="700" fill="${L2}">760</text>`,
+  bolt:`<circle cx="160" cy="196" r="27" fill="#1C2333" stroke="${INK}" stroke-width="2"/><path d="M146 182 q6 -10 16 -6 q10 -6 16 4 q8 2 6 10 h-38 q-6 -4 0 -8Z" fill="#AEB7C4" ${ln}/><path d="M162 192 l-8 14 h8 l-6 14 l14 -18 h-8 l6 -10Z" fill="#FFD84A" ${ln}/>`,
+  map:`<rect x="132" y="172" width="56" height="48" rx="4" fill="#F4F1E8" ${ln}/><path d="M138 206 q14 -22 30 -10 q10 8 16 -4 M140 192 q12 -14 24 -6 q8 6 18 -6" stroke="#3A6EA5" stroke-width="1.6" fill="none"/><text x="153" y="211" font-size="12" font-family="Arial" font-weight="700" fill="#C0392B">Н</text>`,
+  sonde:`<circle cx="160" cy="172" r="16" fill="#F4F1E8" ${ln}/><path d="M160 188 v20" ${ln}/><rect x="150" y="208" width="20" height="16" rx="2" fill="${L2}" ${ln}/><path d="M154 214 h12 M154 219 h8" stroke="${INK}" stroke-width="1.2"/><path d="M176 212 q6 -4 0 -8 M180 216 q12 -8 0 -16" stroke="${L2}" stroke-width="1.8" fill="none"/>`};
+ return (o)=>{const L=(z,inner,cl='')=>`<svg class="pl${cl}" style="--z:${z}" viewBox="0 0 200 240" aria-hidden="true">${inner}</svg>`;
+  return L(0,`<circle cx="100" cy="112" r="92" fill="url(#${o.bg||'pg'})" opacity=".9"/>`)+L(18,body(o))+L(30,neck(o)+face(o))+L(46,hair(o))+(o.prop?L(70,PROP[o.prop],' prop'):'')};
+})();
+
+/* ---------- древние представления о мире: собственные векторные миниатюры ---------- */
+const ANC=(()=>{
+ const st='stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+ const L='var(--lime-line)';
+ const ele=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22 0 Q-24 -20 -6 -24 Q14 -26 20 -12 Q26 -14 28 -4 Q30 8 24 16 Q22 6 20 2 L20 14 M-18 0 V14 M-8 2 V14 M10 2 V14" ${st}/><circle cx="18" cy="-12" r="1.6" fill="currentColor"/></g>`;
+ const whale=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})"><path d="M-36 0 Q-30 -16 0 -16 Q30 -16 38 -4 Q40 4 30 6 Q0 10 -30 6 Q-40 10 -48 -2 Q-44 -6 -40 -4 Q-46 -12 -52 -10 Q-46 -2 -36 0Z" ${st}/><circle cx="26" cy="-6" r="1.6" fill="currentColor"/><path d="M14 -16 q2 -8 -2 -12 M14 -16 q6 -6 4 -12" ${st}/></g>`;
+ const sun=(x,y,r)=>{let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="${L}" stroke="currentColor" stroke-width="2"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<path d="M${x+Math.cos(a)*(r+4)} ${y+Math.sin(a)*(r+4)} L${x+Math.cos(a)*(r+11)} ${y+Math.sin(a)*(r+11)}" ${st}/>`}return s};
+ const star=(x,y)=>`<path d="M${x} ${y-4} L${x+1.2} ${y-1.2} L${x+4} ${y} L${x+1.2} ${y+1.2} L${x} ${y+4} L${x-1.2} ${y+1.2} L${x-4} ${y} L${x-1.2} ${y-1.2}Z" fill="currentColor"/>`;
+ const waves=(y)=>`<path d="M10 ${y} q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" ${st} opacity=".6"/>`;
+ const V=(inner)=>`<svg viewBox="0 0 260 200" aria-hidden="true">${inner}</svg>`;
+ return [
+  ['Индия','Земля лежит на слонах, слоны стоят на огромной черепахе.',V(`<path d="M40 70 Q130 40 220 70 Q130 92 40 70Z" ${st}/><path d="M110 64 l20 -34 l20 34" ${st}/><path d="M130 30 l-6 10 h12Z" fill="${L}"/>${ele(80,104,1.1)}${ele(130,100,1.1)}${ele(180,104,1.1)}<path d="M40 150 Q130 96 220 150 Q130 176 40 150Z" ${st}/><path d="M70 146 q20 -16 40 0 M110 140 q20 -16 40 0 M150 146 q20 -16 40 0" ${st} opacity=".6"/><path d="M220 150 q16 -4 18 8 q-8 6 -16 0" ${st}/><path d="M50 160 v14 M210 160 v14 M90 168 v10 M170 168 v10" ${st}/>`)],
+  ['Египет','Небо – богиня Нут, изогнувшаяся над Землёй, Земля – бог Геб.',V(`<path d="M26 176 Q30 34 130 26 Q230 34 234 176" ${st} stroke-width="10" stroke="${L}" opacity=".35"/><path d="M26 176 Q30 34 130 26 Q230 34 234 176" ${st}/>${[60,90,130,170,200,110,150].map((x,i)=>star(x,46+(i%3)*10)).join('')}<path d="M56 176 Q130 150 204 176" ${st}/><path d="M130 160 V96 M130 112 L104 82 M130 112 L156 82 M120 160 l10 -24 l10 24" ${st}/><circle cx="130" cy="90" r="7" ${st}/>${sun(64,120,8)}`)],
+  ['Греция','Плоский диск Земли омывает река-Океан, по небу проезжает колесница Солнца.',V(`<ellipse cx="130" cy="150" rx="108" ry="26" ${st}/><ellipse cx="130" cy="150" rx="84" ry="18" fill="${L}" opacity=".25" stroke="currentColor" stroke-width="2"/><path d="M40 150 q10 -6 20 0 M200 150 q10 -6 20 0" ${st} opacity=".6"/>${sun(176,58,12)}<path d="M90 70 q10 -14 26 -8 q6 -10 16 -4 l4 10 q-6 2 -10 0 l-4 12 M96 74 l-6 14 M108 74 l2 14" ${st}/><path d="M134 70 q14 0 26 -10 M30 110 Q130 20 230 110" ${st} opacity=".45" stroke-dasharray="4 6"/>`)],
+  ['Месопотамия','Земля – остров на опорах в мировом океане, сверху – твёрдый небесный свод.',V(`<path d="M30 120 Q130 0 230 120" ${st}/>${[70,100,130,160,190].map((x,i)=>star(x,70-(i%2)*14)).join('')}<path d="M40 120 Q130 104 220 120 Q130 138 40 120Z" fill="${L}" opacity=".35" stroke="currentColor" stroke-width="2"/><path d="M110 116 l12 -18 l12 18" ${st}/>${[60,90,120,150,180,205].map(x=>`<path d="M${x} 128 V176" ${st}/>`).join('')}${waves(182)}`)],
+  ['Китай','Мир держится на равновесии противоположностей: день и ночь, свет и тень.',V(`<circle cx="130" cy="100" r="66" ${st}/><path d="M130 34 A33 33 0 0 1 130 100 A33 33 0 0 0 130 166 A66 66 0 0 1 130 34Z" fill="currentColor"/><circle cx="130" cy="67" r="9" fill="${L}"/><circle cx="130" cy="133" r="9" fill="currentColor" stroke="${L}" stroke-width="3"/>${sun(36,40,9)}<path d="M222 34 a14 14 0 1 0 8 26 a11 11 0 1 1 -8 -26Z" fill="currentColor"/>`)],
+  ['Русь','Земля плоская и покоится на трёх китах в бескрайнем океане.',V(`<path d="M50 84 Q130 60 210 84 Q130 104 50 84Z" fill="${L}" opacity=".35" stroke="currentColor" stroke-width="2"/><path d="M96 80 l10 -16 l10 16 M126 76 l14 -22 l14 22" ${st}/>${whale(80,118,.85)}${whale(176,118,.85,1)}${whale(128,140,.9)}${waves(170)}${waves(186)}`)]];
+})();
+
+/* ---------- 1.1 – непрерывная страница-история ---------- */
+const SCI=[
+ ['Фалес Милетский','VI в. до н. э.','Первый греческий учёный-натурфилософ. По преданию, предсказал солнечное затмение и урожай олив по погоде.',{face:'long',skin:'#E3BE98',hair:'recede',hairc:'#E6E2D8',beard:'curly',beardc:'#E6E2D8',eyes:'tired',nose:'hook',wr:1,browc:'#CFCAC0',wear:'toga',cloth:'#D8D0BC',bg:'pg0',prop:'star'}],
+ ['Аристотель','≈ 350 г. до н. э.','«Метеорологика» – первое систематическое описание атмосферных явлений с попытками их объяснить.',{face:'square',skin:'#E8C29C',hair:'crop',hairc:'#5A4636',beard:'short',beardc:'#5A4636',eyes:'almond',nose:'straight',browT:'heavy',wear:'toga',cloth:'#E6DFCF',sash:'#7A3B2E',bg:'pg0',prop:'scroll'}],
+ ['Теофраст','IV в. до н. э.','«Книга знаков»: прогноз погоды по приметам, например по гало вокруг Солнца и Луны.',{face:'oval',skin:'#E6C6A2',hair:'short',hairc:'#8A8276',beard:'fork',beardc:'#8A8276',hat:'wreath',eyes:'round',nose:'long',wr:1,wear:'toga',cloth:'#CFC6AE',bg:'pg0',prop:'halo'}],
+ ['Архимед','III в. до н. э.','Закон выталкивающей силы. Без неё не понять, как растут кучевые и грозовые облака.',{face:'wide',skin:'#D9AE86',skind:'#B5875F',hair:'bald',hairc:'#D8D4CC',beard:'long',beardc:'#EEEBE4',eyes:'dot',nose:'button',wr:1,mouth:'smile',blush:1,wear:'toga',cloth:'#B9AE92',bg:'pg0',prop:'bath'}],
+ ['Леонардо да Винчи','≈ 1500 г.','Основы атмосферной оптики и первые проекты приборов: гигрометра и анемометра.',{face:'long',skin:'#E9CCAA',hair:'long',hairc:'#D8D2C4',beard:'long',beardc:'#D8D2C4',hat:'cap',eyes:'tired',nose:'long',wr:1,browT:'arch',browc:'#BDB6A8',wear:'robe',cloth:'#5A2F2A',bg:'pg1',prop:'anemo'}],
+ ['Галилео Галилей','1592 г.','Термоскоп – первый прибор, показывающий изменение температуры.',{face:'round',skin:'#EDC7A0',hair:'recede',hairc:'#B26E3C',beard:'short',beardc:'#C07A44',moust:1,eyes:'round',nose:'straight',browc:'#9A5A2E',blush:1,wear:'ruff',cloth:'#2E2A26',bg:'pg1',prop:'thermo'}],
+ ['Эванджелиста Торричелли','1643 г.','Ртутный барометр и открытие атмосферного давления.',{face:'oval',skin:'#F0D2B2',hair:'longcurl',hairc:'#2A1D14',moust:'curl',beardc:'#2A1D14',beard:'goatee',eyes:'almond',nose:'straight',browT:'arch',wear:'lace',cloth:'#1F2A3A',bg:'pg2',prop:'baro'}],
+ ['Михаил Ломоносов','XVIII в.','Изучал атмосферное электричество и первым указал на необходимость службы погоды и предсказания бурь.',{face:'wide',skin:'#F2D0B0',hair:'wig',hairc:'#ECE9E2',eyes:'round',nose:'button',blush:1,chin:1,mouth:'smile',wear:'coat18',cloth:'#4E6B3A',bg:'pg3',prop:'bolt'}],
+ ['Урбен Леверье','1855 г.','Первая карта погоды по сводкам, переданным по телеграфу, – начало службы погоды.',{face:'square',skin:'#E9C8A6',hair:'side',hairc:'#4A3A2C',side:1,beardc:'#4A3A2C',eyes:'dot',nose:'long',browT:'heavy',browc:'#3A2C20',wear:'frock',cloth:'#22252B',bg:'pg3',prop:'map'}],
+ ['Павел Молчанов','1930 г.','Первый в мире радиозонд: атмосферу начали измерять по высотам.',{face:'oval',skin:'#EBCBAA',hair:'short',hairc:'#3E3228',moust:1,beardc:'#3E3228',glasses:1,eyes:'dot',nose:'straight',wear:'suit',cloth:'#3A3F46',bg:'pg4',prop:'sonde'}]];
+const STAGES=[
+ ['1921–1940','Своя служба погоды для авиации','Специализированная авиационная метеослужба и сеть авиаметеостанций, первые метеоисследования в интересах авиации.','plane'],
+ ['1940–1960','Карты высот и разведка погоды','Карты барической топографии, воздушная разведка погоды, оперативно-прогностические центры.','map'],
+ ['1960–1990','Взгляд из космоса','Информация метеоспутников и метеорадиолокаторов, автоматические и самопишущие приборы на аэродромах.','sat'],
+ ['С 1990','Цифра и искусственный интеллект','Информационно-измерительные системы, автоматизация анализа, искусственный интеллект, наукастинг – прогноз на ближайшие 2–6 ч.','ai']];
+const ICON={
+ plane:`<svg viewBox="0 0 200 140"><path d="M30 70 H150 M60 52 H120 M60 88 H120 M70 52 V88 M110 52 V88 M150 70 l20 -8 v16Z M40 62 l-10 -14 h12 l10 14" class="ln"/><path d="M168 40 v40 M168 40 l14 6 l-14 6" class="ln"/><circle cx="168" cy="84" r="3" class="fl"/></svg>`,
+ map:`<svg viewBox="0 0 200 140"><path d="M20 110 Q60 60 100 80 T180 60 M20 80 Q60 30 100 50 T180 30 M20 130 Q70 90 110 105 T180 95" class="ln"/><text x="92" y="74" class="tx">500</text><path d="M120 30 h30 l6 -6 l6 6 h10 M140 30 v-8" class="ln"/></svg>`,
+ sat:`<svg viewBox="0 0 200 140"><rect x="86" y="30" width="28" height="22" rx="3" class="ln"/><path d="M86 41 H50 M114 41 H150" class="ln"/><rect x="34" y="34" width="16" height="14" class="fl" opacity=".5"/><rect x="150" y="34" width="16" height="14" class="fl" opacity=".5"/><path d="M60 128 a34 34 0 0 1 68 0Z" class="ln"/><path d="M94 128 V104 M94 104 l26 -26" class="ln"/><path d="M130 70 q10 10 0 20 M138 62 q18 18 0 36" class="ln"/></svg>`,
+ ai:`<svg viewBox="0 0 200 140"><rect x="70" y="40" width="60" height="60" rx="10" class="ln"/><path d="M84 40 v-12 M100 40 v-12 M116 40 v-12 M84 100 v12 M100 100 v12 M116 100 v12 M70 56 h-12 M70 84 h-12 M130 56 h12 M130 84 h12" class="ln"/><text x="100" y="76" class="tx" text-anchor="middle">ИИ</text><circle cx="166" cy="104" r="20" class="ln"/><path d="M166 104 V92 M166 104 l8 6" class="ln"/></svg>`};
+/* ---------- глава «космос»: остановки камеры (подпись показывается, только пока камера стоит у объекта) ---------- */
+const SPACE=[
+ {id:'all',e:'Начнём издалека',h:'Это наша<br>Солнечная система',p:'Солнце и восемь планет. Прокручивайте страницу – пролетим от окраины к Земле.'},
+ {kf:[['Нептун',75,.3,9],['Тритон',35,.08,7],['Нептун',-8,.06,4.3]],e:'Восьмая планета',h:'Нептун',p:'В 30 раз дальше от Солнца, чем Земля. Ветер в его атмосфере – до 2000 км/ч, самый сильный в Солнечной системе. Крупнейший спутник, Тритон, обращается в обратную сторону.'},
+ {kf:[['Уран',-80,.45,8],['Титания',-35,.12,8],['Уран',-28,.16,4.4]],e:'Седьмая планета',h:'Уран лежит на боку',p:'Его ось наклонена почти на 98°, поэтому полюса по очереди смотрят на Солнце. Рядом с Ураном и Нептуном пролетал только один аппарат – «Вояджер-2».'},
+ {kf:[['Сатурн',70,.7,10],['Титан',40,.12,5.5],['Сатурн',14,.2,6.6]],e:'Шестая планета',h:'Сатурн и его кольца',p:'Кольца – миллиарды ледяных глыб и пылинок толщиной местами всего десятки метров. Спутник Сатурна Титан – единственный спутник с плотной атмосферой.'},
+ {kf:[['Ио',50,.05,7],['Юпитер',30,0,5.5],['Юпитер',18,-.1,3.9]],e:'Пятая планета',h:'Юпитер – самая большая планета',p:'Мимо пролетает его спутник Ио – самое вулканически активное тело Солнечной системы. Видите красный овал? Это Большое Красное Пятно – вихрь, который наблюдают больше 150 лет. Он больше Земли.'},
+ {kf:[['Церера',115,.16,18],['Церера',88,.06,10],['Церера',62,.02,5.2]],e:'Между Марсом и Юпитером',h:'Пояс астероидов',p:'Миллионы каменных глыб размером от песчинки до сотен километров. Крупнейшая – карликовая планета Церера, почти 1000 км в поперечнике.'},
+ {kf:[['Деймос',45,.25,14],['Фобос',18,.1,12],['Марс',34,.38,4.6]],e:'Четвёртая планета',h:'Марс',p:'У Марса два маленьких спутника – Фобос и Деймос. Атмосфера у планеты есть, но давление у поверхности – меньше 1 % земного.'},
+ {kf:[['Меркурий',40,.12,9],['Венера',52,.1,4.8]],e:'Вторая и первая планеты',h:'Венера и Меркурий',p:'Венеру укрывают плотные облака, у поверхности давление почти в 100 раз больше земного. Ближе к Солнцу – Меркурий и солнечный зонд «Паркер».'},
+ {kf:[['Луна',30,.15,8],['Земля',55,.28,6.5],['Земля',38,.16,4.3]],e:'Третья от Солнца',h:'Это наша планета –<br>Земля',p:'Единственная известная планета, атмосферой которой можно дышать. Размеры и расстояния на этой схеме условные.'}];
+const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосфере',h1:'Атмосфера <em class="acc">как</em> рабочая среда',rpd:'Раздел 1',
+ story:String.raw`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pg" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#E9FFB0"/><stop offset=".6" stop-color="#C6F432" stop-opacity=".55"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></radialGradient><radialGradient id="pg0" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#E9FFB0"/><stop offset=".6" stop-color="#C6F432" stop-opacity=".55"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></radialGradient><radialGradient id="pg1" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#FFE6B0"/><stop offset=".6" stop-color="#E8A33A" stop-opacity=".55"/><stop offset="1" stop-color="#E8A33A" stop-opacity="0"/></radialGradient><radialGradient id="pg2" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#D4EBFF"/><stop offset=".6" stop-color="#4E9BE0" stop-opacity=".55"/><stop offset="1" stop-color="#4E9BE0" stop-opacity="0"/></radialGradient><radialGradient id="pg3" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#CFF7EA"/><stop offset=".6" stop-color="#2FB59A" stop-opacity=".55"/><stop offset="1" stop-color="#2FB59A" stop-opacity="0"/></radialGradient><radialGradient id="pg4" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#E6DCFF"/><stop offset=".6" stop-color="#8C6FE0" stop-opacity=".55"/><stop offset="1" stop-color="#8C6FE0" stop-opacity="0"/></radialGradient></defs></svg>
+ <section class="ch ch-space" style="height:${SPACE.length*165}vh"><div class="stage"><canvas class="cv"></canvas><div class="scrim"></div><div class="lbls"></div>
+  ${SPACE.map((s,i)=>`<div class="cap sp" data-k="${i}">${s.e?`<span class="eyebrow">${s.e}</span>`:''}<h2>${s.h}</h2><p>${s.p}</p></div>`).join('')}
+  <div class="sp-dots">${SPACE.map(()=>'<i></i>').join('')}</div>
+  <div class="scroll-hint"><i></i>прокрутите вниз</div></div></section>
+
+ <section class="ch ch-anc" style="height:700vh"><div class="stage">
+  <div class="cap dark" data-w="-1,0,.06,.1"><span class="eyebrow">Тысячи лет назад</span><h2>Люди пытались понять,<br>где они живут</h2><p>И каждый народ рисовал свою картину мира.</p></div>
+  <div class="ring-wrap"><div class="ring">${ANC.map((a,i)=>`<figure class="anc" style="--i:${i}">${a[2]}<figcaption><b>${a[0]}</b><span>${a[1]}</span></figcaption></figure>`).join('')}</div></div>
+  <div class="cap dark quote" data-w=".48,.51,.56,.59"><h2>«Всё течёт,<br>всё изменяется»</h2><p>Гераклит, древнегреческий философ</p></div>
+  <canvas class="cv cv-arm"></canvas>
+  <div class="scrim scrim-anc"></div>
+  <div class="cap dark side" data-w=".64,.68,.78,.81"><span class="eyebrow">Средние века</span><h2>Небесная сфера</h2><p>Птолемей: в центре мира – неподвижная Земля, вокруг вращаются Солнце, Луна и планеты.</p></div>
+  <div class="cap dark side" data-w=".84,.88,1.1,1.2"><span class="eyebrow">XVI век</span><h2>Коперник: в центре – Солнце</h2><p>Земля – одна из планет. Пора изучать, что происходит в её воздушной оболочке.</p></div></div></section>
+
+ <section class="ch ch-sci" style="height:800vh"><div class="stage">
+  <div class="cap dark top" data-w="-1,0,1.1,1.2"><span class="eyebrow">От примет – к приборам</span><h2>Как метеорология стала наукой</h2></div>
+  <div class="track">${SCI.map((s,i)=>`<figure class="sci" data-i="${i}" tabindex="0"><div class="sci-3d">${PORT(s[3])}</div><figcaption><span class="yr">${s[1]}</span><b>${s[0]}</b><p>${s[2]}</p></figcaption></figure>`).join('')}</div>
+  <div class="sci-tl" aria-hidden="true"><i class="bar"><b></b></i>${SCI.map((s,i)=>`<span style="--x:${(i/(SCI.length-1)).toFixed(4)}"><em>${s[1]}</em></span>`).join('')}</div><p class="sci-hint">Наведите курсор на портрет и поверните его. Нажмите, чтобы приблизить.</p></div></section>
+
+ <section class="ch ch-stg" style="height:500vh"><div class="stage">
+  <div class="cap dark top" data-w="-1,0,1.1,1.2"><span class="eyebrow">Авиационная метеорология</span><h2>Четыре этапа развития</h2></div>
+  ${STAGES.map((s,i)=>`<div class="stg" data-i="${i}"><div class="stg-ic">${ICON[s[3]]}</div><div class="stg-tx"><span class="stg-y">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div></div>`).join('')}
+  <div class="stg-dots">${STAGES.map(()=>'<i></i>').join('')}</div></div></section>
+
+ <section class="ch ch-def" style="height:600vh"><div class="stage">
+  <div class="cap dark" data-w="-1,0,.12,.16"><h2>Смотрим на небо –<br>и хотим знать,<br>что будет дальше</h2></div>
+  <div class="greek" aria-hidden="true"><span class="g1">μετέωρος<small>«небесный»</small></span><span class="g2">λογία<small>«учение»</small></span><span class="gw">Метеорология</span></div>
+  <div class="cap dark def" data-w=".38,.42,.52,.56"><span class="eyebrow">Определение</span><p class="big"><b>Метеорология</b> – научно-прикладная область знания о строении и свойствах атмосферы Земли и протекающих в ней физических и химических процессах.</p></div>
+  <div class="cap dark" data-w=".58,.62,.7,.74"><span class="eyebrow">А для пилота</span><h2>Та же наука,<br>но с главным вопросом:<br><em>можно ли лететь?</em></h2></div>
+  <div class="cap dark def" data-w=".76,.8,1.1,1.2"><span class="eyebrow">Определение</span><p class="big"><b>Авиационная метеорология</b> – специализированная прикладная отрасль метеорологии. Она изучает влияние метеорологических условий на авиационную технику и деятельность авиации и разрабатывает теоретические и методические основы метеорологического обеспечения полётов.</p></div></div></section>
+
+ <section class="ch ch-wc" style="height:800vh"><div class="stage">
+  <div class="cap dark top" data-w="-1,0,.08,.11"><h2>Погода и климат</h2><p>Два слова, которые пилот слышит каждый день.</p></div>
+  <div class="wc wc-w" data-w=".1,.13,.33,.36"><span class="eyebrow">Погода – то, что над аэродромом сейчас</span>
+   <div class="metar">${['ULLI','011430Z','25007MPS','6000','-SN','BKN012','M03/M05','Q1012'].map(g=>`<span>${g}</span>`).join(' ')}</div>
+   <div class="metar-d"><span>Пулково</span><span>1-е число, 14:30 UTC</span><span>ветер 250°, 7 м/с</span><span>видимость 6 км</span><span>слабый снег</span><span>облака от 360 м</span><span>−3 °C, точка росы −5 °C</span><span>давление 1012 гПа</span></div>
+   <p class="note">Учебный пример сводки METAR. Подробно – в разделе 6.</p></div>
+  <div class="cap dark def" data-w=".37,.4,.46,.49"><span class="eyebrow">Определение</span><p class="big"><b>Погода</b> – состояние атмосферы, характеризующееся комплексом атмосферных явлений и физических (метеорологических) величин в определённый момент или промежуток времени.</p></div>
+  <div class="wc wc-c" data-w=".5,.53,.62,.65"><span class="eyebrow">Климат – то, что здесь «обычно бывает»</span><div class="clim"></div><p class="note">Санкт-Петербург: средняя температура воздуха по месяцам за многолетний период, °C (округлённо).</p></div>
+  <div class="cap dark def" data-w=".66,.69,.74,.77"><span class="eyebrow">Определение</span><p class="big"><b>Климат</b> – многолетний, относительно устойчивый режим погоды в данном регионе, определяемый его географическими условиями. Представление о климате складывается на основе статистической обработки результатов многолетних наблюдений.</p></div>
+  <div class="wc wc-f" data-w=".78,.81,.88,.91"><span class="eyebrow">Климатообразующие факторы</span><div class="facs">
+   <div class="fac"><svg viewBox="0 0 160 120"><circle cx="80" cy="70" r="40" class="ln"/><path d="M80 30 a40 40 0 0 1 0 80" class="fl" opacity=".18"/><g class="rays"><path d="M0 58 H52 M0 70 H40 M0 82 H52" class="ln am"/></g><path d="M40 70 H120" class="ln" opacity=".4" stroke-dasharray="3 4"/></svg><b>Географическая широта</b><span>Чем выше широта, тем более косо падают лучи Солнца и тем меньше тепла.</span></div>
+   <div class="fac"><svg viewBox="0 0 160 120"><path class="ln flow" d="M10 40 Q50 10 90 40 T160 40 M0 70 Q40 40 80 70 T150 70 M10 100 Q50 70 90 100 T160 100"/></svg><b>Циркуляция атмосферы</b><span>Ветры переносят тепло и влагу на тысячи километров.</span></div>
+   <div class="fac"><svg viewBox="0 0 160 120"><rect x="10" y="78" width="44" height="30" class="fl" opacity=".9"/><rect x="58" y="78" width="44" height="30" class="ln"/><path d="M106 92 q11 -8 22 0 t22 0 M106 102 q11 -8 22 0 t22 0" class="ln"/><text x="32" y="70" class="tx" text-anchor="middle">снег</text><text x="80" y="70" class="tx" text-anchor="middle">суша</text><text x="128" y="70" class="tx" text-anchor="middle">вода</text></svg><b>Подстилающая поверхность</b><span>Снег, суша и вода по-разному отражают и копят тепло.</span></div></div>
+   <p class="small">Климатообразующие факторы – условия, которые обеспечивают атмосферу теплом и влагой и определяют динамику воздушных течений.</p></div>
+  <div class="wc wc-u" data-w=".92,.95,1.1,1.2"><span class="eyebrow">Где Вы встретите эти слова</span><div class="uses">
+   <div><b>Погода</b><span>прогноз в телефоне</span><span>сводки METAR и TAF перед вылетом</span><span>информация ATIS на подходе</span></div>
+   <div><b>Климат</b><span>климатическое описание аэродрома</span><span>роза ветров при выборе направления ВПП</span><span>подготовка к зиме: обработка от обледенения</span></div></div></div></div></section>
+
+ <section class="ch ch-atm"><div class="atm-head"><span class="eyebrow">Модель</span><h2>Атмосфера Земли – в масштабе</h2><p class="try">Попробуйте сами, всё у Вас в руках. Поворачивайте Землю, приближайте её и двигайте ползунки.</p></div>
+  <div class="atm-box"><canvas class="cv cv-atm"></canvas><div class="lbls lbls-atm"></div>
+   <div class="atm-ui"><div class="ctrls">${FP.slider('atK','Утолщение слоёв',1,60,1,1)}${FP.slider('atH','Высота',0,120,1,11)}</div><div class="atm-ro" data-ro></div>
+    <div class="atm-btn"><button class="btn" type="button" data-cam="far">Вся Земля</button><button class="btn" type="button" data-cam="limb">К горизонту</button></div></div>
+   <div class="drag-hint"><i></i>потяните, чтобы повернуть</div></div>
+  <div class="atm-def"><div><h3 class="h">Атмосфера и её масса</h3>
+   <p><b>Атмосфера</b> – газовая оболочка Земли, механическая смесь газов (воздух) и взвешенных в ней аэрозолей: пыли, капель воды, кристаллов льда, морских солей, продуктов горения. Резкой верхней границы нет: переход к межпланетному пространству постепенный.</p>
+   <p><b>Масса атмосферы</b> – около \(5{,}15\cdot10^{18}\) кг, примерно в миллион раз меньше массы Земли. Давление на уровне равно весу столба воздуха над единицей площади, поэтому доля массы ниже высоты \(H\):</p>
+   <p class="fm">\[\dfrac{m(H)}{m} = 1 - \dfrac{p(H)}{p_0}\]</p></div>
+   <div class="mass">${[[5,50],[10,75],[20,95],[30,99]].map(m=>`<div class="mrow"><span>ниже ${m[0]} км</span><i><b style="--w:${m[1]}%"></b></i><em>≈ ${m[1]} %</em></div>`).join('')}<p class="note">Половина всего воздуха – ниже 5 км, примерно на высоте полёта учебного самолёта.</p></div></div></section>`,
+ mount:{story(el){
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a||1e-6));return t*t*(3-2*t)};
+  const win=(p,w)=>ss(w[0],w[1],p)*(1-ss(w[2],w[3],p));
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGL=(()=>{try{const c=document.createElement('canvas');return !!(window.THREE&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}})();
+  if(!hasGL)el.classList.add('no-gl');
+  const chs=[...el.querySelectorAll('.ch')];
+  const prog=ch=>{const r=ch.getBoundingClientRect(),h=r.height-innerHeight;return h>0?clamp(-r.top/h):(r.top<innerHeight?1:0)};
+  const vis=ch=>{const r=ch.getBoundingClientRect();return r.bottom>-50&&r.top<innerHeight+50};
+  const caps=ch=>[...ch.querySelectorAll('[data-w]')].map(c=>({c,w:c.dataset.w.split(',').map(Number)}));
+  const capUpd=(list,p)=>list.forEach(({c,w})=>{const o=win(p,w),y=(1-ss(w[0],w[1],p))*40-ss(w[2],w[3],p)*40;c.style.opacity=o.toFixed(3);c.style.transform=c.classList.contains('side')?`translateY(calc(-50% + ${y.toFixed(1)}px))`:`translate(-50%,calc(-50% + ${y.toFixed(1)}px))`;c.style.visibility=o>.002?'visible':'hidden'});
+  /* ---- шум для текстур планет ---- */
+  const PM=new Uint8Array(512);{const a=[...Array(256).keys()];let s=11;for(let i=255;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}for(let i=0;i<512;i++)PM[i]=a[i&255]}
+  const fd=t=>t*t*(3-2*t),lp=(a,b,t)=>a+(b-a)*t;
+  const vn=(x,y,z)=>{const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=fd(x-X),v=fd(y-Y),w=fd(z-Z);const h=(i,j,k)=>PM[(PM[(PM[(X+i)&255]+Y+j)&255]+Z+k)&255]/255;
+   return lp(lp(lp(h(0,0,0),h(1,0,0),u),lp(h(0,1,0),h(1,1,0),u),v),lp(lp(h(0,0,1),h(1,0,1),u),lp(h(0,1,1),h(1,1,1),u),v),w)};
+  const fbm=(x,y,z,o)=>{let a=.5,s=0,f=1;for(let i=0;i<o;i++){s+=a*vn(x*f,y*f,z*f);f*=2.03;a*=.5}return s/(1-Math.pow(.5,o))};
+  const mix=(c1,c2,t)=>[lp(c1[0],c2[0],t),lp(c1[1],c2[1],t),lp(c1[2],c2[2],t)];
+  const tex=(w,h,fn,alpha)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),d=g.createImageData(w,h);
+   for(let j=0;j<h;j++){const lat=(.5-j/h)*Math.PI,cl=Math.cos(lat),y=Math.sin(lat);for(let i=0;i<w;i++){const lon=i/w*2*Math.PI,x=cl*Math.cos(lon),z=cl*Math.sin(lon);const r=fn(x,y,z,lat);const k=(j*w+i)*4;d.data[k]=r[0];d.data[k+1]=r[1];d.data[k+2]=r[2];d.data[k+3]=alpha?r[3]:255}}
+   g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
+  const TXL=window.THREE?new THREE.TextureLoader():null,TXC={};const ld=n=>{if(!TXC[n]){const t=TXL.load('assets/space/'+n);t.anisotropy=8;TXC[n]=t}return TXC[n]};
+  const earthTex=()=>ld('earth-2048.jpg');
+  const cloudTex=()=>tex(1024,512,(x,y,z)=>{const n=fbm(x*3+9,y*3.6,z*3,6);const a=clamp((n-.56)*2.6)*235;return [255,255,255,a]},true);
+  const bands=(cols,k,turb)=>(x,y,z,lat)=>{const n=fbm(x*3,y*3,z*3,4);const t=(Math.sin(lat*k+n*turb)+1)/2,u=(Math.sin(lat*k*2.3+n*turb*1.4)+1)/2;return mix(mix(cols[0],cols[1],t),cols[2],u*.5)};
+  const rocky=(c1,c2,f)=>(x,y,z)=>{const n=fbm(x*f,y*f,z*f,5);return mix(c1,c2,n)};
+  const glowTex=(c0,c1)=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),gr=g.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,c0);gr.addColorStop(.25,c1);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);return new THREE.CanvasTexture(c)};
+  const fresnel=(col,pow,str)=>new THREE.ShaderMaterial({uniforms:{c:{value:new THREE.Color(col)},p:{value:pow},s:{value:str}},vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:'uniform vec3 c;uniform float p,s;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-max(dot(vN,vV),0.),p)*s;gl_FragColor=vec4(c*f,f);}',transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.FrontSide});
+  const mkR=cv=>{const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio||1,2));return R};
+  const fit=(R,C,box)=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const s=R.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h){R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}};
+  const lblLayer=(box,items)=>{box.innerHTML=items.map((it,i)=>`<span class="lb${it.big?' big':''}" data-i="${i}"><i></i>${it.t}</span>`).join('');return [...box.children]};
+  const V3=new THREE.Vector3();
+  const place=(lbs,items,C,w,h,fnOp)=>items.forEach((it,i)=>{it.o.getWorldPosition(V3);const d=V3.distanceTo(C.position);V3.project(C);const e=lbs[i];
+   const op=V3.z<1?fnOp(it,d):0;if(op<.02){e.style.opacity=0;return}e.style.opacity=op.toFixed(2);e.style.transform=`translate(${((V3.x+1)/2*w).toFixed(1)}px,${((1-V3.y)/2*h).toFixed(1)}px)`});
+  const scenes=[];
+
+  /* ===== глава 1: Солнечная система =====
+     Путь камеры – цепочка остановок SPACE. Внутри остановки камера летит по ключевым кадрам kf (пролёт мимо спутников,
+     затем к планете), подпись видна только во время остановки; между остановками – плавный перелёт по дуге. */
+  {const ch=el.querySelector('.ch-space'),st=ch.querySelector('.stage'),hint=ch.querySelector('.scroll-hint'),scrim=ch.querySelector('.scrim');
+   const NS=SPACE.length,HOLD=.7,capEls=[...ch.querySelectorAll('.cap.sp')],dots=[...ch.querySelectorAll('.sp-dots i')];
+   const capA=k=>k===0?-1:k,capB=k=>k===NS-1?NS+1:k+HOLD;
+   const capW=(k,u)=>ss(capA(k),capA(k)+.08,u)*(1-ss(capB(k)-.08,capB(k),u));
+   const capsUpd=u=>{let mx=0;capEls.forEach((c,k)=>{const o=capW(k,u);mx=Math.max(mx,o);const y=(1-ss(capA(k),capA(k)+.08,u))*36-ss(capB(k)-.08,capB(k),u)*36;
+     c.style.opacity=o.toFixed(3);c.style.visibility=o>.002?'visible':'hidden';c.style.setProperty('--y',y.toFixed(1)+'px')});
+    scrim.style.opacity=(.3+.7*mx).toFixed(3);const cur=Math.min(NS-1,Math.floor(u));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
+   let curU=0;const sc={ch,upd(p){curU=p*NS;capsUpd(curU);hint.style.opacity=(1-ss(0,.03,p)).toFixed(2)}};
+   if(hasGL){const R=mkR(ch.querySelector('canvas')),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.005,4000);
+    const V=THREE.Vector3,UP=new V(0,1,0),D2R=Math.PI/180;
+    {const n=7000,g=new THREE.BufferGeometry(),a=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,r=900+Math.random()*300,q=Math.sqrt(1-u*u);a.set([q*Math.cos(t)*r,u*r,q*Math.sin(t)*r],i*3);const b=.4+Math.random()*.6,w=Math.random();c.set([b*(.85+w*.15),b*(.9+w*.1),b],i*3)}
+     g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.5,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.85})))}
+    S.add(new THREE.AmbientLight(0xffffff,.05));S.add(new THREE.PointLight(0xfff4e6,1.45,0,0));
+    const sun=new THREE.Mesh(new THREE.SphereGeometry(5,96,64),new THREE.MeshBasicMaterial({map:ld('sun-1024.webp'),color:new THREE.Color(1.5,1.3,1.1)}));S.add(sun);
+    {const g1=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,240,200,1)','rgba(255,180,70,.5)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));g1.scale.set(28,28,1);S.add(g1);
+     const g2=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,200,120,.35)','rgba(255,150,60,.12)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));g2.scale.set(80,80,1);S.add(g2)}
+    const sg=(r,n)=>new THREE.SphereGeometry(r,n,Math.round(n*.66));
+    const PLN=[['Меркурий',11,-40,.45,'mercury-1024.webp'],['Венера',16,35,.85,null],['Земля',23,-25,1,'E'],['Марс',30,8,.6,'mars-1024.webp'],
+     ['Юпитер',55,-12,3.1,'jupiter-1024.webp'],['Сатурн',72,10,2.6,'saturn-1024.webp'],['Уран',88,-14,1.6,'uranus-1024.webp'],['Нептун',100,8,1.55,'neptune-1024.webp']];
+    const TILT={Меркурий:0,Венера:.05,Земля:.41,Марс:.44,Юпитер:0,Сатурн:.47,Уран:1.71,Нептун:.49};
+    /* спутники: [название, планета, текстура, радиус, расстояние в радиусах планеты, угол, наклон орбиты] */
+    const MOONS=[['Тритон','Нептун','triton-1024.webp',.3,3.1,70,.3],['Титания','Уран','titania-512.webp',.2,3.2,-60,0],['Титан','Сатурн','titan-512.webp',.42,3.9,62,0],['Энцелад','Сатурн','enceladus-1024.webp',.12,2.75,-70,0],
+     ['Ио','Юпитер','io-1024.webp',.3,1.75,68,0],['Европа','Юпитер','europa-1024.webp',.26,2.3,-55,0],['Ганимед','Юпитер','ganymede-1024.webp',.4,3.1,110,0],['Фобос','Марс','phobos-1024.webp',.07,1.9,70,0],['Деймос','Марс','deimos-1024.webp',.055,3.1,-60,0],['Луна','Земля','moon-1024.webp',.27,3.6,75,.09]];
+    const P={},items=[];const orbM=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.08});
+    PLN.forEach(([nm,r,ang,rad,tx],i)=>{const a=ang*D2R,pos=new V(Math.cos(a)*r,0,Math.sin(a)*r);
+     S.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:241},(_,j)=>new V(Math.cos(j/240*Math.PI*2)*r,0,Math.sin(j/240*Math.PI*2)*r))),orbM));
+     const g=new THREE.Group();g.position.copy(pos);S.add(g);const tl=new THREE.Group();tl.rotation.z=TILT[nm];g.add(tl);let m;
+     if(tx==='E'){m=new THREE.Mesh(sg(rad,160),new THREE.MeshStandardMaterial({map:earthTex(),roughness:.8,metalness:0}));
+      const cl=new THREE.Mesh(sg(rad*1.008,128),new THREE.MeshStandardMaterial({map:cloudTex(),transparent:true,opacity:.8,depthWrite:false,roughness:1}));m.add(cl);m.userData.cl=cl;
+      g.add(new THREE.Mesh(sg(rad*1.04,96),fresnel(0x5fb0ff,3.2,1.5)));
+     }else m=new THREE.Mesh(sg(rad,rad>2?160:96),new THREE.MeshStandardMaterial({map:tx?ld(tx):tex(512,256,bands([[236,214,170],[222,194,146],[248,236,206]],4,2.2)),roughness:1,metalness:0}));
+     tl.add(m);P[nm]={g,tl,m,wp:pos.clone(),rad,spin:nm==='Юпитер'||nm==='Земля'?0:.05+.03*(i%3)};
+     if(nm==='Венера')g.add(new THREE.Mesh(sg(rad*1.05,64),fresnel(0xffe2a8,2.6,.9)));
+     if(nm==='Марс')g.add(new THREE.Mesh(sg(rad*1.04,64),fresnel(0xffb38a,3,.6)));
+     if(nm==='Уран'||nm==='Нептун')g.add(new THREE.Mesh(sg(rad*1.04,64),fresnel(nm==='Уран'?0x9fe8f0:0x7fa4ff,3,.8)));
+     if(nm==='Сатурн'){const ri=rad*1.284,ro=rad*2.353,rg=new THREE.RingGeometry(ri,ro,256,1),uv=rg.attributes.uv,ps=rg.attributes.position,v=new V();
+      for(let j=0;j<uv.count;j++){v.fromBufferAttribute(ps,j);uv.setXY(j,(v.length()-ri)/(ro-ri),.5)}
+      const ring=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({map:ld('saturn-ring-2048.webp'),transparent:true,side:THREE.DoubleSide,depthWrite:false,color:new THREE.Color(.95,.9,.82)}));ring.rotation.x=-Math.PI/2;tl.add(ring)}
+     items.push({t:nm,o:g,ks:[0]})});
+    MOONS.forEach(([nm,pl,tx,r,dd,ang,inc])=>{const o=P[pl],piv=new THREE.Group();piv.rotation.x=inc;(pl==='Сатурн'||pl==='Уран'?o.tl:o.g).add(piv);
+     const m=new THREE.Mesh(sg(r,96),new THREE.MeshStandardMaterial({map:ld(tx),roughness:1,metalness:0}));const a=Math.atan2(-o.wp.z,-o.wp.x)-ang*D2R;m.position.set(Math.cos(a)*o.rad*dd,0,Math.sin(a)*o.rad*dd);piv.add(m);
+     if(nm==='Титан')m.add(new THREE.Mesh(sg(r*1.09,64),fresnel(0xffb04a,2.2,1.4)));
+     P[nm]={g:m,m,wp:new V(),rad:r,spin:.02,moon:1};const ks=SPACE.map((s,i)=>s.kf&&s.kf.some(k=>k[0]===nm||k[0]===pl)?i:-1).filter(i=>i>=0);items.push({t:nm,o:m,ks})});
+    items.push({t:'Солнце',o:sun,ks:[0]});
+    const J=P['Юпитер'],GU=.4775,GV=.799,sL=new V(-Math.cos(2*Math.PI*GU)*Math.sin(Math.PI*GV),Math.cos(Math.PI*GV),Math.sin(2*Math.PI*GU)*Math.sin(Math.PI*GV));
+    {const o=new THREE.Object3D();o.position.copy(sL).multiplyScalar(J.rad*1.01);J.m.add(o);items.push({t:'Большое Красное Пятно',o,ks:[4]})}
+    const EA=P['Земля'],eL=new V(-Math.cos(2*Math.PI*.6)*Math.sin(Math.PI*.27),Math.cos(Math.PI*.27),Math.sin(2*Math.PI*.6)*Math.sin(Math.PI*.27));
+    const q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),cd=new V(),s1=new V(),tg=new V();
+    const aim=(o,sl,keep,off)=>{cd.copy(C.position).sub(o.wp).normalize();q1.setFromAxisAngle(UP,Math.atan2(sl.z,sl.x)-Math.atan2(cd.z,cd.x)+off);s1.copy(sl).applyQuaternion(q1);
+     const es=Math.asin(clamp(s1.y,-1,1)),ec=Math.asin(clamp(cd.y,-1,1)),e2=es+(ec-es)*keep,hl=Math.hypot(s1.x,s1.z)||1;tg.set(s1.x/hl*Math.cos(e2),Math.sin(e2),s1.z/hl*Math.cos(e2));
+     q2.setFromUnitVectors(s1,tg);o.m.quaternion.multiplyQuaternions(q2,q1)};
+    /* ---- пояс астероидов: три уровня детализации ---- */
+    const CA=-62*D2R,CR=40,belt=[];let rs=7;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+    const cer=new THREE.Mesh(sg(.34,128),new THREE.MeshStandardMaterial({map:ld('ceres-512.webp'),roughness:1}));cer.position.set(Math.cos(CA)*CR,.1,Math.sin(CA)*CR);S.add(cer);
+    P['Церера']={g:cer,m:cer,wp:cer.position.clone(),rad:.34,spin:.03};items.push({t:'Церера – карликовая планета',o:cer,ks:[5]});
+    {const bl=new THREE.Object3D();bl.position.set(Math.cos(2.6)*40,0,Math.sin(2.6)*40);S.add(bl);items.push({t:'Пояс астероидов',o:bl,ks:[0]})}
+    /* карта нормалей «шероховатого камня» – общая для всех глыб */
+    const rockN=(()=>{const W=512,H=256,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),d=g.createImageData(W,H),hgt=new Float32Array(W*H);
+     for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=i/W*Math.PI*2,b=j/H*Math.PI;const x=Math.cos(a)*Math.sin(b)*6,y=Math.cos(b)*6,z=Math.sin(a)*Math.sin(b)*6;hgt[j*W+i]=fbm(x*.8+y*.5+11,y*.8-z*.5,z*.8+x*.5,6)}
+     for(let j=0;j<H;j++)for(let i=0;i<W;i++){const h=k=>hgt[k],l=h(j*W+(i+W-1)%W),r=h(j*W+(i+1)%W),u=h(Math.max(0,j-1)*W+i),dn=h(Math.min(H-1,j+1)*W+i);let nx=(l-r)*7,ny=(dn-u)*7,nz=1;const L=Math.hypot(nx,ny,nz);const k=(j*W+i)*4;d.data[k]=(nx/L*.5+.5)*255;d.data[k+1]=(ny/L*.5+.5)*255;d.data[k+2]=(nz/L*.5+.5)*255;d.data[k+3]=255}
+     g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.anisotropy=8;return t})();
+    /* глыба: сфера с крупными неровностями, кратерами и цветом по высоте */
+    const RQ=new THREE.Quaternion().setFromEuler(new THREE.Euler(.7,1.3,.4)),w2=new V();
+    const rockGeo=(seed,w,h,cr,col)=>{const g=new THREE.SphereGeometry(1,w,h),ps=g.attributes.position,v=new V(),n=ps.count,cols=col?new Float32Array(n*3):null;
+     const C2=Array.from({length:cr},()=>{const u=rnd()*2-1,t=rnd()*Math.PI*2,q=Math.sqrt(1-u*u);return [new V(q*Math.cos(t),u,q*Math.sin(t)),.12+rnd()*.28,.05+rnd()*.08]});
+     const sx=.7+rnd()*.5,sy=.55+rnd()*.35,sz=.75+rnd()*.4;
+     for(let i=0;i<n;i++){v.fromBufferAttribute(ps,i).normalize();w2.copy(v).applyQuaternion(RQ);let r=1+.45*(fbm(w2.x*1.1+seed,w2.y*1.1,w2.z*1.1,4)-.5)+.14*(fbm(v.x*3.1+seed*2,v.y*3.1,v.z*3.1,5)-.5)+.035*(fbm(w2.x*9+seed,w2.y*9,w2.z*9,3)-.5);
+      for(const [c,rr,dp] of C2){const d=v.distanceTo(c)/rr;if(d<1.25){r+=d<1?-dp*(1-d*d):dp*.6*Math.sin((d-1)/.25*Math.PI)}}
+      if(cols){const m=fbm(v.x*2+seed,v.y*2,v.z*2,3),k=.42+.28*m;cols.set([k*1.02,k*.97,k*.9],i*3)}
+      ps.setXYZ(i,v.x*r*sx,v.y*r*sy,v.z*r*sz)}
+     if(cols)g.setAttribute('color',new THREE.BufferAttribute(cols,3));g.computeVertexNormals();return g};
+    const rockM=new THREE.MeshStandardMaterial({color:0x6a645b,roughness:.95,metalness:0,normalMap:rockN,normalScale:new THREE.Vector2(1.2,1.2)});
+    const rockMV=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.95,metalness:0,normalMap:rockN,normalScale:new THREE.Vector2(.9,.9)});
+    /* траектория камеры через пояс – чтобы рядом с ней стояли только подробные глыбы */
+    const kfPos=kf=>{const o=P[kf[0]],az=kf[1]*D2R,el=kf[2],d=kf[3]*o.rad,h=new V(-o.wp.x,0,-o.wp.z).normalize().applyAxisAngle(UP,az);return o.wp.clone().addScaledVector(h,d*Math.cos(el)).addScaledVector(UP,d*Math.sin(el))};
+    const bPath=new THREE.CatmullRomCurve3(SPACE[5].kf.map(kfPos)),bPts=bPath.getPoints(60),nearPath=p=>bPts.reduce((m,q)=>Math.min(m,q.distanceTo(p)),1e9);
+    {const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E3=new THREE.Euler(),SV=new V(),PV=new V();
+     const far=new THREE.InstancedMesh(rockGeo(3,24,16,2,0),rockM,2200);
+     for(let i=0;i<2200;i++){let r,a,y,s;do{r=36.5+rnd()*8;a=rnd()*Math.PI*2;y=(rnd()-.5)*1.5;s=.03+Math.pow(rnd(),3)*.18;PV.set(Math.cos(a)*r,y,Math.sin(a)*r)}while(nearPath(PV)<2.5);
+      E3.set(rnd()*6.3,rnd()*6.3,rnd()*6.3);Q.setFromEuler(E3);SV.set(s,s,s);M4.compose(PV,Q,SV);far.setMatrixAt(i,M4)}
+     S.add(far);belt.push(far);
+     const mid=new THREE.InstancedMesh(rockGeo(9,72,48,5,0),rockM,420);
+     for(let i=0;i<420;i++){let s;do{const t=rnd();PV.copy(bPath.getPoint(t)).add(new V((rnd()-.5)*7,(rnd()-.5)*2.4,(rnd()-.5)*7));s=.008+Math.pow(rnd(),4)*.07}while(nearPath(PV)<.45+s*4);
+      E3.set(rnd()*6.3,rnd()*6.3,rnd()*6.3);Q.setFromEuler(E3);SV.set(s,s,s);M4.compose(PV,Q,SV);mid.setMatrixAt(i,M4)}
+     S.add(mid);belt.push(mid);
+     /* крупные подробные глыбы у самой траектории */
+     const heroG=[0,1,2,3].map(k=>rockGeo(20+k*7,200,140,9,1));
+     [[.1,.9,.34],[.28,-.8,.26],[.45,.55,.16],[.58,-.42,.12],[.74,.38,.08],[.18,2.2,.6],[.38,-1.9,.5],[.88,-.35,.05],[.66,1.2,.3]].forEach(([t,side,s],k)=>{
+      const p0=bPath.getPoint(t),tn=bPath.getTangent(t),sd=tn.clone().cross(UP).normalize();const m=new THREE.Mesh(heroG[k%4],rockMV);
+      m.position.copy(p0).addScaledVector(sd,side).addScaledVector(UP,(rnd()-.5)*.5);m.scale.setScalar(s);m.rotation.set(rnd()*6,rnd()*6,rnd()*6);m.userData.rs=(rnd()-.5)*.08;S.add(m);belt.push(m)})
+     const dc=document.createElement('canvas');dc.width=dc.height=32;{const g=dc.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32)}
+     const n=9000,g=new THREE.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++){const r=36+rnd()*9,t=rnd()*Math.PI*2;a.set([Math.cos(t)*r,(rnd()-.5)*1.8,Math.sin(t)*r],i*3)}
+     g.setAttribute('position',new THREE.BufferAttribute(a,3));const dp=new THREE.Points(g,new THREE.PointsMaterial({size:.05,map:new THREE.CanvasTexture(dc),color:0x8f887c,transparent:true,opacity:.6,depthWrite:false}));S.add(dp);belt.push(dp)}
+    const craft=(t,pos,ks)=>{const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0xd8d8d8,metalness:.6,roughness:.4}),pm=new THREE.MeshStandardMaterial({color:0x2a3a66,metalness:.3,roughness:.5});
+     g.add(new THREE.Mesh(new THREE.BoxGeometry(.18,.12,.12),m));g.add(new THREE.Mesh(new THREE.BoxGeometry(.5,.01,.14),pm));const d=new THREE.Mesh(new THREE.CylinderGeometry(.1,.02,.06,16,1,true),m);d.position.y=.1;g.add(d);
+     g.position.copy(pos);S.add(g);items.push({t,o:g,ks});return g};
+    const E=P['Земля'].wp;
+    craft('Солнечный зонд «Паркер»',new V(8.4,.7,-2.2),[7]).scale.setScalar(.6);
+    craft('Аппараты на орбите Марса',P['Марс'].wp.clone().add(new V(.75,.35,.55)),[6]).scale.setScalar(.25);
+    const iss=craft('МКС',E.clone(),[8]);iss.scale.setScalar(.06);
+    const geo=[];for(let i=0;i<8;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color:0xC6F432}));S.add(s);geo.push(s)}
+    items.push({t:'Метеоспутники',o:geo[2],ks:[8]});
+    const lbs=lblLayer(ch.querySelector('.lbls'),items);
+    /* кадр: объект справа (на узком экране – сверху), слева – подпись */
+    const fr=(pos,look)=>{const D=pos.distanceTo(look),hh=D*Math.tan(C.fov*Math.PI/360),fw=look.clone().sub(pos).normalize(),rt=fw.clone().cross(UP).normalize();
+     if(C.aspect>.9)look.addScaledVector(rt,-.37*hh*C.aspect);else look.addScaledVector(UP,-.32*hh);return look};
+    const kfView=kf=>{const o=P[kf[0]],az=kf[1]*D2R,el=kf[2],d=kf[3]*o.rad*(C.aspect<.9?1.7:1),h=new V(-o.wp.x,0,-o.wp.z).normalize().applyAxisAngle(UP,az);
+     const pos=o.wp.clone().addScaledVector(h,d*Math.cos(el)).addScaledVector(UP,d*Math.sin(el));return {pos,look:fr(pos,o.wp.clone())}};
+    const sm5=x=>{x=clamp(x);return x*x*x*(x*(x*6-15)+10)};
+    const view=(k,f)=>{const s=SPACE[k];
+     if(!s.kf){const a=-.55+f*.14,R0=C.aspect>.9?185:260,pos=new V(Math.sin(a)*R0,R0*.62,Math.cos(a)*R0);return {pos,look:fr(pos,new V())}}
+     const ks=s.kf.map(kfView);if(ks.length===1)return ks[0];
+     const e=sm5(ss(0,.85,f))*.9999;return {pos:new THREE.CatmullRomCurve3(ks.map(v=>v.pos),false,'centripetal').getPoint(e),look:new THREE.CatmullRomCurve3(ks.map(v=>v.look),false,'centripetal').getPoint(e)}};
+    const lk=new V();
+    sc.upd=(p,dt,t)=>{curU=p*NS;capsUpd(curU);hint.style.opacity=(1-ss(0,.03,p)).toFixed(2);fit(R,C,st);
+     Object.values(P).forEach(o=>{if(o.spin)o.m.rotation.y+=dt*o.spin;if(o.moon)o.m.getWorldPosition(o.wp)});
+     const k=Math.min(NS-1,Math.floor(curU)),f=curU-k;
+     if(k===NS-1||f<=HOLD){const v=view(k,k===NS-1?clamp(f/.8):f/HOLD);C.position.copy(v.pos);lk.copy(v.look)}
+     else{const e=sm5((f-HOLD)/(1-HOLD)),A=view(k,1),B=view(k+1,0),dd=A.pos.distanceTo(B.pos);C.position.lerpVectors(A.pos,B.pos,e);C.position.y+=Math.sin(Math.PI*e)*Math.min(22,dd*.14);lk.lerpVectors(A.look,B.look,ss(0,.8,e))}
+     C.lookAt(lk);belt.forEach(b=>{b.visible=curU>3.5&&curU<7.4;if(b.userData.rs)b.rotation.y+=dt*b.userData.rs});
+     sun.rotation.y+=dt*.01;EA.m.userData.cl.rotation.y+=dt*.012;
+     aim(J,sL,.55,.25);aim(EA,eL,.6,.35+Math.sin(t*.05)*.15);
+     const ia=t*.35;iss.position.copy(E).add(new V(Math.cos(ia)*1.1,Math.sin(ia)*.3,Math.sin(ia)*1.1));
+     geo.forEach((s,i)=>{const a=i/8*Math.PI*2+t*.01;s.position.copy(E).add(new V(Math.cos(a)*1.75,0,Math.sin(a)*1.75))});
+     R.render(S,C);place(lbs,items,C,st.clientWidth,st.clientHeight,it=>it.ks.reduce((m,kk)=>Math.max(m,capW(kk,curU)),0))};}
+   scenes.push(sc)}
+
+  /* ===== глава 2: древние представления и небесная сфера ===== */
+  {const ch=el.querySelector('.ch-anc'),st=ch.querySelector('.stage'),cl=caps(ch),ring=ch.querySelector('.ring'),rw=ch.querySelector('.ring-wrap'),cvA=ch.querySelector('.cv-arm'),scA=ch.querySelector('.scrim-anc'),cards=[...ch.querySelectorAll('.anc')];
+   let arm=null;
+   if(hasGL){const R=mkR(cvA),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,200);C.position.set(0,3.2,15);C.lookAt(0,0,0);
+    S.add(new THREE.AmbientLight(0xffffff,.5));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(4,6,8);S.add(dl);
+    const G=new THREE.Group();S.add(G);const gold=new THREE.MeshStandardMaterial({color:0xC6A64A,metalness:.85,roughness:.32}),lime=new THREE.MeshStandardMaterial({color:0xC6F432,metalness:.4,roughness:.4,emissive:0x3a4a08});
+    const tor=(r,t,m,rx,ry)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,160),m);o.rotation.set(rx||0,ry||0,0);G.add(o);return o};
+    tor(5,.06,gold,0,0);tor(5,.06,gold,0,Math.PI/2);tor(5,.06,gold,Math.PI/2,0);const ecl=tor(5.05,.045,lime,Math.PI/2+.41,0);ecl.material=lime.clone();ecl.material.transparent=true;ecl.material.opacity=.55;
+    for(let i=0;i<12;i++){const a=i/12*Math.PI*2,tk=new THREE.Mesh(new THREE.BoxGeometry(.04,.5,.04),gold);tk.position.set(Math.cos(a)*5.05,0,Math.sin(a)*5.05);const w=new THREE.Group();w.add(tk);w.rotation.x=.41;G.add(w)}
+    const ax=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,12,8),gold);ax.rotation.z=.41;G.add(ax);
+    const earth=new THREE.Mesh(new THREE.SphereGeometry(.7,48,32),new THREE.MeshStandardMaterial({map:earthTex(),roughness:.8}));G.add(earth);
+    const sunA=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),new THREE.MeshBasicMaterial({map:ld('sun-1024.webp'),color:new THREE.Color(1.4,1.2,1)}));const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,220,150,1)','rgba(255,170,60,.4)'),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));sg.scale.set(3.4,3.4,1);sunA.add(sg);G.add(sunA);
+    const venT=tex(512,256,bands([[236,214,170],[222,194,146],[248,236,206]],4,2.2));const pls=[[1.6,'mercury-1024.webp',.14],[2.4,venT,.2],[3.6,'mars-1024.webp',.17],[4.3,'jupiter-1024.webp',.3]].map(([r,c,s])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(s,48,32),new THREE.MeshStandardMaterial({map:typeof c==='string'?ld(c):c,roughness:.9}));G.add(m);const o=new THREE.Mesh(new THREE.TorusGeometry(r,.012,6,128),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25}));o.rotation.x=Math.PI/2;G.add(o);return {m,r,o}});
+    const earthOrb=new THREE.Mesh(new THREE.TorusGeometry(3,.014,6,128),new THREE.MeshBasicMaterial({color:0xC6F432,transparent:true,opacity:0}));earthOrb.rotation.x=Math.PI/2;G.add(earthOrb);
+    let dragX=0,tgX=0;cvA.addEventListener('pointermove',e=>{const r=cvA.getBoundingClientRect();tgX=((e.clientX-r.left)/r.width-.5)*.8});
+    arm=(p,t)=>{fit(R,C,st);{const wide=C.aspect>.9,ox=wide?-5.2:0;C.position.set(ox,wide?3.2:4.5,wide?15:22);C.lookAt(ox,wide?0:-1.6,0)}const k=ss(.83,.95,p);dragX+=(tgX-dragX)*.05;G.rotation.y=t*.12+dragX;G.rotation.x=.15;
+     const ea=t*.6;earth.position.set(Math.cos(ea)*3*k,0,Math.sin(ea)*3*k);earth.scale.setScalar(lp(1,.45,k));earth.rotation.y=t*.8;
+     const sa=t*.35;sunA.position.set(Math.cos(sa)*4.3*(1-k),0,Math.sin(sa)*4.3*(1-k));sunA.scale.setScalar(lp(.55,1.5,k));earthOrb.material.opacity=k*.6;
+     pls.forEach((q,i)=>{const a=t*(.9-i*.17)+i*1.7,r=q.r*(i===3?(1-k)+k*5:1),c=k?sunA.position:earth.position;q.m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);q.o.scale.setScalar(r/q.r)});
+     R.render(S,C)}}
+   scenes.push({ch,upd(p,dt,t){capUpd(cl,p);const rp=ss(.08,.44,p);ring.style.transform=`translateZ(-560px) rotateX(-6deg) rotateY(${(-rp*300).toFixed(2)}deg)`;
+    rw.style.opacity=(ss(.05,.1,p)*(1-ss(.44,.5,p))).toFixed(3);scA.style.opacity=ss(.62,.68,p).toFixed(3);
+    const front=Math.round(rp*5)%6;cards.forEach((c,i)=>c.classList.toggle('front',i===front));
+    cvA.style.opacity=ss(.6,.66,p).toFixed(3);if(arm&&p>.58)arm(p,t)}})}
+
+  /* ===== глава 3: учёные ===== */
+  {const ch=el.querySelector('.ch-sci'),cl=caps(ch),tr=ch.querySelector('.track'),tlb=ch.querySelector('.sci-tl .bar b'),tld=[...ch.querySelectorAll('.sci-tl span')],cards=[...ch.querySelectorAll('.sci')];
+   const YRS=[-600,-350,-320,-250,1512,1592,1643,1750,1855,1930];
+   cards.forEach(c=>{const d=c.querySelector('.sci-3d');let rx=0,ry=0,tx=0,ty=0,raf=0;
+    const go=()=>{rx+=(tx-rx)*.12;ry+=(ty-ry)*.12;d.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;if(Math.abs(tx-rx)+Math.abs(ty-ry)>.05)raf=requestAnimationFrame(go);else raf=0};
+    c.addEventListener('pointermove',e=>{const r=d.getBoundingClientRect();ty=((e.clientX-r.left)/r.width-.5)*36;tx=-((e.clientY-r.top)/r.height-.5)*30;if(!raf)raf=requestAnimationFrame(go)});
+    c.addEventListener('pointerleave',()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(go)});
+    const tg=()=>{const on=!c.classList.contains('zoom');cards.forEach(x=>x.classList.remove('zoom'));c.classList.toggle('zoom',on)};c.addEventListener('click',tg);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+   scenes.push({ch,upd(p){capUpd(cl,p);const w=tr.scrollWidth-ch.querySelector('.stage').clientWidth;const q=ss(.04,.96,p);tr.style.transform=`translate3d(${(-q*Math.max(0,w)).toFixed(1)}px,0,0)`;
+    const f=q*(cards.length-1),ai=Math.round(f);tlb.style.transform=`scaleX(${q.toFixed(4)})`;tld.forEach((d,j)=>{d.classList.toggle('on',j===ai);d.classList.toggle('past',j<ai)});
+    cards.forEach((c,j)=>{const dd=Math.abs(j-f);c.style.setProperty('--d',Math.min(1,dd).toFixed(3))})}})}
+
+  /* ===== глава 4: этапы авиационной метеорологии ===== */
+  {const ch=el.querySelector('.ch-stg'),cl=caps(ch),sl=[...ch.querySelectorAll('.stg')],dots=[...ch.querySelectorAll('.stg-dots i')];
+   scenes.push({ch,upd(p){capUpd(cl,p);const f=ss(.04,.96,p)*sl.length;sl.forEach((s,i)=>{const v=(i===0?1:ss(i+.02,i+.16,f))*(i===sl.length-1?1:1-ss(i+.84,i+.98,f));
+    s.style.opacity=v.toFixed(3);s.style.transform=`translate(-50%,-50%) translateY(${((1-v)*(f<i?40:-40)).toFixed(1)}px) scale(${(.96+.04*v).toFixed(3)})`;s.style.visibility=v>.01?'visible':'hidden'});
+    dots.forEach((d,i)=>d.classList.toggle('on',Math.min(sl.length-1,Math.floor(f))===i))}})}
+
+  /* ===== глава 5: определения ===== */
+  {const ch=el.querySelector('.ch-def'),cl=caps(ch),g1=ch.querySelector('.g1'),g2=ch.querySelector('.g2'),gw=ch.querySelector('.gw'),gr=ch.querySelector('.greek');
+   scenes.push({ch,upd(p){capUpd(cl,p);const a=ss(.15,.2,p),m=ss(.26,.33,p),o=1-ss(.34,.38,p);gr.style.opacity=(a*o).toFixed(3);
+    g1.style.transform=`translate(${lp(-70,-8,m).toFixed(1)}%,-50%)`;g2.style.transform=`translate(${lp(70,8,m).toFixed(1)}%,-50%)`;g1.style.opacity=g2.style.opacity=(1-ss(.29,.33,p)).toFixed(3);
+    gw.style.opacity=ss(.29,.33,p).toFixed(3);gw.style.transform=`translate(-50%,-50%) scale(${lp(.8,1,ss(.29,.34,p)).toFixed(3)})`}})}
+
+  /* ===== глава 6: погода и климат ===== */
+  {const ch=el.querySelector('.ch-wc'),cl=caps(ch),mg=[...ch.querySelectorAll('.metar span')],md=[...ch.querySelectorAll('.metar-d span')],clim=ch.querySelector('.clim');
+   const T=[-5.5,-5.8,-1.3,5.1,11.3,15.7,18.8,16.9,11.6,5.6,.2,-3.4],M='янв фев мар апр май июн июл авг сен окт ноя дек'.split(' ');
+   clim.innerHTML=T.map((t,i)=>`<div class="cb"><i style="--h:${Math.abs(t)/20};--up:${t>=0?1:0}"></i><em>${FP.f(t,0)}</em><span>${M[i]}</span></div>`).join('');const bars=[...clim.querySelectorAll('.cb')];
+   scenes.push({ch,upd(p){capUpd(cl,p);const k=ss(.14,.3,p)*mg.length;mg.forEach((g,i)=>g.classList.toggle('on',k>i));md.forEach((g,i)=>g.classList.toggle('on',k>i+.5));
+    const b=ss(.53,.6,p)*bars.length;bars.forEach((x,i)=>x.classList.toggle('on',b>i))}})}
+
+  /* ===== глава 7: интерактивная модель атмосферы ===== */
+  {const ch=el.querySelector('.ch-atm'),box=ch.querySelector('.atm-box'),cvT=ch.querySelector('.cv-atm'),ro=ch.querySelector('[data-ro]');
+   const massBelow=H=>{const Hm=H*1000;const p=Hm<=20000?FP.ISA.P(Hm):FP.ISA.P(20000)*Math.exp(-(Hm-20000)/6900);return 1-p/FP.ISA.P0};
+   const mrs=[...ch.querySelectorAll('.mrow')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.4});mrs.forEach(m=>io.observe(m));
+   let atm=null;
+   if(hasGL){const R=mkR(cvT),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.001,400);
+    S.add(new THREE.AmbientLight(0xffffff,.18));const dl=new THREE.DirectionalLight(0xffffff,1.15);dl.position.set(-12,4,8);S.add(dl);
+    {const n=2500,g=new THREE.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,q=Math.sqrt(1-u*u);a.set([q*Math.cos(t)*150,u*150,q*Math.sin(t)*150],i*3)}g.setAttribute('position',new THREE.BufferAttribute(a,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.3,sizeAttenuation:false,color:0xffffff,transparent:true,opacity:.7})))}
+    const RE=6.371;const earth=new THREE.Mesh(new THREE.SphereGeometry(RE,128,96),new THREE.MeshStandardMaterial({map:earthTex(),roughness:.85}));S.add(earth);
+    const clouds=new THREE.Mesh(new THREE.SphereGeometry(RE*1.0015,128,96),new THREE.MeshStandardMaterial({map:cloudTex(),transparent:true,depthWrite:false}));S.add(clouds);
+    const LAY=[['Тропосфера',11,0xC6F432,.32],['Стратосфера',50,0x6FD3FF,.16],['Мезосфера',85,0x9D8CFF,.12],['Термосфера',120,0xFF9F6F,.07]];
+    const shells=LAY.map(([n,h,c,o])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o*2.2,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending}));S.add(m);return {n,h,m}});
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),fresnel(0x7cc4ff,3,1.1));S.add(halo);
+    const hRing=new THREE.Mesh(new THREE.TorusGeometry(1,.004,6,256),new THREE.MeshBasicMaterial({color:0xffffff}));S.add(hRing);
+    const mk=t=>{const o=new THREE.Object3D();S.add(o);return {t,o}};const L=[mk('Земля'),mk('DA 40 NG ≈ 5 км'),mk('Лайнер ≈ 11 км'),mk('Линия Кармана 100 км'),mk('Высота H')];
+    const lbs=lblLayer(ch.querySelector('.lbls-atm'),L);
+    let th=.6,ph=1.15,dist=24,tth=th,tph=ph,tdist=dist,auto=true;const ptrs=new Map();let pd0=0;
+    cvT.addEventListener('pointerdown',e=>{cvT.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);auto=false;box.classList.add('used')});
+    cvT.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const [x0,y0]=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+     if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd0)tdist=clamp(tdist*pd0/d,RE+.25,60);pd0=d;return}
+     const k=(tdist-RE)/22+.02;tth-=(e.clientX-x0)*.006*Math.min(1,k*2);tph=clamp(tph-(e.clientY-y0)*.005*Math.min(1,k*2),.15,Math.PI-.15)});
+    const up=e=>{ptrs.delete(e.pointerId);pd0=0};cvT.addEventListener('pointerup',up);cvT.addEventListener('pointercancel',up);
+    cvT.addEventListener('wheel',e=>{e.preventDefault();auto=false;box.classList.add('used');const k=Math.exp(e.deltaY*.0012);tdist=RE+clamp((tdist-RE)*k,.25,54)},{passive:false});
+    ch.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{auto=false;if(b.dataset.cam==='far'){tdist=24;tph=1.15}else{tdist=0;tph=Math.PI/2-.05}});
+    const v=new THREE.Vector3();
+    atm=(t,dt)=>{fit(R,C,box);const [K,H]=FP.vals(ch,['atK','atH']);
+     const minD=RE+Math.max(.25,.125*K+.3);if(tdist<minD)tdist=minD;
+     if(auto)tth+=dt*.05;th+=(tth-th)*.08;ph+=(tph-ph)*.08;dist+=(tdist-dist)*.08;
+     C.position.set(dist*Math.sin(ph)*Math.cos(th),dist*Math.cos(ph),dist*Math.sin(ph)*Math.sin(th));
+     const cz=clamp((16-dist)/(16-RE-.3));v.copy(C.position).normalize();const sdv=new THREE.Vector3(0,1,0).cross(v).normalize();C.near=Math.max(.0005,(dist-RE)*.2);C.updateProjectionMatrix();
+     C.up.set(0,1,0);C.lookAt(sdv.multiplyScalar(RE*ss(0,1,cz)*.98));
+     shells.forEach((s,i)=>{s.m.scale.setScalar(RE+s.h/1000*K);s.m.material.opacity=LAY[i][3]*(2.2-1.5*cz)*(K>8?.6:1)});halo.scale.setScalar(RE+.12*K);hRing.scale.setScalar(RE+H/1000*K);hRing.lookAt(C.position);
+     earth.rotation.y+=dt*.01;clouds.rotation.y+=dt*.013;
+     const hz=Math.acos(Math.min(.999,RE/dist));const pos=(h,o,ang)=>{v.copy(C.position).normalize();const sd=C.up.clone().cross(v).normalize(),upv=v.clone().cross(sd).normalize();const dir=sd.multiplyScalar(Math.cos(ang)).add(upv.multiplyScalar(Math.sin(ang)));o.position.copy(v.multiplyScalar(Math.cos(hz)).add(dir.multiplyScalar(Math.sin(hz))).multiplyScalar(RE+h/1000*K))};
+     pos(0,L[0].o,1.3);L[0].o.position.multiplyScalar(.5);pos(5,L[1].o,-.55);pos(11,L[2].o,-.2);pos(100,L[3].o,.2);pos(H,L[4].o,.55);
+     R.render(S,C);place(lbs,L,C,box.clientWidth,box.clientHeight,(it,d)=>{if(it.t==='Земля')return dist>14?1:0;return dist<30?1:0});
+     lbs[4].lastChild.textContent=`Высота ${FP.f(H)} км`;
+     const mb=massBelow(H);if(atm.k!==K+'/'+H){atm.k=K+'/'+H;FP.out(ch,'atK',`×${FP.f(K)}`);FP.out(ch,'atH',`${FP.f(H)} км`);
+     ro.innerHTML=FP.ro('hl','Ниже этой высоты',`${FP.f(mb*100,H<5?0:1)} %`,'массы атмосферы')+FP.ro('','Толщина слоя 100 км',`${FP.f(100/6371*100,1)} %`,'радиуса Земли – как кожура у яблока')}}}
+   else box.classList.add('no-gl');
+   scenes.push({ch,upd(p,dt,t){if(atm)atm(t,dt)}})}
+
+  /* ===== общий цикл: плавно догоняем прокрутку ===== */
+  const sm=new Map();let last=performance.now();
+  /* бесшовные переходы между главами: сцена плавно уходит в цвет фона и так же появляется */
+  const lastSc=scenes.length-1;scenes.forEach((sc,i)=>{const stg=sc.ch.querySelector('.stage');if(!stg)return;const v=document.createElement('div');v.className='veil';stg.appendChild(v);sc.veil=v;sc.vi=i});
+  const loop=now=>{requestAnimationFrame(loop);if(el.hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+   scenes.forEach(sc=>{if(!vis(sc.ch))return;const tg=prog(sc.ch);let p=sm.has(sc)?sm.get(sc):tg;p+=(tg-p)*(RM?1:Math.min(1,dt*7));if(Math.abs(tg-p)<1e-4)p=tg;sm.set(sc,p);sc.upd(p,dt,t);if(sc.veil){const o=Math.max(sc.vi>0?1-ss(0,.035,tg):0,sc.vi<lastSc?ss(.965,1,tg):0);sc.veil.style.opacity=o.toFixed(3)}})};
+  requestAnimationFrame(loop)}}};
+
+/* ---------- 1.2 ---------- */
+const GAS=[['Азот, N₂',78.084,75.5],['Кислород, O₂',20.948,23.15],['Аргон, Ar',0.934,1.292],['Углекислый газ, CO₂',0.04,0.06],['Неон, гелий и другие',0.003,0.005]];
+const s12={id:'s12',n:'1.2',title:'Газовый состав атмосферы',h1:'Газовый <em class="acc">состав</em> атмосферы',
+ rpd:'Раздел 1 «Введение. Состав и строение атмосферы»',f:String.raw`\(p_{O_2} = 0{,}2095\,p\)`,
+ tabs:{theory:`<p class="lead">Сухой воздух в пределах гомосферы – механическая смесь газов практически постоянного состава. Постоянство обеспечивается турбулентным перемешиванием. Концентрация переменных составляющих – водяного пара, углекислого газа и озона – меняется в пространстве и во времени.</p>
+ <div class="cols"><div class="glass pad"><h3 class="h">Сухой воздух у поверхности, % по объёму</h3><div class="gas">${GAS.map(g=>`<div class="r"><span>${g[0]}</span><span class="bar"><i style="width:${Math.max(g[1],0.6)}%"></i></span><span class="v">${f(g[1],g[1]<0.1?(g[1]<0.01?3:2):2)}</span></div>`).join('')}</div>
+  <div class="tbl" style="margin-top:14px"><table><thead><tr><th>Газ</th><th>по объёму, %</th><th>по массе, %</th></tr></thead><tbody>${GAS.map(g=>`<tr><td>${g[0]}</td><td>${f(g[1],g[1]<0.1?3:3)}</td><td>${f(g[2],g[2]<0.1?3:2)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note" style="margin-top:12px">Полоска у малых газов показана с минимальной шириной, чтобы её было видно. Молярная масса сухого воздуха – 28,96 кг/кмоль.</p></div>
+ <div class="glass pad"><h3 class="h">Переменные составляющие</h3><div class="prose">
+  <p><b>Водяной пар</b> – от долей процента в холодном воздухе до 3–4 % у поверхности в тропиках. Около 90 % всего водяного пара сосредоточено в тропосфере, где он находится в непрерывном круговороте: испарение – конденсация и сублимация – облака – осадки.</p>
+  <p>Фазовые переходы воды сопровождаются выделением и поглощением теплоты. На 1 г воды при конденсации выделяется около 600 кал, при замерзании – около 80 кал, при сублимации – около 680 кал. Поэтому водяной пар – главный переносчик скрытой теплоты в атмосфере.</p>
+  <p><b>Озон</b> – наибольшая концентрация на высотах около 20–25 км. Поглощает ультрафиолетовое излучение Солнца и нагревает стратосферу.</p>
+  <p><b>Аэрозоли</b> – пыль, дым, кристаллы морских солей, вулканический пепел. Ухудшают видимость и служат ядрами конденсации.</p></div></div></div>
+ ${PLAIN(`<p>Воздух – это почти 4/5 азота и 1/5 кислорода, остальное – «щепотка» аргона и других газов. Этот рецепт одинаков от земли до высоты около 100 км.</p><p>Меняется в воздухе главным образом количество водяного пара – и именно оно делает погоду: облака, туманы, осадки, обледенение. Когда пар превращается в капли, он отдаёт воздуху тепло. Этот «невидимый обогреватель» питает грозы.</p>`)}`,
+ model:`<div class="glass pad">${slider('m12H','Высота (по МСА)',0,12000,100,3000)}</div><div class="ro-grid" data-ro></div>
+  <div class="callout" data-msg></div>`,
+ flight:`<div class="cols"><div class="glass pad case"><h3 class="h">DA 40 NG</h3><div class="prose"><p>Кабина негерметичная. Давление в ней равно наружному, поэтому парциальное давление кислорода падает вместе с высотой. Учебные полёты выполняются в нижней части тропосферы, где этот эффект ещё невелик.</p><p>Проверьте в модели раздела «Теория», сколько кислорода остаётся на 3000 м и на 5000 м.</p></div></div>
+  <div class="glass pad case jet"><h3 class="h">SSJ 100</h3><div class="prose"><p>Кабина герметичная. Система наддува поддерживает в ней давление, соответствующее высоте не более 2400 м (8000 ft), даже при полёте на эшелоне около 11–12 км.</p><p>При разгерметизации на эшелоне парциальное давление кислорода падает в несколько раз, и экипаж немедленно надевает кислородные маски и выполняет экстренное снижение.</p></div></div></div>`,
+ quiz:'<div class="quiz quiz-host"></div>'},
+ mount:{model(el){bind(el,()=>{const [H]=vals(el,['m12H']),p=ISA.P(H)/100,po=0.2095*p,po0=0.2095*1013.25;out(el,'m12H',`${f(H)} м / ${f(H/FT)} ft`);
+  el.querySelector('[data-ro]').innerHTML=ro('','Давление воздуха',`${f(p)} гПа`,'по МСА')+ro('hl','Парциальное давление O₂',`${f(po,1)} гПа`,`${f(po/po0*100)} % от уровня моря`)+ro('','Доля O₂ в воздухе',`${f(20.95,2)} %`,'не меняется с высотой');
+  const m=el.querySelector('[data-msg]');m.className='callout'+(po<0.7*po0?' warn':'');
+  m.innerHTML=po<0.7*po0?`<b>Кислорода меньше 70 % от уровня моря.</b> Доля кислорода та же, но воздух разрежен, и в каждом вдохе меньше молекул O₂.`:`<b>Доля кислорода всегда около 21 %.</b> С высотой падает общее давление, а с ним и парциальное давление кислорода.`})}},
+ quiz:[['Доля кислорода в сухом воздухе на высоте 5000 м по сравнению с уровнем моря:',['практически та же, около 21 %','около 10 %','около 30 %','кислорода на этой высоте нет'],'До 100 км газы перемешаны. Меньше становится не доля, а парциальное давление кислорода.'],
+  ['Почему состав сухого воздуха в гомосфере постоянен?',['из-за турбулентного перемешивания','из-за ионизации','из-за силы Кориолиса','из-за постоянной температуры'],'Перемешивание не даёт газам расслаиваться по массе.'],
+  ['Где сосредоточен почти весь водяной пар?',['в тропосфере','в стратосфере','в мезосфере','равномерно по всей атмосфере'],'С водяным паром связаны облака и осадки, поэтому почти вся погода находится в тропосфере.'],
+  ['Сколько теплоты выделяется при конденсации 1 г водяного пара?',['около 600 кал','около 80 кал','около 6 кал','теплота поглощается'],'Эта скрытая теплота питает конвекцию и грозы.'],
+  ['Наибольшая концентрация озона наблюдается на высотах около:',['20–25 км','2–3 км','80–85 км','у поверхности Земли'],'Это озоновый слой в стратосфере.']]};
+
+/* ---------- 1.3 ---------- */
+const TP=[[0,15],[11,-56.5],[20,-56.5],[32,-44.5],[47,-2.5],[51,-2.5],[71,-58.5],[85,-86],[91,-86],[100,-78]];
+const tAt=h=>{for(let i=1;i<TP.length;i++)if(h<=TP[i][0]){const a=TP[i-1],b=TP[i];return a[1]+(b[1]-a[1])*(h-a[0])/(b[0]-a[0])}return TP[TP.length-1][1]};
+const LAY=[[0,11,'Тропосфера','Нижний основной слой. Температура падает с высотой в среднем на 0,65 °C на 100 м. Более 80 % массы атмосферы и около 90 % водяного пара. Развиты турбулентность и конвекция, образуются облака, циклоны и антициклоны. Верхняя граница – 8–10 км в полярных, 10–12 км в умеренных и 16–18 км в тропических широтах; зимой ниже, чем летом.'],
+ [11,12,'Тропопауза','Переходный слой толщиной от нескольких сотен метров до 1–2 км, где падение температуры прекращается или резко ослабевает. Средняя температура над полюсом зимой около −65 °C, летом около −45 °C, над экватором −70…−80 °C. Задерживающий слой: под ним скапливаются продукты конденсации, он часто служит верхней границей облачности. Вблизи – струйные течения и турбулентность ясного неба.'],
+ [12,50,'Стратосфера','До 20–25 км температура почти постоянна (−56,5 °C в СА), выше растёт почти до 0 °C из-за поглощения ультрафиолета озоном. Ничтожное содержание водяного пара, малая турбулентность, облака редки: перламутровые облака на высотах 20–30 км. Озоносфера с максимумом на 20–25 км.'],
+ [50,85,'Мезосфера','Над стратопаузой (≈ 50–55 км, максимум температуры около 0 °C) температура падает со средним градиентом 0,25–0,3 °C на 100 м. Основной процесс – лучистый теплообмен; фотохимические реакции вызывают свечение атмосферы. У верхней границы – мезопауза, самые низкие температуры в атмосфере, около −90 °C, и серебристые облака.'],
+ [85,100,'Термосфера','Температура растёт с высотой и на 200–300 км достигает порядка 1500 К. Под действием ультрафиолетового и рентгеновского излучения Солнца газы ионизированы – здесь лежат основные области ионосферы. На высоте 100 км проходит линия Кармана – условная граница атмосферы и космоса. Выше 800 км – экзосфера.']];
+const s13={id:'s13',n:'1.3',title:'Строение атмосферы и характеристики слоёв',short:'Строение атмосферы',h1:'Слои <em class="acc">атмосферы</em> по вертикали',
+ rpd:'Раздел 1 «Введение. Состав и строение атмосферы»',f:String.raw`\(\gamma = -\dfrac{dT}{dH}\)`,
+ tabs:{theory:`<p class="lead">Атмосферу делят на слои по характеру вертикального распределения температуры, то есть по знаку и величине вертикального градиента \\(\\gamma\\). В тропосфере он положительный (температура падает), в изотермическом слое равен нулю, в слоях инверсии отрицательный. Давление и плотность во всех слоях с высотой убывают.</p>
+ <div class="layers glass">${LAY.map(l=>`<div class="layer"><b>${l[2]}</b><span>${l[3]}</span></div>`).join('')}</div>
+ <div class="cols"><div class="glass pad"><h3 class="h">Метеоусловия в тропосфере и нижней стратосфере</h3><div class="prose"><p>Тропосферу условно делят на нижнюю (до 2,5 км), среднюю (2,5–6 км) и верхнюю (от 6 км до тропопаузы). Особенно изменчива нижняя тропосфера: большой суточный ход температуры, влажности и ветра, облака, осадки, туманы, обледенение, болтанка.</p><p>В нижней стратосфере облаков почти нет, видимость хорошая, ветры сильные и устойчивые по направлению. Опасность представляют турбулентность ясного неба у струйных течений и участки с большим наклоном тропопаузы. Ось струйного течения обычно лежит на 1–1,5 км ниже тропопаузы.</p></div></div>
+ <div class="glass pad"><h3 class="h">Озоносфера и ионосфера</h3><div class="prose"><p><b>Озоносфера</b> – слой повышенной концентрации озона в стратосфере. Озон поглощает ультрафиолетовое излучение Солнца и служит источником тепла для стратосферы. При полётах у тропопаузы в высоких широтах концентрация озона в наружном воздухе бывает повышенной, поэтому на магистральных ВС воздух для кабины проходит через нейтрализаторы озона.</p><p><b>Ионосфера</b> – область ионизированного воздуха в мезосфере и термосфере с высокой электропроводностью. Она отражает, преломляет и поглощает радиоволны, особенно КВ-диапазона; с ней связаны полярные сияния и магнитные бури. Возмущения ионосферы ухудшают дальнюю КВ-связь и точность спутниковой навигации.</p></div></div></div>
+ ${PLAIN(`<p>Слои атмосферы различаются тем, что делает температура при подъёме. В тропосфере – «чем выше, тем холоднее»: воздух греется от земли, как от плиты. В стратосфере холод останавливается, а выше даже теплеет: там озон поглощает ультрафиолет, как тёмная ткань на солнце.</p><p>Почти вся «погода» живёт в тропосфере. Над ней обычно ясно и спокойно, но у струйных течений бывает сильная болтанка при чистом небе.</p>`)}`,
+ model:`<div class="col"><div class="glass pad"><h3 class="h">Разрез атмосферы 0–100 км</h3><svg class="chart" id="ch13" viewBox="0 0 360 420" role="img" aria-label="Разрез атмосферы"></svg></div>
+  <div style="display:grid;gap:16px"><div class="glass pad">${slider('m13H','Высота',0,100,0.5,11)}</div><div class="glass pad" id="colInfo"></div></div></div>`,
+ flight:`<div class="cols"><div class="glass pad case"><h3 class="h">DA 40 NG</h3><div class="prose"><p>Учебные полёты проходят в нижней части тропосферы, в пределах нескольких километров. Здесь главные метеофакторы: облачность и её нижняя граница, видимость, ветер у земли, турбулентность в пограничном слое и обледенение в облаках.</p></div></div>
+ <div class="glass pad case jet"><h3 class="h">SSJ 100</h3><div class="prose"><p>Крейсерские эшелоны – верхняя тропосфера и район тропопаузы, 10–12 км. Экипаж учитывает высоту тропопаузы, струйные течения (попутный или встречный ветер до 200–300 км/ч и выше), турбулентность ясного неба и вершины кучево-дождевых облаков, которые в тропиках могут подниматься выше 15 км.</p></div></div></div>`,
+ quiz:'<div class="quiz quiz-host"></div>'},
+ mount:{model(el){const svg=el.querySelector('#ch13');
+  bind(el,()=>{const [H]=vals(el,['m13H']);out(el,'m13H',`${f(H,1)} км`);
+   const W=360,Hh=420,ml=40,mr=150,mt=10,mb=30,pw=W-ml-mr,ph=Hh-mt-mb,X=t=>ml+(t+100)/130*pw,Y=h=>mt+ph-h/100*ph;let s='';
+   LAY.forEach((l,i)=>{s+=`<rect x="${ml}" width="${pw}" y="${Y(l[1])}" height="${Y(l[0])-Y(l[1])}" fill="var(--lime)" fill-opacity="${[.16,.28,.08,.04,.12][i]}"/><text x="${ml+pw+8}" y="${(Y(l[0])+Y(l[1]))/2+3}">${l[2]}</text>`});
+   [0,20,40,60,80,100].forEach(h=>{s+=`<text x="${ml-6}" y="${Y(h)+3}" text-anchor="end">${h}</text>`});
+   [-80,-40,0].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${mt+ph}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${X(t)}" y="${mt+ph+14}" text-anchor="middle">${f(t)}</text>`});
+   s+=`<rect x="${ml}" width="${pw}" y="${Y(25)}" height="${Y(20)-Y(25)}" fill="none" stroke="var(--lime-line)" stroke-dasharray="3 3"/><text x="${ml+4}" y="${Y(25)-3}">максимум озона</text>`;
+   s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--ink-2)" stroke-dasharray="4 3"/><text x="${ml+4}" y="${Y(100)+11}">линия Кармана</text>`;
+   s+=`<path d="${TP.map((p,i)=>(i?'L':'M')+X(p[1]).toFixed(1)+' '+Y(p[0]).toFixed(1)).join('')}" fill="none" stroke="var(--chart-2)" stroke-width="2"/>`;
+   s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(H)}" y2="${Y(H)}" stroke="var(--lime-line)" stroke-width="1.5"/><circle cx="${X(tAt(H))}" cy="${Y(H)}" r="5" fill="var(--lime-line)" stroke="var(--bg)" stroke-width="2"/>`;
+   s+=`<text x="${ml+pw/2}" y="${Hh-4}" text-anchor="middle">t, °C</text><text x="12" y="${mt+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${mt+ph/2})">H, км</text>`;
+   svg.innerHTML=s;
+   const l=LAY.find(x=>H<x[1])||LAY[LAY.length-1];
+   el.querySelector('#colInfo').innerHTML=`<div class="kick">Слой</div><h4>${l[2]}</h4><p class="mono" style="margin:0 0 8px">t ≈ ${f(tAt(H),1)} °C на высоте ${f(H,1)} км</p><p style="margin:0">${l[3]}</p><p class="note" style="margin-top:10px">Профиль температуры – по стандартной атмосфере, выше 20 км по расширенной модели. Высоты границ слоёв даны для средних широт.</p>`})}},
+ quiz:[['Средняя высота тропопаузы в умеренных широтах:',['10–12 км','16–18 км','5–6 км','50 км'],'Над экватором она выше (16–18 км), над полюсами ниже (8–10 км).'],
+  ['В каком слое температура растёт с высотой из-за поглощения ультрафиолета озоном?',['в стратосфере выше 20–25 км','в тропосфере','в мезосфере','в пограничном слое'],'Нагрев за счёт озона создаёт рост температуры в верхней стратосфере.'],
+  ['Где наблюдаются самые низкие температуры в атмосфере, около −90 °C?',['у мезопаузы, на высоте около 85 км','у тропопаузы','у стратопаузы','в термосфере'],'Выше мезопаузы температура снова растёт.'],
+  ['Турбулентность ясного неба и струйные течения чаще всего связаны с районом:',['тропопаузы','приземного слоя','мезосферы','ионосферы'],'Ось струйного течения обычно на 1–1,5 км ниже тропопаузы, на эшелонах магистральных ВС.'],
+  ['Ионосфера важна для авиации прежде всего тем, что:',['влияет на дальнюю КВ-радиосвязь и спутниковую навигацию','создаёт облака','определяет погоду у земли','поглощает весь ультрафиолет'],'Ионизированные слои отражают КВ-радиоволны.']]};
+
+/* ---------- 1.4 ---------- */
+const s14={id:'s14',n:'1.4',title:'Стандартная атмосфера',h1:'Стандартная <em class="acc">атмосфера</em>',
+ rpd:'Раздел 1 «Введение. Состав и строение атмосферы», практическое занятие № 1',
+ f:String.raw`\(T = T_0 - \beta H\)`,
+ tabs:{theory:String.raw`<p class="lead"><b>Стандартная атмосфера (СА)</b> – условное вертикальное распределение температуры, давления и плотности воздуха, которое по международному соглашению представляет среднегодовое состояние атмосферы для средних широт (около 45° с. ш.). В России действует ГОСТ 4401-81 «Атмосфера стандартная», соответствующий стандарту ISO и стандартной атмосфере ИКАО (МСА, ISA).</p>
+ <div class="cols"><div class="glass pad"><h3 class="h">Исходные условия</h3><div class="prose">
+  <p>Воздух – сухой идеальный газ, ветра нет; \(R = 287{,}05\) Дж/(кг·K), \(g_0 = 9{,}80665\) м/с², молярная масса 28,96 кг/кмоль.</p>
+  <p>На уровне моря: \(t_0 = +15\) °C (\(T_0 = 288{,}15\) K), \(p_0 = 1013{,}25\) гПа (760 мм рт. ст.), \(\rho_0 = 1{,}225\) кг/м³, \(a_0 = 340{,}3\) м/с.</p>
+  <p>Вертикальный градиент температуры \(\beta = 0{,}0065\) K/м до 11 000 м. От 11 000 до 20 000 м температура постоянна: −56,5 °C.</p></div></div>
+ <div class="glass pad"><h3 class="h">Основные зависимости</h3><div class="prose">
+  <p>\[T = T_0 - \beta H\]</p><p>\[p = p_0\left(1 - \dfrac{\beta H}{T_0}\right)^{5{,}256}\]</p><p>\[\rho = \dfrac{p}{RT},\qquad a = \sqrt{kRT} \approx 20{,}05\sqrt{T}\ \text{м/с}\]</p>
+  <p>Основа расчёта – уравнение статики атмосферы и барометрическая формула (раздел 2.5).</p></div></div></div>
+ <div class="glass pad"><h3 class="h">Для чего нужна СА</h3><div class="prose">
+  <p>СА – метрологическая основа для градуировки пилотажно-навигационных приборов (барометрического высотомера, указателя скорости), аэродинамических и конструкторских расчётов и аэрологических исследований. Все лётно-технические характеристики в РЛЭ приводятся к условиям СА, что позволяет сравнивать результаты испытаний разных самолётов в разные дни.</p></div></div>
+ ${PLAIN(`<p>СА – это «средний день на средней широте», записанный в таблицу. Все приборы и все цифры в руководстве по лётной эксплуатации считаются для этого воображаемого дня: +15 °C и 760 мм у моря, минус 6,5 °C на каждый километр подъёма до 11 км, а выше – ровные −56,5 °C.</p>`)}`,
+ model:`<div class="glass pad">${slider('m14H','Высота',0,20000,50,3000)}</div><div class="ro-grid" data-ro></div>
+  <div class="cols"><div class="glass pad"><h3 class="h">Температура</h3><svg class="chart" id="ch14t" viewBox="0 0 340 270"></svg></div><div class="glass pad"><h3 class="h">Давление и плотность</h3><svg class="chart" id="ch14p" viewBox="0 0 340 270"></svg><div class="legend"><span><i style="border-color:var(--chart-2)"></i>p, гПа</span><span><i style="border-color:var(--lime-line)"></i>ρ, ‰ от ρ₀</span></div></div></div>
+  <div class="glass pad"><h3 class="h">Таблица СА</h3><div class="tbl"><table data-tbl></table></div><p class="note">Строка, ближайшая к заданной высоте, выделена.</p></div>`,
+ quiz:'<div class="quiz quiz-host"></div>'},
+ mount:{model(el){bind(el,()=>{const [H]=vals(el,['m14H']),T=ISA.T(H),p=ISA.P(H),rho=ISA.RHO(H),a=Math.sqrt(ISA.K*ISA.R*T);out(el,'m14H',`${f(H)} м / ${f(H/FT)} ft`);
+  el.querySelector('[data-ro]').innerHTML=ro('hl','Температура',`${f(T-273.15,1)} °C`,`${f(T,2)} K`)+ro('','Давление',`${f(p/100,1)}`,`гПа / ${f(p/133.322,1)} мм рт. ст.`)+ro('','Плотность',f(rho,4),`кг/м³, ρ/ρ₀ = ${f(rho/ISA.RHO0,3)}`)+ro('','Скорость звука',f(a,1),`м/с / ${f(a/ISA.KT)} kt`);
+  FP.plot(el.querySelector('#ch14t'),{x0:-70,x1:20,y0:0,y1:20,xt:[-60,-40,-20,0,20],yt:[0,5,10,15,20],xl:'t, °C',fill:1,band:[11,11.3],bandLabel:'тропопауза',series:[{pts:hs.map(h=>[ISA.T(h)-273.15,h/1000]),c:'var(--lime-line)'}],marks:[[T-273.15,H/1000,'var(--lime-line)']],hline:H/1000});
+  FP.plot(el.querySelector('#ch14p'),{x0:0,x1:1050,y0:0,y1:20,xt:[0,250,500,750,1000],yt:[0,5,10,15,20],xl:'p, гПа; ρ, ‰ от ρ₀',band:[11,11.3],series:[{pts:hs.map(h=>[ISA.P(h)/100,h/1000]),c:'var(--chart-2)'},{pts:hs.map(h=>[ISA.RHO(h)/ISA.RHO0*1000,h/1000]),c:'var(--lime-line)'}],marks:[[p/100,H/1000,'var(--chart-2)'],[rho/ISA.RHO0*1000,H/1000,'var(--lime-line)']],hline:H/1000});
+  const lv=[0,500,1000,1500,2000,3000,4000,5000,6000,8000,9000,10000,11000,12000,15000,20000],near=lv.reduce((a,b)=>Math.abs(b-H)<Math.abs(a-H)?b:a);
+  el.querySelector('[data-tbl]').innerHTML='<thead><tr><th>H, м</th><th>H, ft</th><th>t, °C</th><th>p, гПа</th><th>мм рт. ст.</th><th>ρ, кг/м³</th><th>ρ/ρ₀</th><th>a, м/с</th></tr></thead><tbody>'+lv.map(h=>`<tr class="${h===near?'hl':''}"><td>${f(h)}</td><td>${f(h/FT)}</td><td>${f(ISA.T(h)-273.15,1)}</td><td>${f(ISA.P(h)/100,1)}</td><td>${f(ISA.P(h)/133.322,1)}</td><td>${f(ISA.RHO(h),4)}</td><td>${f(ISA.RHO(h)/ISA.RHO0,3)}</td><td>${f(Math.sqrt(ISA.K*ISA.R*ISA.T(h)),1)}</td></tr>`).join('')+'</tbody>'})}},
+ quiz:[['Температура на уровне моря в СА:',['+15 °C','0 °C','+20 °C','+4 °C'],'T₀ = 288,15 K = +15 °C.'],
+  ['Вертикальный градиент температуры в тропосфере СА:',['0,65 °C на 100 м','1 °C на 100 м','0,5 °C на 1000 м','2 °C на 100 м'],'β = 0,0065 K/м, около 2 °C на 1000 ft. 1 °C на 100 м – сухоадиабатический градиент (раздел 4).'],
+  ['Высота тропопаузы в СА и температура над ней:',['11 000 м, −56,5 °C','9000 м, −45 °C','11 000 м, −50 °C','15 000 м, −56,5 °C'],'От 11 до 20 км температура в СА постоянна.'],
+  ['Давление на уровне моря в СА:',['1013,25 гПа (760 мм рт. ст.)','1000 гПа (750 мм рт. ст.)','1013,25 гПа (750 мм рт. ст.)','980 гПа'],'1 мм рт. ст. = 1,333 гПа, поэтому 760 мм рт. ст. = 1013,25 гПа.'],
+  ['Для чего прежде всего используется СА?',['для градуировки приборов и приведения лётных характеристик к единым условиям','для прогноза погоды на сутки','для расчёта ветра на высотах','для определения видимости'],'По СА тарируют высотомеры и указатели скорости, к ней приводят данные РЛЭ.']]};
+
+/* ---------- 1.5 ---------- */
+const PZ=[0,150,300,650,1100,1800,2500,3000,4000,5000,7000,9000,11000,13000];
+const s15={id:'s15',n:'1.5',title:'Реальная атмосфера',h1:'Реальная атмосфера <em class="acc">и</em> отклонения от СА',
+ rpd:'Раздел 1 «Введение. Состав и строение атмосферы», практическое занятие № 1',f:String.raw`\(T = T_{СА}(H) + \Delta T\)`,
+ tabs:{theory:String.raw`<p class="lead">Реальная атмосфера в конкретный момент и в конкретном пункте почти никогда не совпадает со стандартной. Температура, давление и плотность отличаются от табличных, и вместе с ними меняются показания приборов и лётные характеристики ВС.</p>
+ <div class="cols"><div class="glass pad"><h3 class="h">Отклонение от СА</h3><div class="prose"><p>Отклонение температуры \(\Delta T = t - t_{СА}(H)\) записывают как ISA ± ΔT. При одинаковом давлении тёплый воздух менее плотный:</p><p>\[\rho = \dfrac{p}{R\,(T_{СА} + \Delta T)}\]</p><p>С СА связаны <b>стандартные высоты</b>: барометрическая высота – высота в СА, на которой давление равно фактическому на уровне полёта, и высота по плотности (плотностная) – высота в СА с той же плотностью, что и фактическая. Именно по плотности «чувствуют» высоту крыло и винт.</p></div></div>
+ <div class="glass pad"><h3 class="h">Две практические задачи</h3><div class="prose"><p><b>От реальных условий к СА.</b> Результаты испытаний, полученные в разные дни, приводят к СА, чтобы сравнивать их между собой. Например, чтобы определить, у какого самолёта выше потолок.</p><p><b>От СА к реальным условиям.</b> Расчётные характеристики из РЛЭ пересчитывают на условия конкретного дня: разбег, скороподъёмность, достижимую скорость и эшелон.</p></div></div></div>
+ <div class="glass pad"><h3 class="h">Влияние отклонений на безопасность полётов</h3><div class="prose"><p><b>Жара и высокогорье.</b> Плотностная высота растёт: длиннее разбег и пробег, хуже скороподъёмность.</p><p><b>Холод.</b> Барометрический высотомер показывает больше истинной высоты: запас над препятствиями меньше расчётного.</p><p><b>Эшелон.</b> От температуры зависят скорость звука, истинная скорость при заданном числе M, тяга двигателя и потолок.</p></div></div>
+ ${PLAIN(`<p>Реальный день почти всегда отличается от «среднего»: теплее или холоднее. Поэтому пилот всегда спрашивает себя, насколько сегодня отклонение от СА. От этой разницы зависят разбег, тяга, потолок и ошибка высотомера.</p>`)}`,
+ model:`<div class="glass pad"><div class="ctrls">${slider('m15H','Барометрическая высота',0,20000,50,3000)}${slider('m15dT','Отклонение ΔT от СА',-30,30,1,15)}</div></div><div class="ro-grid" data-ro></div>
+  <div class="cols"><div class="glass pad"><h3 class="h">Температура</h3><svg class="chart" id="ch15t" viewBox="0 0 340 270"></svg><div class="legend"><span><i style="border-color:var(--lime-line)"></i>СА</span><span><i style="border-color:var(--lime-line);border-top-style:dashed"></i>СА + ΔT</span></div></div>
+  <div class="glass pad"><h3 class="h">Плотность</h3><svg class="chart" id="ch15p" viewBox="0 0 340 270"></svg><div class="legend"><span><i style="border-color:var(--chart-2)"></i>СА</span><span><i style="border-color:var(--chart-2);border-top-style:dashed"></i>при ΔT</span></div></div></div>
+  <div class="glass pad"><div class="row" style="justify-content:space-between"><h3 class="h">Практическое занятие № 1. Отклонение от СА</h3><span class="kick">задача</span></div>
+   <p data-pq style="margin:.4em 0 0;max-width:72ch"></p>
+   <div class="task-in"><label class="kick" for="pzA">ΔT, °C</label><input id="pzA" type="number" step="0.1" inputmode="decimal"><button class="btn lime" type="button" data-pc>Проверить</button><button class="btn" type="button" data-pn>Новая задача</button></div>
+   <div class="callout" data-pr style="margin-top:12px" hidden></div></div>`,
+ flight:`<div class="glass pad case"><div class="row" style="justify-content:space-between"><h3 class="h">DA 40 NG на взлёте</h3><span class="kick">учебный самолёт, G1000 NXi</span></div>
+  <div class="ctrls" style="margin-top:12px">${slider('d1','Превышение аэродрома, м',0,2500,10,24)}${slider('d2','QNH, гПа',960,1050,1,1009)}${slider('d3','OAT, °C',-30,45,1,32)}${slider('d4','Приборная скорость, kt',50,150,1,73)}</div>
+  <div class="ro-grid" data-da style="margin-top:16px"></div><div class="g1000" data-g style="margin-top:14px"></div>
+  <p class="note" style="margin-top:10px">Двигатель AE300 турбированный: мощность с высотой падает медленнее, чем у атмосферного. Аэродинамика зависит от плотности: при той же приборной скорости больше истинная и путевая скорость на разбеге, дистанции длиннее. Дистанции берутся только из AFM. Истинная скорость здесь – оценка без учёта погрешностей приборов.</p></div>
+  <div class="glass pad case jet"><div class="row" style="justify-content:space-between"><h3 class="h">SSJ 100 на эшелоне</h3><span class="kick">ВС с высокой степенью автоматизации</span></div>
+  <div class="ctrls" style="margin-top:12px">${slider('j1','Эшелон',100,400,10,350)}${slider('j2','ΔT от СА, °C',-20,25,1,0)}${slider('j3','Число M',0.6,0.81,0.01,0.78)}</div>
+  <div class="ro-grid" data-jet style="margin-top:16px"></div>
+  <p class="note" style="margin-top:10px">При одном и том же числе M истинная скорость в тёплом воздухе больше, в холодном меньше: \\(V = M\\,a\\), а скорость звука \\(a = \\sqrt{kRT}\\) зависит только от температуры.</p></div>`,
+ quiz:'<div class="quiz quiz-host"></div>'},
+ mount:{model(el){bind(el,()=>{const [H,dT]=vals(el,['m15H','m15dT']),Ti=ISA.T(H),T=Ti+dT,p=ISA.P(H),rho=p/(ISA.R*T),Hd=ISA.Hdens(rho);out(el,'m15H',`${f(H)} м`);out(el,'m15dT',`${sg(dT)} °C`);
+   el.querySelector('[data-ro]').innerHTML=ro('hl','Температура',`${f(T-273.15,1)} °C`,`в СА ${f(Ti-273.15,1)} °C`)+ro('','Плотность',f(rho,4),`кг/м³, в СА ${f(ISA.RHO(H),4)}`)+ro(Math.abs(Hd-H)>300?'warn':'hl','Плотностная высота',`${f(Hd)} м`,`${sg(Hd-H)} м к барометрической`)+ro('','Скорость звука',f(Math.sqrt(ISA.K*ISA.R*T),1),'м/с');
+   FP.plot(el.querySelector('#ch15t'),{x0:-90,x1:50,y0:0,y1:20,xt:[-80,-40,0,40],yt:[0,5,10,15,20],xl:'t, °C',band:[11,11.3],series:[{pts:hs.map(h=>[ISA.T(h)-273.15,h/1000]),c:'var(--lime-line)'},{pts:hs.map(h=>[ISA.T(h)-273.15+dT,h/1000]),c:'var(--lime-line)',dash:1}],marks:[[T-273.15,H/1000,'var(--lime-line)']],hline:H/1000});
+   FP.plot(el.querySelector('#ch15p'),{x0:0,x1:1.3,y0:0,y1:20,xt:[0,.25,.5,.75,1,1.25],yt:[0,5,10,15,20],xl:'ρ, кг/м³',band:[11,11.3],series:[{pts:hs.map(h=>[ISA.RHO(h),h/1000]),c:'var(--chart-2)'},{pts:hs.map(h=>[ISA.P(h)/(ISA.R*(ISA.T(h)+dT)),h/1000]),c:'var(--chart-2)',dash:1}],marks:[[rho,H/1000,'var(--lime-line)']],hline:H/1000})});
+  let z={};const q=el.querySelector('[data-pq]'),r=el.querySelector('[data-pr]'),inp=el.querySelector('#pzA');
+  const nw=()=>{const H=PZ[Math.floor(Math.random()*PZ.length)],d=Math.round(Math.random()*50-25),ts=ISA.T(H)-273.15,t=Math.round((ts+d)*10)/10;z={H,t,ts,a:t-ts};
+   q.innerHTML=`По данным зондирования на высоте <b>${f(H)} м</b> температура воздуха <b>${sg(t,1)} °C</b>. Определите отклонение температуры от стандартной.`;inp.value='';r.hidden=true};
+  el.querySelector('[data-pn]').onclick=nw;
+  el.querySelector('[data-pc]').onclick=()=>{const v=parseFloat(String(inp.value).replace(',','.').replace('−','-'));r.hidden=false;
+   if(isNaN(v)){r.className='callout warn';r.innerHTML='<b>Введите число.</b> Например, −4,5.';return}const ok=Math.abs(v-z.a)<=0.6;r.className='callout'+(ok?'':' warn');
+   r.innerHTML=`<b>${ok?'Верно.':'Пока неверно.'}</b> ${z.H<=11000?`t<sub>СА</sub> = 15 − 0,0065 · ${f(z.H)} = ${f(z.ts,1)} °C`:`выше 11 000 м t<sub>СА</sub> = −56,5 °C`}; ΔT = ${f(z.t,1)} − (${f(z.ts,1)}) = ${sg(z.a,1)} °C, то есть ISA ${sg(Math.round(z.a))}.`};
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')el.querySelector('[data-pc]').click()});nw()},
+  flight(el){bind(el,()=>{const [e,q,oat,ias]=vals(el,['d1','d2','d3','d4']);out(el,'d1',`${f(e)} м`);out(el,'d2',`${f(q)}`);out(el,'d3',sg(oat));out(el,'d4',f(ias));
+   const qfe=ISA.P(ISA.Hp(q*100)+e),hp=ISA.Hp(qfe),dI=oat-(ISA.T(hp)-273.15),rho=qfe/(ISA.R*(oat+273.15)),sig=rho/ISA.RHO0,hd=ISA.Hdens(rho),tas=ias/Math.sqrt(sig),hpR=e/FT+(1013.25-q)*27;
+   el.querySelector('[data-da]').innerHTML=ro('','Барометрическая высота',`${f(hp/FT)} ft`,`правило 27 ft/гПа: ${f(hpR)} ft`)+ro(dI>10?'warn':'','Отклонение от СА',`${sg(dI)} °C`,`в СА ${f(ISA.T(hp)-273.15,1)} °C`)+ro('hl','Плотностная высота',`${f(hd/FT)} ft`,`правило 120 ft/°C: ${f(hpR+120*dI)} ft`)+ro('hl','Истинная скорость',`${f(tas)} kt`,`${sg(tas-ias)} kt к приборной`);
+   el.querySelector('[data-g]').innerHTML=`<div><span>OAT</span><b>${sg(oat)}°C</b></div><div><span>BARO</span><b>${f(q)}HPA</b></div><div><span>ALT</span><b>${f(Math.round(e/FT/10)*10)}FT</b></div><div><span>IAS</span><b>${f(ias)}KT</b></div><div><span>TAS</span><b class="m">${f(tas)}KT</b></div><div><span>ISA</span><b>${sg(dI)}°C</b></div>`;
+   const [fl,dT,M]=vals(el,['j1','j2','j3']),h=fl*100*FT,T=ISA.T(h)+dT,a=Math.sqrt(ISA.K*ISA.R*T),aI=Math.sqrt(ISA.K*ISA.R*ISA.T(h));out(el,'j1',`FL${fl}`);out(el,'j2',sg(dT));out(el,'j3',f(M,2));
+   el.querySelector('[data-jet]').innerHTML=ro('','Температура наружного воздуха',`${f(T-273.15,1)} °C`,`в СА ${f(ISA.T(h)-273.15,1)} °C`)+ro('','Скорость звука',`${f(a/ISA.KT)} kt`,`${f(a,1)} м/с`)+ro('hl','Истинная скорость',`${f(M*a/ISA.KT)} kt`,`${sg((M*a-M*aI)/ISA.KT)} kt к СА`)})}},
+ quiz:[['Жара на аэродроме: ISA +20 °C. Плотностная высота по сравнению с барометрической:',['выше','ниже','равна','ниже на 20 м'],'Тёплый воздух менее плотный. По правилу около 120 ft на градус: примерно +2400 ft.'],
+  ['На аэродроме с превышением 1000 м температура +13 °C. Отклонение от СА:',['+4,5 °C','+13 °C','−2 °C','+6,5 °C'],'t СА = 15 − 6,5 = 8,5 °C; 13 − 8,5 = +4,5 °C.'],
+  ['При полёте в воздухе холоднее СА барометрический высотомер показывает:',['больше истинной высоты','меньше истинной высоты','истинную высоту','нулевую высоту'],'В холодном воздухе изобары лежат ниже, запас над препятствиями меньше расчётного.'],
+  ['Что называют барометрической высотой?',['высоту в СА, на которой давление равно фактическому на уровне полёта','высоту над рельефом','высоту в СА с той же плотностью','высоту над уровнем моря по GPS'],'Высота в СА с той же плотностью – это плотностная высота.'],
+  ['При одинаковом числе M в воздухе теплее СА истинная скорость:',['больше','меньше','такая же','равна приборной'],'V = M·a, скорость звука растёт с температурой.']]};
+
+FP.chrome();
+FP.topic({topic:'t1',n:1,title:'Состав и строение атмосферы',sections:[s11,s12,s13,s14,s15],next:['t2.html','Раздел 2. Физические характеристики']});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ТЕСТ – Формула полёта. Метеорология</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/meteo.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{if(window.FP)FP.typeset(document.body)})}}};</script>
+<script src="assets/tex-svg.js" async></script>
+<script src="assets/meteo.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/meteo-clouds.js"></script>
+<script src="assets/meteo-altimeter.js"></script>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/SplitText.min.js"></script>
+<script src="assets/meteo-story.js"></script>
+<style>
+html,body{overflow-x:clip}
+.gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.page{position:relative;z-index:2}
+/* ---- шапка ---- */
+.hero{position:relative;overflow:hidden;padding-bottom:70px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .gut{position:relative;z-index:2}
+.nav-top{display:flex;align-items:center;gap:22px;padding-block:18px;padding-right:120px}
+.nav-top .back{margin-top:0}
+.hero-in{display:grid;grid-template-columns:220px minmax(0,1fr) 220px;gap:24px;align-items:center;padding-block:clamp(50px,9vh,110px) 20px;min-height:calc(100vh - 120px)}
+.stats{display:flex;flex-direction:column;gap:40px}
+.stats.r{text-align:right}
+.stat b{display:block;font-family:var(--f-serif);font-weight:600;font-size:clamp(2.6rem,3.8vw,3.4rem);line-height:1;font-variant-numeric:lining-nums}
+.stat span{display:block;margin-top:6px;font-family:var(--f-mono);font-weight:500;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.88}
+.hero-c{text-align:center}
+.brandline{font-family:var(--f-brand);font-weight:700;font-size:.84rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lime-ink);margin-bottom:18px}
+.hero h1{font-family:var(--f-serif);font-weight:500;font-size:clamp(3.2rem,7.4vw,6.6rem);line-height:.98;letter-spacing:-.02em}
+.hero h1 em{color:var(--lime-ink);font-style:italic}
+.hero h1 .w{display:inline-block}
+@media (prefers-reduced-motion:no-preference){.hero h1 .w{animation:wIn 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(1.1s + var(--i)*110ms)}@keyframes wIn{from{opacity:0;transform:translateY(.35em);filter:blur(10px)}}
+ .hero .fade{animation:fUp 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,.8s)}@keyframes fUp{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}}
+.sub{font-family:var(--f-mono);font-size:.9rem;color:var(--ink);opacity:.86;max-width:58ch;margin:24px auto 28px;line-height:1.7}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta .btn{height:48px;padding:0 26px;font-size:.98rem}
+.credits{display:flex;justify-content:center;gap:16px 64px;flex-wrap:wrap;margin-top:40px}
+.credit{text-align:center}
+.credit b{display:block;font-family:var(--f-serif);font-size:1.55rem;font-weight:600;line-height:1.1}
+.credit span{font-size:.82rem;color:var(--ink);opacity:.75}
+/* тени для читаемости поверх облаков в тёмной теме */
+:root:not([data-theme="light"]) :is(.hero h1,.brandline,.sub,.credit,.stat,.sec h2,.sec .lead,.sec .kick,.scene .kick,.scene h2,.scene .lead,.finale h2,.finale p,.alt-read){text-shadow:0 2px 22px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.95)}
+.kick{font-size:.76rem;font-weight:500;color:var(--ink);opacity:.9}
+
+/* ---- секции ---- */
+.sec{position:relative;padding-block:clamp(70px,9vw,120px)}
+.sec h2,.scene h2{font-family:var(--f-serif);font-weight:500;font-size:clamp(2.5rem,4.6vw,4rem);line-height:1.02;letter-spacing:-.015em;margin-top:14px;max-width:20ch}
+.sec h2 em,.scene h2 em{font-style:italic;color:var(--lime-ink)}
+.sec .lead,.scene .lead{color:var(--ink);opacity:.82;margin-top:18px;max-width:62ch;font-size:1.06rem}
+.wd{display:inline-block}
+.split .wd{opacity:0}
+
+/* ---- история «от парты до кабины»: всегда тёмная, как кино ---- */
+.story{position:relative;height:1000vh;--ink:#FFFFFF;--ink-2:#A2A4AB;--lime-ink:#C6F432;--lime-line:#C6F432;color:#FFFFFF;z-index:3}
+.st-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#050605}
+.st-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-gl{opacity:0}
+#stWhite{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#FBFFEF,#C6F432 45%,rgba(5,6,5,0) 80%);opacity:0;pointer-events:none}
+.cap{position:absolute;max-width:min(600px,86vw);visibility:hidden;text-shadow:0 0 2px #000,0 2px 6px rgba(0,0,0,.95),0 4px 22px rgba(0,0,0,.95),0 0 46px rgba(0,0,0,.85)}
+.cap h2{font-family:var(--f-serif);font-weight:500;font-size:clamp(2.6rem,4.8vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin-top:12px}
+.cap h2 em{font-style:italic;color:#C6F432}
+.cap p{font-size:1.12rem;line-height:1.6;opacity:.9;margin:18px 0 0}
+.cap .kick{color:#FFFFFF}
+.cap::before{content:"";position:absolute;inset:-80px -100px;background:radial-gradient(closest-side,rgba(3,4,3,.82),rgba(3,4,3,.4) 60%,rgba(3,4,3,0));z-index:-1;pointer-events:none}
+.c4::before,.c5::before{inset:-40px 10vw}
+.c1{left:6vw;bottom:5vh}.c2{right:6vw;top:16vh;text-align:right}.c3{left:6vw;top:14vh}
+.c2::before,.c3::before,.c4::before{background:radial-gradient(closest-side,rgba(2,3,2,.92),rgba(2,3,2,.55) 60%,rgba(2,3,2,0))}
+.story::after{content:"";position:absolute;left:0;right:0;bottom:-40vh;height:40vh;background:linear-gradient(#030403,rgba(3,4,3,.6) 45%,rgba(3,4,3,0));pointer-events:none}
+.c4{left:4vw;right:4vw;top:11vh;text-align:center;max-width:none}
+.c4 h2{font-size:clamp(3.4rem,7.4vw,7.2rem)}.c4 p{max-width:60ch;margin-inline:auto}
+.c5{left:4vw;right:4vw;top:50%;transform:translateY(-50%);text-align:center;max-width:none}
+.c5 h2{font-size:clamp(3.6rem,8vw,8rem)}.c5 p{font-family:var(--f-serif);font-size:clamp(1.8rem,3.4vw,3.2rem);font-style:italic;color:#C6F432;opacity:1}
+.c2 .kick,.c3 .kick{display:none}
+/* без GSAP: история показывается текстом */
+.story.static{height:auto}.story.static .st-stage{position:relative;height:auto;padding:80px 6vw;display:grid;gap:60px}
+.story.static canvas,.story.static #stWhite{display:none}.story.static .cap{position:static;visibility:visible;transform:none;max-width:900px;text-align:left}
+/* ---- сцена «Что будет в тренажёре»: огромный высотомер и набор высоты ---- */
+.scene{position:relative;height:420vh}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.sky{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.planes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ladder{position:absolute;right:10px;top:0;bottom:0;width:150px;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.ladder div{position:absolute;right:0;height:0;display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;color:var(--ink);opacity:.42;will-change:transform}
+.ladder div::after{content:"";width:50px;border-top:1px solid currentColor;opacity:.5}
+.plane{position:absolute;left:0;top:0;width:34px;color:var(--ink);opacity:.55;will-change:transform}
+.plane svg{display:block;width:100%;height:auto}
+.plane::after{content:"";position:absolute;right:100%;top:50%;width:220px;height:1.5px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,rgba(198,244,50,.55));border-radius:2px}
+.plane.p1{animation:fly1 30s linear infinite}
+.plane.p2{animation:fly2 42s linear infinite;animation-delay:-14s;width:24px;opacity:.38}
+.plane.p3{animation:fly3 36s linear infinite;animation-delay:-25s;width:28px;opacity:.45}
+@keyframes fly1{from{transform:translate(-10vw,78vh) rotate(-14deg)}to{transform:translate(112vw,22vh) rotate(-14deg)}}
+@keyframes fly2{from{transform:translate(112vw,30vh) rotate(188deg)}to{transform:translate(-12vw,52vh) rotate(188deg)}}
+@keyframes fly3{from{transform:translate(-10vw,18vh) rotate(9deg)}to{transform:translate(112vw,48vh) rotate(9deg)}}
+.scene-in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.sfs{display:grid;gap:14px;margin-top:26px;max-width:520px}
+.sf{padding:16px 20px;border-radius:22px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start;opacity:0;transform:translate3d(0,40px,0) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),box-shadow .6s;will-change:transform,opacity}
+.sf.on{opacity:1;transform:none}
+.sf.cur{box-shadow:var(--shadow),inset 0 0 0 1px var(--lime-line),0 0 40px -12px rgba(198,244,50,.55)}
+.sf .n{grid-row:span 2;font-family:var(--f-serif);font-size:2.3rem;line-height:1;color:var(--lime-ink)}
+.sf h3{font-family:var(--f-serif);font-weight:600;font-size:1.45rem;line-height:1.1}
+.sf h3 em{color:var(--lime-ink)}
+.sf p{margin:0;color:var(--ink);opacity:.78;font-size:.92rem}
+.alt-col{display:grid;justify-items:center;gap:18px}
+.alt3d{width:min(42vw,70vh,600px);aspect-ratio:1;transition:transform .5s cubic-bezier(.2,.7,.2,1);position:relative;will-change:transform}
+.alt3d::before{content:"";position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(closest-side,rgba(198,244,50,.3),rgba(198,244,50,.08) 55%,transparent 72%)}
+.alt3d::after{content:"";position:absolute;left:4%;right:4%;bottom:-11%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,.25) 50%,transparent)}
+.alt3d canvas{position:relative;width:100%;height:100%;display:block}
+.alt-read{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.alt-read .back{margin:0;font-family:var(--f-mono);font-size:.78rem;height:36px}
+.alt-read b{color:var(--lime-ink);font-weight:600}
+
+/* ---- цепочка ---- */
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.ccard{padding:22px;display:flex;flex-direction:column;gap:12px;border-radius:24px}
+.ccard .lbl{font-family:var(--f-mono);font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lime-ink)}
+.ccard .fm{font-size:1.15rem;min-height:56px;display:flex;align-items:center}
+.ccard small{display:block;color:var(--ink);opacity:.75;font-size:.88rem}
+/* ---- темы ---- */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.sem-row{grid-column:1/-1;padding:18px 0 2px;border-bottom:1px solid var(--line)}.sem-row:first-child{padding-top:0}
+.tcard{padding:24px;display:flex;flex-direction:column;gap:10px;min-height:280px}
+.tcard .tn{font-family:var(--f-serif);font-size:4.2rem;line-height:.9;color:var(--lime-ink)}
+.tcard.off .tn{color:var(--ink-2);opacity:.55}
+.tcard h3{font-family:var(--f-body);font-weight:600;font-size:1.04rem;line-height:1.3}
+.tcard ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.tcard li a,.tcard li span{display:inline-block;font-size:.76rem;padding:3px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2);text-decoration:none}
+.tcard li a{color:var(--ink)} .tcard li a:hover{box-shadow:inset 0 0 0 1px var(--lime);color:var(--lime-ink)}
+.tcard .go{margin-top:auto;align-self:flex-start}
+.tcard .soon{margin-top:auto;font-family:var(--f-mono);font-size:.74rem;color:var(--ink-2)}
+.tcard.on{box-shadow:var(--shadow),inset 0 0 0 1px var(--lime-line)}
+.finale{text-align:center;padding:clamp(60px,8vw,110px) 24px;margin-bottom:20px;overflow:hidden}
+.finale h2{font-family:var(--f-serif);font-weight:500;font-size:clamp(2.6rem,5.6vw,4.6rem);line-height:1}
+.finale h2 em{color:var(--lime-ink)}
+.finale p{color:var(--ink);opacity:.8;max-width:56ch;margin:18px auto 28px}
+.finale .btn{height:48px;padding:0 26px;font-size:.98rem}
+
+/* ---- запасные рисованные облака (если нет WebGL) ---- */
+:root{--cl-top:#202812;--cl-bot:#0B0B0C;--cl-op:.92}
+:root[data-theme="light"]{--cl-top:#FFFFFF;--cl-bot:#E6EBD8;--cl-op:.95}
+.clouds{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cl{position:absolute}
+.cl svg{display:block;width:100%;height:auto;opacity:var(--cl-op);overflow:visible;filter:drop-shadow(0 0 6px rgba(198,244,50,.55)) drop-shadow(0 0 22px rgba(198,244,50,.22))}
+/* ---- движущееся зелёное свечение на всей странице ---- */
+.roam{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.roam i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(198,244,50,.22),transparent);will-change:transform}
+.roam i:nth-child(1){left:-20vmax;top:20vh;animation:roamA 22s ease-in-out infinite alternate}
+.roam i:nth-child(2){right:-25vmax;top:60vh;animation:roamB 27s ease-in-out infinite alternate}
+.roam i:nth-child(3){left:30vw;top:120vh;width:45vmax;height:45vmax;animation:roamA 31s ease-in-out infinite alternate-reverse}
+@keyframes roamA{to{transform:translate(40vw,-30vh) scale(1.2)}}
+@keyframes roamB{to{transform:translate(-45vw,-40vh) scale(.85)}}
+:root[data-theme="light"] .roam i{background:radial-gradient(closest-side,rgba(198,244,50,.35),transparent)}
+/* облегчённый режим: включается сам, если компьютер не успевает рисовать 40+ кадров в секунду */
+html.fp-lite .glass,html.fp-lite .btn,html.fp-lite .back,html.fp-lite .pill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.fp-lite .glass{background:linear-gradient(180deg,rgba(28,30,26,.9),rgba(16,17,15,.9))}
+:root[data-theme="light"].fp-lite .glass{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(246,247,242,.9))}
+html.fp-lite .roam,html.fp-lite .planes{display:none}
+@media (prefers-reduced-motion:reduce){.roam i,.plane{animation:none}.plane{display:none}.sf{opacity:1;transform:none;filter:none}.split .wd{opacity:1}}
+
+/* ====== единый шрифт Unbounded: размеры под более широкий шрифт ====== */
+.nav-top{height:118px;padding:0}
+.hero h1{font-weight:600;font-size:clamp(1.9rem,3.7vw,3.5rem);line-height:1.08;letter-spacing:-.035em}
+.hero h1 em,.sec h2 em,.scene h2 em,.cap h2 em,.finale h2 em,.sf h3 em{font-style:normal;color:var(--lime-ink)}
+.cap h2 em{color:#C6F432}
+.stat b{font-weight:500;font-size:clamp(1.8rem,2.6vw,2.5rem);letter-spacing:-.03em}
+.stat span{font-size:.62rem;letter-spacing:.1em}
+.sub{font-size:.8rem;line-height:1.75}
+.credit b{font-size:1.02rem;font-weight:600;line-height:1.25}
+.sec h2,.scene h2{font-weight:600;font-size:clamp(1.8rem,3.2vw,2.9rem);line-height:1.08;letter-spacing:-.03em}
+.cap h2{font-weight:600;font-size:clamp(1.9rem,3.4vw,3.1rem);line-height:1.08;letter-spacing:-.03em}
+.cap p{font-size:.95rem}
+.c5 h2{font-size:clamp(2.6rem,5.6vw,5.6rem)}.c5 p{font-style:normal;font-weight:500;font-size:clamp(1.2rem,2.2vw,2rem)}
+.sf .n{font-size:1.6rem;font-weight:600}
+.sf h3{font-size:1.02rem;line-height:1.2}
+.tcard .tn{font-size:2.8rem;font-weight:600;letter-spacing:-.04em}
+.tcard h3{font-size:.9rem;line-height:1.35}
+.tcard li a,.tcard li span{font-size:.68rem}
+.finale h2{font-weight:600;font-size:clamp(1.9rem,3.8vw,3.2rem);line-height:1.08;letter-spacing:-.03em}
+.ccard .lbl{font-size:.64rem}
+.brandline{font-size:.74rem}
+.st-stage{transition:none}
+
+/* ====== шапка героя: логотип, направления, параметры атмосферы ====== */
+.hero-logo{width:132px;height:132px;margin:0 auto 18px}
+.hero-logo svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 26px rgba(198,244,50,.28))}
+.dirline{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:#fff;opacity:.72;margin-bottom:10px}
+.hero h1 em.risk,.hero h1 em.dec{text-shadow:none!important}
+.hero h1 em.risk{color:transparent;background:linear-gradient(100deg,#FFB547,#FF7A45);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 22px rgba(255,140,60,.35))}
+.hero h1 em.dec{color:transparent;background:linear-gradient(100deg,#9fd61c,#C6F432 60%,#e6ff8a);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 24px rgba(198,244,50,.45))}
+.stats{gap:30px}
+.stat{position:relative;min-height:74px}
+.stat .it{position:absolute;inset:0 auto auto 0;width:100%;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+.stats.r .stat .it{left:auto;right:0}
+.stat .it.out{opacity:0;transform:translateY(-14px);filter:blur(8px)}
+.stat .it.pre{opacity:0;transform:translateY(16px);filter:blur(8px);transition:none}
+.stat b{color:#fff;text-shadow:0 0 18px rgba(198,244,50,.55),0 0 42px rgba(198,244,50,.28),0 2px 10px rgba(0,0,0,.9)!important}
+.stat b small{font-size:.5em;font-weight:500;margin-left:4px;color:#C6F432}
+.stat span{color:#E9FFB0!important;opacity:1!important;text-shadow:0 0 12px rgba(198,244,50,.35),0 1px 4px rgba(0,0,0,.95)!important}
+.stat::before{content:"";position:absolute;top:10px;width:6px;height:6px;border-radius:50%;background:#C6F432;box-shadow:0 0 12px #C6F432;left:-16px}
+.stats.r .stat::before{left:auto;right:-16px}
+.credits{gap:16px;margin-top:34px}
+.credit{padding:16px 20px;border-radius:22px;max-width:330px;text-align:left}
+.credit b{font-size:.98rem}
+.credit i{display:block;font-style:normal;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime-ink);margin:8px 0 6px}
+.credit span{display:block;font-size:.72rem!important;line-height:1.55;opacity:.8!important}
+/* финал */
+.finale{text-align:center;padding:56px 32px}
+.finale .fin-logo{width:150px;height:150px;margin:0 auto 18px}
+.finale .fin-logo svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 30px rgba(198,244,50,.3))}
+.finale .dirline{color:var(--ink)}
+.finale h2{margin:10px auto 0;max-width:none}
+.finale .fin-sub{font-size:1.05rem;font-weight:600;color:var(--lime-ink);margin:12px 0 0}
+.finale p.fin-p{margin:22px auto 26px;max-width:60ch}
+</style>
+</head>
+<body>
+<div class="hero">
+  <canvas id="glow" aria-hidden="true"></canvas>
+  <div class="gut"><div class="wrap">
+    <div class="nav-top" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div class="stats fade" style="--d:1s" id="statL"><div class="stat"></div><div class="stat"></div><div class="stat"></div></div>
+      <div class="hero-c">
+        <div class="hero-logo fade" style="--d:0s">LOGO</div>
+        <div class="dirline fade" style="--d:.9s">Формула полёта – направления</div>
+        <div class="brandline fade" style="--d:1.05s">Авиационная метеорология</div>
+        <h1 aria-label="Знание метеорологии превращает полёт из риска в решение."><span class="w" style="--i:0">Знание</span> <span class="w" style="--i:1">метеорологии</span> <span class="w" style="--i:2">превращает</span><br><span class="w" style="--i:3">полёт</span> <span class="w" style="--i:4">из</span> <em class="w risk" style="--i:5">риска</em> <span class="w" style="--i:6">в</span> <em class="w dec" style="--i:7">решение.</em></h1>
+        <p class="sub fade" style="--d:1.5s">Компьютерный тренажёр по дисциплине «Авиационная метеорология» для профиля ЛЭГВС (25.03.03 «Аэронавигация», СПбГУ ГА). Выводы формул по шагам, интерактивные модели и примеры в полёте на DA&nbsp;40&nbsp;NG и SSJ&nbsp;100.</p>
+        <div class="cta fade" style="--d:1.65s"><a class="btn lime" href="t1.html" data-intro>Начать с раздела 1</a><a class="btn" href="#topics" data-intro>Темы дисциплины</a><button class="btn" type="button" onclick="FP.intro()"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Предисловие</button></div>
+      </div>
+      <div class="stats r fade" style="--d:1.1s" id="statR"><div class="stat"></div><div class="stat"></div><div class="stat"></div></div>
+    </div>
+  </div></div>
+</div>
+
+<div class="page">
+  <div class="bridge" aria-hidden="true"></div>
+  <section class="story" id="story" aria-label="Зачем пилоту метеорология">
+    <div class="st-stage">
+      <div id="stWhite" aria-hidden="true"></div>
+      <div class="cap c1"><div class="kick">Зачем пилоту метеорология</div><h2>Всё начинается <em>за партой</em></h2><p>Формула в тетради кажется просто строчкой. Но именно она объясняет, как работает высотомер в Вашей будущей кабине.</p></div>
+      <div class="cap c2"><h2>Формула становится <em>знанием</em></h2><p>Вы понимаете, откуда она взялась и что из неё следует: почему в мороз высотомер завышает высоту, а в жару самолёт дольше разбегается.</p></div>
+      <div class="cap c3"><h2>Знание летит <em>вместе с Вами</em></h2><p>Высотомер, указатель скорости и датчик наружной температуры тарированы по стандартной атмосфере. Если Вы понимаете формулы, Вы видите, когда прибор ошибается.</p></div>
+      <div class="cap c4"><h2>Погода не прощает <em>незнания</em></h2><p>Гроза, обледенение, сдвиг ветра, туман. Решение принимает пилот, а метеорология даёт ему основания для этого решения.</p></div>
+      <div class="cap c5"><h2>Ненужного знания <em>не бывает,</em></h2><p>особенно для пилота гражданской авиации!</p></div>
+    </div>
+  </section>
+
+  <section class="scene" id="scene" aria-label="Что будет в тренажёре">
+    <div class="stick">
+      <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+      <div class="planes" aria-hidden="true" id="planes"></div>
+      <div class="ladder" aria-hidden="true" id="ladder"></div>
+      <div class="gut" style="height:100%"><div class="wrap scene-in">
+        <div>
+          <div class="kick">Что будет в тренажёре</div>
+          <h2>Четыре шага – <em>от формулы к полёту</em></h2>
+          <div class="sfs">
+            <div class="sf glass"><span class="n">01</span><h3>Теория <em>по шагам</em></h3><p>Формулы выводятся на глазах: от уравнения статики до барической ступени.</p></div>
+            <div class="sf glass"><span class="n">02</span><h3>Модели <em>с ползунками</em></h3><p>Меняйте высоту, температуру и давление и сразу смотрите на результат.</p></div>
+            <div class="sf glass"><span class="n">03</span><h3>Два <em>самолёта</em></h3><p>Каждая тема доведена до кабины: учебный DA&nbsp;40&nbsp;NG и SSJ&nbsp;100.</p></div>
+            <div class="sf glass"><span class="n">04</span><h3>Проверьте <em>себя</em></h3><p>Вопросы в конце каждого раздела с объяснением каждого ответа.</p></div>
+          </div>
+        </div>
+        <div class="alt-col">
+          <div class="alt3d" id="alt3d"><canvas id="altC" role="img" aria-label="Модель барометрического высотомера: при наборе высоты движутся стрелки, давление на шкале остаётся 1013 гПа"></canvas></div>
+          <div class="alt-read"><span class="back">Высота <b id="altFt">0 ft</b></span><span class="back">На шкале <b>1013 гПа</b> – не меняется</span></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="gut"><div class="wrap">
+    <section class="sec">
+      <div class="kick">Пример</div>
+      <h2>От лекции – <em>до кабины</em></h2>
+      <div class="chain">
+        <div class="ccard glass"><span class="lbl">на лекции</span><div class="fm">\(p = p_0\left(1 - \dfrac{\beta H}{T_0}\right)^{5{,}256}\)</div><small>Барометрическая формула: давление падает с высотой по закону СА.</small></div>
+        <div class="ccard glass"><span class="lbl">в модели</span><div class="fm">\(h = \dfrac{RT}{g\,p} \approx 8{,}3\ \text{м/гПа}\)</div><small>Барическая ступень: сколько метров высоты приходится на 1 гПа у земли.</small></div>
+        <div class="ccard glass"><span class="lbl">в кабине</span><div class="fm">\(\Delta H \approx 8{,}3\,(p_{шк} - p)\)</div><small>Высотомер показывает, насколько давление за бортом меньше установленного на шкале. Уровень отсчёта задаёт шкала давления.</small></div>
+      </div>
+    </section>
+
+    <section class="sec" id="topics" style="padding-top:0">
+      <div class="kick">Темы дисциплины</div>
+      <h2>Девять разделов – <em>два семестра</em></h2>
+      <p class="lead">Разделы и их распределение по семестрам взяты из рабочей программы дисциплины «Авиационная метеорология» для профиля «Лётная эксплуатация гражданских воздушных судов» (ЛЭГВС, 25.03.03 «Аэронавигация»), СПбГУ ГА: разделы 1–5 изучаются во 2 семестре, разделы 6–9 – в 3 семестре. Это семестры именно программы ЛЭГВС.</p>
+      <p class="note" style="margin-top:10px">Наименование университета и программы приводится только для соотнесения материала с учебным планом. Тренажёр – инициативная разработка и не является официальным ресурсом СПбГУ ГА; подробнее – в правовой информации.</p>
+      <div class="topics" id="tcards"></div>
+    </section>
+
+    <section class="finale glass" id="finale">
+      <div class="fin-logo">LOGO2</div>
+      <div class="kick">Добро пожаловать в проект</div>
+      <h2>Формула полёта – <em>направления</em></h2>
+      <div class="fin-sub">Авиационная метеорология</div>
+      <p class="fin-p">Погода – это язык, на котором говорит небо. Давайте учиться его понимать. Первый раздел – состав и строение атмосферы и стандартная атмосфера.</p>
+      <a class="btn lime" href="t1.html" data-intro>Перейти к разделу 1 →</a>
+    </section>
+    <div id="foot"></div>
+  </div></div>
+</div>
+
+<script>
+(function(){
+const {f,ISA}=FP;
+const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+FP.chrome({lecture:false,side:false});
+FP.head();
+document.getElementById('foot').innerHTML=FP.footer();
+document.body.insertAdjacentHTML('afterbegin','<div class="roam" aria-hidden="true"><i></i><i></i><i></i></div>');
+
+
+/* логотипы с анимацией: в шапке сразу, в финале – когда блок появится на экране */
+document.querySelector('.hero-logo').innerHTML=FP.logoAnim();FP.playLogo(document.querySelector('.hero-logo svg'),150);
+document.querySelector('.fin-logo').innerHTML=FP.logoAnim();
+{const fs=document.querySelector('.fin-logo svg');const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){FP.playLogo(fs,250);io.disconnect()}},{threshold:.5});io.observe(fs)}
+/* параметры атмосферы по бокам: плавно сменяют друг друга */
+{const P=[['11 000','м','тропопауза в СА'],['−56,5','°C','на тропопаузе в СА'],['1013,25','гПа','давление у моря в СА'],['15','°C','температура у моря в СА'],
+ ['1,225','кг/м³','плотность воздуха у земли'],['6,5','°C/км','градиент T в тропосфере'],['8,3','м','на 1 гПа у земли'],['226,3','гПа','давление на 11 км'],
+ ['0,364','кг/м³','плотность на 11 км'],['340,3','м/с','скорость звука у земли'],['295,1','м/с','скорость звука на 11 км'],['760','мм рт. ст.','давление у моря в СА'],
+ ['29,92','inHg','стандартное давление'],['78','%','азота в сухом воздухе'],['21','%','кислорода в сухом воздухе'],['0,93','%','аргона в сухом воздухе'],
+ ['5,5','км','ниже – половина массы атмосферы'],['50','км','стратопауза'],['287','Дж/(кг·К)','газовая постоянная воздуха'],['9,80665','м/с²','стандартное g'],
+ ['122','м','на 1 °C между T и Td – нижняя граница облаков'],['3048','м','FL 100 при 1013,25 гПа']];
+ const slots=[...document.querySelectorAll('#statL .stat,#statR .stat')];let k=0;
+ const html=p=>`<div class="it"><b>${p[0]}<small>${p[1]}</small></b><span>${p[2]}</span></div>`;
+ slots.forEach(s=>{s.innerHTML=html(P[k++%P.length])});
+ if(!RED){let n=0;setInterval(()=>{if(document.hidden)return;const s=slots[n++%slots.length],old=s.querySelector('.it');
+   s.insertAdjacentHTML('beforeend',html(P[k++%P.length]));const nw=s.lastElementChild;nw.classList.add('pre');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('pre');old.classList.add('out')}));setTimeout(()=>old.remove(),1200)},2600)}}
+
+/* темы по рабочей программе дисциплины */
+document.getElementById('tcards').innerHTML=FP.TOPICS.map(g=>`<div class="sem-row"><span class="kick">${g.sem} ЛЭГВС</span></div>`+g.items.map(t=>`<div class="tcard glass ${t.href?'on':'off'}"><div class="tn">${t.n}</div><h3>${t.t}</h3><ul>${t.href?t.secs.map(x=>`<li><a href="${t.href}#${x[2]}" data-intro>${x[0]} ${x[1]}</a></li>`).join(''):t.plan.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${t.href?`<a class="btn lime go" href="${t.href}" data-intro>Открыть раздел ${t.n}</a>`:'<span class="soon">в разработке</span>'}</div>`).join('')).join('');
+
+/* объёмные облака WebGL; если WebGL нет – рисованные облака в шапке */
+let webgl=null;
+try{webgl=window.FPClouds&&FPClouds({before:document.querySelector('.roam').nextSibling,light:t=>{const g=window.__glow,hr=document.querySelector('.hero').getBoundingClientRect(),gy=g?(hr.top+g.hy)/innerHeight:.6;
+  const L1=g&&gy>-0.6?[g.x,gy,1.25]:[.5,-1,0];return [L1,[.5+.28*Math.sin(t*.13),1.12,.75]]}})}catch(e){webgl=null}
+if(!webgl){const P='M40 140 C10 140 5 100 35 92 C30 60 70 45 95 62 C105 25 165 20 180 58 C200 35 245 45 245 80 C280 82 290 140 255 140 Z';
+  const svg=i=>`<svg viewBox="0 0 300 160"><defs><linearGradient id="cf${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--cl-top)"/><stop offset="1" style="stop-color:var(--cl-bot)"/></linearGradient></defs><path d="${P}" fill="url(#cf${i})" stroke="#C6F432" stroke-opacity=".7" stroke-width="1.6"/></svg>`;
+  document.querySelector('.hero').insertAdjacentHTML('afterbegin',`<div class="clouds" aria-hidden="true">${[['left:-6%;top:10%;width:30vw',0],['left:-8%;top:55%;width:22vw',1],['right:-8%;top:6%;width:26vw',2],['right:-4%;top:52%;width:20vw',3]].map(c=>`<div class="cl" style="${c[0]}">${svg(c[1])}</div>`).join('')}</div>`)}
+
+/* слова появляются плавно, по одному, как на сайтах Apple */
+function split(el){const walk=n=>[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const fr=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))fr.appendChild(document.createTextNode(p));else{const s=document.createElement('span');s.className='wd';s.textContent=p;fr.appendChild(s)}});ch.replaceWith(fr)}else if(ch.nodeType===1&&ch.tagName!=='BR'&&!ch.matches('mjx-container,svg,.wd'))walk(ch)});walk(el);el.classList.add('split');return el.querySelectorAll('.wd')}
+const M=window.Motion&&!RED?window.Motion:null;
+if(M){const {animate,inView,stagger}=M;
+  document.querySelectorAll('.sec .kick,.sec h2,.sec .lead,.scene .kick,.scene h2,.finale .kick,.finale h2,.finale p').forEach(el=>{const w=split(el);
+    inView(el,()=>{animate(w,{opacity:[0,1],y:['0.6em','0em']},{duration:.9,delay:stagger(.045),ease:[.22,.8,.24,1]})},{amount:.4})});
+  /* карточки: пружина и проявление из размытия */
+  const sets=[['.ccard',i=>({y:70,s:.94,d:i*.12})],['.tcard',i=>({y:70,s:.9,d:(i%3)*.1})],['.finale',()=>({y:70,s:.95})]];
+  sets.forEach(([sel,fr])=>document.querySelectorAll(sel).forEach((el,i)=>{const o=fr(i);el.style.opacity=0;el.style.transform=`translateY(${o.y}px) scale(${o.s})`;
+    inView(el,()=>{animate(el,{y:[o.y,0],scale:[o.s,1]},{type:'spring',bounce:.28,duration:1.2,delay:o.d||0});animate(el,{opacity:[0,1]},{duration:.8,ease:'easeOut',delay:o.d||0})},{amount:.2})}))}
+
+/* ---- история «от парты до кабины» ---- */
+const story=document.getElementById('story');
+let storyOk=false;try{storyOk=window.FPStory&&FPStory(story)}catch(e){console.warn(e)}
+/* плавный переход: облака шапки гаснут, сцена истории проявляется из темноты */
+{const stg=story.querySelector('.st-stage'),hero=document.querySelector('.hero');const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ const fade=()=>{const sr=story.getBoundingClientRect(),hr=hero.getBoundingClientRect(),H=innerHeight;
+   if(stg&&storyOk)stg.style.opacity=sm((H*1.05-sr.top)/(H*.6)).toFixed(3);
+   if(webgl)webgl.style.opacity=(1-sm((H*.75-hr.bottom)/(H*.5))).toFixed(3)};
+ addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);fade()}
+if(!storyOk)story.classList.add('static');
+
+/* ---- сцена: высотомер, набор высоты, самолёты ---- */
+const scene=document.getElementById('scene'),sky=document.getElementById('sky'),sx=sky.getContext('2d'),alt=FPAltimeter(document.getElementById('altC'),{baro:1013});
+const ladder=document.getElementById('ladder'),ladderEls=[];
+const box=document.getElementById('alt3d'),sfs=[...document.querySelectorAll('.sf')],altFt=document.getElementById('altFt');
+const PLANE='<svg viewBox="0 0 64 64"><path fill="currentColor" d="M62 32c0-1.6-1.6-2.6-3.6-2.6H40L27 8h-5l7 21.4H15.5L10 22H6l3.4 10L6 42h4l5.5-7.4H29L22 56h5l13-21.4h18.4c2 0 3.6-1 3.6-2.6z"/></svg>';
+document.getElementById('planes').innerHTML=['p1','p2','p3'].map(c=>`<div class="plane ${c}">${PLANE}</div>`).join('');
+let drawn=-1,shown=0,cur=0,tgt=0,last=performance.now(),tx=0,ty=0,puffs=[];
+for(let i=0;i<12;i++)puffs.push({x:Math.random(),y:Math.random()*1.4-.2,r:.07+Math.random()*.1,z:.3+Math.random()*.7,i:i%3});
+function prog(){const r=scene.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+/* облако-спрайт рисуется один раз, потом только переносится: так дешевле для видеокарты */
+let sprites=null,spriteTheme='';
+function makeSprites(lt){sprites=[];for(let n=0;n<3;n++){const c=document.createElement('canvas');c.width=512;c.height=256;const g2=c.getContext('2d'),s=n*2.1+.4;
+  for(let j=0;j<8;j++){const ox=256+Math.cos(s+j*1.9)*150,oy=150+Math.sin(s+j*2.3)*30-(j%3)*18,rr=70+18*(j%4);
+    const gg=g2.createRadialGradient(ox,oy-rr*.2,0,ox,oy,rr);
+    if(lt){gg.addColorStop(0,'rgba(255,255,255,.55)');gg.addColorStop(.7,'rgba(232,238,220,.25)');gg.addColorStop(1,'rgba(232,238,220,0)')}
+    else{gg.addColorStop(0,'rgba(26,30,20,.38)');gg.addColorStop(.55,'rgba(70,95,20,.16)');gg.addColorStop(1,'rgba(120,160,30,0)')}
+    g2.fillStyle=gg;g2.beginPath();g2.arc(ox,oy,rr,0,6.283);g2.fill()}sprites.push(c)}}
+const SK=.5;
+function drawSky(vy,dt){const r=sky.getBoundingClientRect(),W=r.width*SK,H=r.height*SK;
+  if(sky.width!==Math.round(W)||sky.height!==Math.round(H)){sky.width=Math.round(W);sky.height=Math.round(H)}
+  const lt=document.documentElement.dataset.theme==='light',k=Math.min(1,cur/12000);if(!sprites||spriteTheme!==String(lt)){makeSprites(lt);spriteTheme=String(lt)}
+  sx.setTransform(1,0,0,1,0,0);sx.clearRect(0,0,W,H);
+  /* чем выше, тем темнее небо сверху */
+  let g=sx.createLinearGradient(0,0,0,H);g.addColorStop(0,lt?`rgba(225,232,210,${.2+.4*k})`:`rgba(4,5,4,${.35+.4*k})`);g.addColorStop(1,lt?'rgba(198,244,50,.18)':'rgba(70,95,10,.22)');sx.fillStyle=g;sx.fillRect(0,0,W,H);
+  /* облака проносятся вниз: скорость зависит от вертикальной скорости, движение по времени, а не по кадрам */
+  puffs.forEach(p=>{p.y+=(vy*.000012+.012)*p.z*dt/1000;if(p.y>1.25){p.y=-.3;p.x=Math.random()}
+    const w=p.r*Math.max(W,H)*(1.2+p.z*1.1);sx.globalAlpha=.45+.55*p.z;sx.drawImage(sprites[p.i],p.x*W-w/2,p.y*H-w/4,w,w/2)});sx.globalAlpha=1;
+  /* шкала высоты по краю: уходит вниз при наборе (DOM, только сдвиг) */
+  const LH=r.height,step=170,base=cur/1000;
+  if(!ladderEls.length)for(let i=0;i<Math.ceil(LH/step)+3;i++){const d=document.createElement('div');ladder.appendChild(d);ladderEls.push(d)}
+  const first=Math.floor(base-LH/2/step)-1;
+  ladderEls.forEach((d,i)=>{const lvl=first+i,y=LH/2-(lvl-base)*step;d.style.transform=`translate3d(0,${y.toFixed(1)}px,0)`;const txt=lvl>=0?f(lvl*1000)+' ft':'';if(d.textContent!==txt)d.textContent=txt})}
+function loop(now){const dt=Math.min(64,now-last);last=now;const p=prog(),t=now/1000;
+  const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;tgt=e*12000;
+  const prev=cur;cur+=(tgt-cur)*(1-Math.exp(-dt/220));const vy=Math.max(0,cur-prev)*1000/Math.max(dt,1);
+  if(Math.abs(cur-drawn)>.3){alt.draw(Math.max(0,cur));drawn=cur}altFt.textContent=`${f(Math.max(0,cur))} ft (${f(Math.max(0,cur)*ISA.FT)} м)`;
+  drawSky(vy,dt);
+  const n=Math.min(4,Math.floor((p+.04)/.18));sfs.forEach((el,i)=>{el.classList.toggle('on',i<n||RED);el.classList.toggle('cur',i===n-1)});
+  if(!RED)raf2=requestAnimationFrame(loop)}
+let raf2=0;
+new IntersectionObserver(es=>{cancelAnimationFrame(raf2);if(es[0].isIntersecting){last=performance.now();raf2=requestAnimationFrame(loop)}}).observe(scene);
+const tilt=()=>{box.style.transform=`perspective(1400px) rotateX(${8-ty*10}deg) rotateY(${-14+tx*16}deg)`};tilt();
+scene.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/r.width));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/r.height));tilt()});
+if(RED){addEventListener('scroll',()=>requestAnimationFrame(loop),{passive:true});loop(performance.now())}
+document.fonts&&document.fonts.ready.then(()=>{alt.draw(Math.max(0,cur))});
+
+/* следим за плавностью: если кадры долго идут реже 40 в секунду – включаем облегчённый режим */
+(function(){let n=0,acc=0,l=0,slow=0;function m(t){if(l){const d=t-l;if(d<200){acc+=d;n++}}l=t;
+  if(n>=60){if(acc/n>25){if(++slow>=2){document.documentElement.classList.add('fp-lite');return}}else slow=0;n=0;acc=0}
+  requestAnimationFrame(m)}requestAnimationFrame(m)})();
+/* свечение шапки: лаймовый градиент и лучи, сами плавают и следуют за курсором */
+const cv=document.getElementById('glow'),cx=cv.getContext('2d'),hero=document.querySelector('.hero');let mx=.5,my=.6,t0=performance.now(),raf=0;
+const beams=[...Array(34)].map((_,i)=>({x:i/33,s:.3+Math.random()*.7,p:Math.random()*6.28}));
+function draw(now){const b=cv.getBoundingClientRect(),dpr=.5,W=b.width,H=b.height;if(!W)return;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);const lt=document.documentElement.dataset.theme==='light',t=(now-t0)/1000;
+ const gx=W*(.5+.2*Math.sin(t*.21)+(mx-.5)*.25),gy=H*(.6+.1*Math.sin(t*.33+1)+(my-.5)*.1);
+ window.__glow={x:gx/innerWidth,hy:gy};
+ const orb=(x,y,r,a0,a1)=>{const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(198,244,50,${a0})`);g.addColorStop(.45,`rgba(150,200,30,${a1})`);g.addColorStop(1,'rgba(198,244,50,0)');cx.fillStyle=g;cx.fillRect(0,0,W,H)};
+ const Mx=Math.max(W,H),k=lt?1.2:1,pulse=.85+.15*Math.sin(t*.9);
+ orb(gx,gy,Mx*.6,.5*k*pulse,.17*k);
+ orb(W*(.18+.12*Math.sin(t*.17+2)),H*(.35+.2*Math.cos(t*.23)),Mx*.32,.26*k,.08*k);
+ orb(W*(.82+.12*Math.cos(t*.19)),H*(.42+.2*Math.sin(t*.27+3)),Mx*.3,.24*k,.07*k);
+ beams.forEach(o=>{const x=o.x*W,a=Math.max(0,.55-Math.abs(x-gx)/W*1.6)*(.55+.45*Math.sin(t*o.s+o.p));if(a<=0)return;const lg=cx.createLinearGradient(0,gy-H*.55,0,gy+H*.2);lg.addColorStop(0,'rgba(198,244,50,0)');lg.addColorStop(.75,`rgba(${lt?'110,150,0':'198,244,50'},${a*.5})`);lg.addColorStop(1,'rgba(198,244,50,0)');cx.fillStyle=lg;cx.fillRect(x,gy-H*.55,2,H*.75)});
+ if(!RED)raf=requestAnimationFrame(draw)}
+hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=(e.clientX-b.left)/b.width;my=(e.clientY-b.top)/b.height;if(RED)draw(performance.now())});
+new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[0].isIntersecting)raf=requestAnimationFrame(draw)}).observe(hero);
+document.addEventListener('fp-theme',()=>{if(RED)draw(performance.now())});
+})();
+</script>
+
+</body>
+</html>
