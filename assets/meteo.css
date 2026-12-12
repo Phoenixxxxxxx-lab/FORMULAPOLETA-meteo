@@ -622,13 +622,13 @@ html.lecture .sec-foot{display:none}
 a.soon-tag{display:inline-block;margin:2px 0 8px 44px;font-size:.72rem;font-weight:500;color:var(--lime-ink);text-decoration:none;opacity:.9}
 a.soon-tag:hover{text-decoration:underline}
 .fh-open.soon{background:var(--glass-2)!important;box-shadow:inset 0 0 0 1px var(--line)!important;font-weight:500!important}
-.wip{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:26px;border-radius:24px;max-width:84ch}
-.wip-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#0B0B0C;background:linear-gradient(135deg,#8DB51C,#C6F432 60%,#E6FF8A)}
-.wip-ic .ic{width:28px;height:28px}
-.wip .h{margin:6px 0 10px}
-.wip ul{margin:0 0 14px;padding-left:1.2em}
-.wip li{margin:.3em 0}
-.wip .row{margin-top:14px}
+.soon-box{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:26px;border-radius:24px;max-width:84ch}
+.soon-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#0B0B0C;background:linear-gradient(135deg,#8DB51C,#C6F432 60%,#E6FF8A)}
+.soon-ic .ic{width:28px;height:28px}
+.soon-box .h{margin:6px 0 10px}
+.soon-box ul{margin:0 0 14px;padding-left:1.2em}
+.soon-box li{margin:.3em 0}
+.soon-box .row{margin-top:14px}
 /* крупные элементы для пальца */
 @media (pointer:coarse){
   input[type=range]{height:40px}
@@ -640,7 +640,7 @@ a.soon-tag:hover{text-decoration:underline}
   .sec-foot{grid-template-columns:1fr 1fr}
   .sec-foot .sf-top{grid-column:1/-1;grid-row:2;justify-self:center}
   .pane-tools{margin-bottom:0}
-  .wip{grid-template-columns:1fr;padding:20px}
+  .soon-box{grid-template-columns:1fr;padding:20px}
   .drag-hint{white-space:normal;max-width:calc(100vw - 48px)}
 }
 
@@ -788,3 +788,35 @@ html[data-glass="on"] .sl.drag>.sl-ind{scale:1.12}
 html[data-glass="on"] .sl>button,html[data-glass="on"] .sl>.tab{z-index:1}
 html[data-glass="on"] .tabs.sl{background:rgba(255,255,255,.04)}
 :root[data-theme="light"][data-glass="on"] .tabs.sl{background:rgba(11,11,12,.03)}
+
+/* ===== 3.4: телефон – нижнее меню овалами ===== */
+@media (max-width:760px){
+  .topbar{top:auto;right:auto;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);gap:6px;padding:6px;border-radius:999px;
+    background:color-mix(in srgb,var(--bg) 82%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 14px 36px -10px rgba(0,0,0,.7);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .45s cubic-bezier(.32,.72,0,1),opacity .3s ease}
+  :root[data-theme="light"] .topbar{box-shadow:inset 0 0 0 1px rgba(11,11,12,.08),0 14px 36px -12px rgba(20,30,10,.3)}
+  html.dock-hide .topbar{transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom,0px)));opacity:0;pointer-events:none}
+  .topbar .pill.lg{height:44px;width:52px!important;padding:0!important;justify-content:center;box-shadow:none;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .topbar .pill.lg svg{width:20px;height:20px}
+  .topbar .theme-sw{height:44px;box-shadow:none;background:color-mix(in srgb,var(--ink) 6%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .topbar .theme-sw>button{width:36px;height:36px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  .fp-back{bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
+  input,select,textarea{font-size:16px}
+}
+html{background:#0B0B0C;overflow-x:clip}
+:root[data-theme="light"]{background:#F3F4EF}
+body{overflow-x:clip}
+@media (max-width:860px){
+  .fh-sub{flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .fh-sub::-webkit-scrollbar{display:none}
+  .fh-item{flex:none}
+  .fh-link{white-space:nowrap}
+}
+@media (max-width:760px){
+  .sec-bar .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .sec-bar .tabs::-webkit-scrollbar{display:none}
+  .sec-bar .tabs .tab{flex:none;white-space:nowrap;padding-inline:14px}
+}
+@media (max-width:760px){.fh-row:first-child{padding-right:0}}
+@media (max-width:760px){.chain,.topics{grid-template-columns:minmax(0,1fr)}.tcard{min-height:0}}

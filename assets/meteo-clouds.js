@@ -111,10 +111,12 @@ window.FPClouds = function(opts){
     gl.uniform1f(U.uIntro,intro);gl.uniform1f(U.uLightTh,document.documentElement.dataset.theme==='light'?1:0);
     gl.uniform3f(U.uL1,L[0][0],L[0][1],L[0][2]);gl.uniform3f(U.uL2,L[1][0],L[1][1],L[1][2]);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
-    if(!reduce&&!document.hidden)raf=requestAnimationFrame(frame);
+    raf=0;if(!reduce&&!document.hidden&&!cv.dataset.off)raf=(window.FP&&FP.raf||requestAnimationFrame)(frame);
   }
   document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}});
   if(reduce){addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});document.addEventListener('fp-theme',()=>requestAnimationFrame(frame));addEventListener('resize',()=>requestAnimationFrame(frame))}
+  /* холст за пределами шапки не рисует: главная снимает метку off, и цикл продолжается */
+  cv.addEventListener('fp-wake',()=>{if(!raf&&!reduce&&!document.hidden){last=performance.now();raf=requestAnimationFrame(frame)}});
   raf=requestAnimationFrame(frame);
   return cv;
 };

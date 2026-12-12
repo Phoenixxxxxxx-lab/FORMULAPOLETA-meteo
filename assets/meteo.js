@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.3';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.4';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -15,6 +15,16 @@ FP.store = {
   json(k,def){ try { return JSON.parse(localStorage.getItem(k)) || def; } catch(e){ return def; } },
   put(k,o){ try { localStorage.setItem(k, JSON.stringify(o)); } catch(e){} }
 };
+/* ---------- экономия кадров: без действий 2,5 с и на телефоне – до 30 к/с, окно не в фокусе – около 12, вкладка скрыта – стоп ---------- */
+{let act=performance.now(),cap=60;const PH=matchMedia('(max-width: 760px), (pointer: coarse)');
+ const poke=()=>{act=performance.now()};['pointermove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(e=>addEventListener(e,poke,{passive:true,capture:true}));
+ FP.cap=()=>document.hidden?0:!document.hasFocus()?12:(PH.matches||performance.now()-act>2500)?30:60;
+ /* как requestAnimationFrame, но пропускает кадры сверх предела */
+ FP.raf=cb=>(cb.__id=requestAnimationFrame(function tick(t){const c=FP.cap();if(c<60&&c>0&&t-(cb.__l||0)<1000/c-3)return void(cb.__id=requestAnimationFrame(tick));cb.__l=t;cb(t)}));
+ FP.caf=cb=>{if(cb&&cb.__id)cancelAnimationFrame(cb.__id)};
+ const sync=()=>{const c=FP.cap();if(c!==cap){cap=c;if(window.gsap&&gsap.ticker)gsap.ticker.fps(c||12)}};setInterval(sync,500);
+ ['blur','focus','visibilitychange'].forEach(e=>addEventListener(e,sync))}
+
 /* тема: тёмная основная, светлая по выбору; ключ общий с основным сайтом */
 if (FP.store.get('fp-theme') === 'light') root.dataset.theme = 'light';
 
@@ -173,7 +183,8 @@ FP.head = ()=>{
 
 /* ---------- каркас страницы: фон, верхняя панель, плашка, подвал ----------
    opts.lecture – кнопка «Режим лекции» (на страницах тем); на главной её нет */
-FP.chrome = (opts={})=>{
+FP.metaTheme=()=>{const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=root.dataset.theme==='light'?'#F3F4EF':'#0B0B0C'};
+FP.chrome = (opts={})=>{FP.metaTheme();
   const lecture=opts.lecture!==false;
   document.body.insertAdjacentHTML('afterbegin','<div class="fp-bg" aria-hidden="true"><i></i><i></i><i></i><b></b></div>');
   const ic=(p)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -188,7 +199,7 @@ FP.chrome = (opts={})=>{
 </div>
 <div class="side-veil" id="sideVeil"></div>
 <div class="alpha" role="note">АЛЬФА версия ${FP.VERSION}</div>`);
-  const tsw=FP.$('#themeBtn'),applyTh=th=>{const l=th==='light';if(l)root.dataset.theme='light';else delete root.dataset.theme;FP.store.set('fp-theme',l?'light':'dark');tsw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.th===(l?'light':'dark')));document.dispatchEvent(new Event('fp-theme'))};
+  const tsw=FP.$('#themeBtn'),applyTh=th=>{const l=th==='light';if(l)root.dataset.theme='light';else delete root.dataset.theme;FP.store.set('fp-theme',l?'light':'dark');FP.metaTheme();tsw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.th===(l?'light':'dark')));document.dispatchEvent(new Event('fp-theme'))};
   /* смена оформления «как в кино»: свет медленно гаснет и медленно разгорается */
   const setTh=th=>{const cur=root.dataset.theme==='light'?'light':'dark';if(th===cur){applyTh(th);return}
     tsw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.th===th));
@@ -209,6 +220,9 @@ FP.chrome = (opts={})=>{
   addEventListener('scroll',fold,{passive:true});addEventListener('resize',measure);
   lgs.forEach(b=>{b.addEventListener('mouseenter',()=>{if(b.classList.contains('is-c')){b.classList.add('peek');b.style.width=b.dataset.w+'px'}});
     b.addEventListener('mouseleave',()=>{if(b.classList.contains('peek')){b.classList.remove('peek');b.style.width=(b.classList.contains('is-c')?42:b.dataset.w)+'px'}})});
+  /* телефон: нижнее меню прячется при прокрутке вниз и возвращается при прокрутке вверх */
+  {let ly=scrollY,acc=0;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;ly=y;if(Math.sign(d)!==Math.sign(acc))acc=0;acc+=d;
+    if(y<60||acc<-24)root.classList.remove('dock-hide');else if(acc>40)root.classList.add('dock-hide')},{passive:true})}
   /* «В начало» появляется после прокрутки */
   const tt=()=>root.classList.toggle('tt-show',scrollY>innerHeight*.8);
   addEventListener('scroll',tt,{passive:true});tt();
@@ -318,10 +332,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['glass','Жидкое стекло на переключателях','бегунок вкладок и режимов стал стеклянной линзой: подписи под ним преломляются, по краю – радужная кромка. Выключается в настройках.'],
-  ['text','Дроби в формулах','все формулы с делением набраны дробью – в теории, на табло моделей, в вопросах и в тетради на главной.'],
-  ['star','Только значки, без символов','стрелки в ссылках и кнопках нарисованы значками – одинаково во всех браузерах.'],
-  ['chart','Легче для компьютера','большие панели больше не размывают фон под собой – прокрутка плавнее.']];
+  ['phone','Нижнее меню на телефоне','темы, поиск, настройки и оформление – овалами внизу экрана. При прокрутке вниз меню прячется, при прокрутке вверх возвращается.'],
+  ['nav','Главная на телефоне','без закреплённых сцен: блоки идут в одну колонку и плавно появляются, меню разделов прокручивается вбок.'],
+  ['chart','Бережнее к батарее','без действий и на телефоне анимации идут не чаще 30 кадров в секунду, в неактивном окне – около 12, в скрытой вкладке стоят; облака не рисуются за пределами шапки.'],
+  ['glass','Стекло и батарея','от батареи и на телефоне стекло выключено; включить можно в настройках после вопроса «А Вы уверены?».']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -512,7 +526,7 @@ FP.hint=pane=>{if(!pane||FP.store.get('fp-meteo-hint-drag')==='1')return;
 /* страница раздела, который ещё готовится: план «что здесь будет» */
 FP.soonPage=n=>{const tp=FP.TOPICS.flatMap(g=>g.items).find(t=>t.n===n);
   FP.topic({topic:'t'+n,n,title:tp.t,plan:tp.plan,sections:[{id:'s'+n,n:String(n),title:tp.t,short:tp.t,stub:1,
-    tabs:{theory:`<div class="wip glass"><div class="wip-ic">${FP.ico('rpd')}</div><div><div class="kick">Раздел готовится</div><h3 class="h">Что здесь будет</h3>
+    tabs:{theory:`<div class="soon-box glass"><div class="soon-ic">${FP.ico('rpd')}</div><div><div class="kick">Раздел готовится</div><h3 class="h">Что здесь будет</h3>
       <ul>${tp.plan.map(x=>`<li>${x[0].toUpperCase()+x.slice(1)}</li>`).join('')}</ul>
       <p class="note">Как и в готовых разделах: сначала теория научным языком и «Простыми словами», затем интерактивная модель, примеры «В полёте» на DA&nbsp;40&nbsp;NG и SSJ&nbsp;100 и «Проверь себя».</p>
       <div class="row"><a class="btn lime" href="t1.html" data-intro>Раздел 1</a><a class="btn" href="t2.html">Раздел 2</a></div></div></div>`}}]})};
@@ -580,7 +594,7 @@ const gf=g=>g[1]?`\\(${g[1]}\\)`:'';
 FP.terms=pane=>{if(!pane||pane.dataset.terms||FP.store.get('fp-meteo-terms')==='0')return;pane.dataset.terms='1';
   const used={};
   const w=document.createTreeWalker(pane,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||!n.nodeValue||n.nodeValue.length<4)return NodeFilter.FILTER_REJECT;
-    if(p.closest('mjx-container,a,button,h1,h2,h3,h4,label,output,.fp-term,.q,.opts,script,style,svg,select,table,.ro,.ctl,.kick,.g1000,.stub,.wip'))return NodeFilter.FILTER_REJECT;
+    if(p.closest('mjx-container,a,button,h1,h2,h3,h4,label,output,.fp-term,.q,.opts,script,style,svg,select,table,.ro,.ctl,.kick,.g1000,.stub,.soon-box'))return NodeFilter.FILTER_REJECT;
     return p.closest('p,li')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
   const q=[];while(w.nextNode())q.push(w.currentNode);
   let n;while((n=q.shift())){for(let k=0;k<FP.GLOSS.length;k++){const g=FP.GLOSS[k];if(used[k]||!g.rx)continue;

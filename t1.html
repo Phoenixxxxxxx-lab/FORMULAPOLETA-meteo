@@ -713,9 +713,9 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
   const sm=new Map();let last=performance.now();
   /* бесшовные переходы между главами: сцена плавно уходит в цвет фона и так же появляется */
   const lastSc=scenes.length-1;scenes.forEach((sc,i)=>{const stg=sc.ch.querySelector('.stage');if(!stg)return;const v=document.createElement('div');v.className='veil';stg.appendChild(v);sc.veil=v;sc.vi=i});
-  const loop=now=>{requestAnimationFrame(loop);if(el.hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  const loop=now=>{FP.raf(loop);if(el.hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
    scenes.forEach(sc=>{if(!vis(sc.ch))return;const tg=prog(sc.ch);let p=sm.has(sc)?sm.get(sc):tg;p+=(tg-p)*(RM?1:Math.min(1,dt*7));if(Math.abs(tg-p)<1e-4)p=tg;sm.set(sc,p);sc.upd(p,dt,t);if(sc.veil){const o=Math.max(sc.vi>0?1-ss(0,.035,tg):0,sc.vi<lastSc?ss(.965,1,tg):0);sc.veil.style.opacity=o.toFixed(3)}})};
-  requestAnimationFrame(loop)}}};
+  FP.raf(loop)}}};
 
 /* ---------- 1.2 ---------- */
 const GAS=[['Азот, N₂',78.084,75.5],['Кислород, O₂',20.948,23.15],['Аргон, Ar',0.934,1.292],['Углекислый газ, CO₂',0.04,0.06],['Неон, гелий и другие',0.003,0.005]];

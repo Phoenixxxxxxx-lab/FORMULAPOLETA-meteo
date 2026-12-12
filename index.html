@@ -243,6 +243,20 @@ html.fp-lite .roam,html.fp-lite .planes{display:none}
   .stat span{font-size:.54rem;letter-spacing:.06em}
   .stat::before{display:none}
 }
+@media (max-width:760px){
+  .story{height:auto}
+  .scene{height:auto}
+  .stick{position:relative;height:auto;overflow:hidden;padding:60px 0 40px}
+  .stick .gut{height:auto!important}
+  .scene-in{grid-template-columns:minmax(0,1fr);gap:28px;height:auto}
+  .sfs{grid-template-columns:minmax(0,1fr)!important}
+  .ladder,.planes{display:none}
+  .chain,.topics{grid-template-columns:minmax(0,1fr)}
+  .tcard{min-height:0}
+  .ph-f{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s cubic-bezier(.22,.8,.24,1)}
+  .ph-f.ph-in{opacity:1;transform:none}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.ph-f{opacity:1;transform:none;transition:none}}
 .cta .btn.cta-go{height:auto;min-height:48px;padding:8px 26px;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25}
 .cta-go .cg-k{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
 .cta-go .cg-t{font-size:.9rem}
@@ -391,14 +405,19 @@ if(M){const {animate,inView,stagger}=M;
 
 /* ---- история «от парты до кабины» ---- */
 const story=document.getElementById('story');
-let storyOk=false;try{storyOk=window.FPStory&&FPStory(story)}catch(e){console.warn(e)}
+const PHONE=matchMedia('(max-width:760px)').matches;
+let storyOk=false;if(!PHONE)try{storyOk=window.FPStory&&FPStory(story)}catch(e){console.warn(e)}
 /* плавный переход: облака шапки гаснут, сцена истории проявляется из темноты */
 {const stg=story.querySelector('.st-stage'),hero=document.querySelector('.hero');const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
  const fade=()=>{const sr=story.getBoundingClientRect(),hr=hero.getBoundingClientRect(),H=innerHeight;
    if(stg&&storyOk)stg.style.opacity=sm((H*1.05-sr.top)/(H*.6)).toFixed(3);
-   if(webgl)webgl.style.opacity=(1-sm((H*.75-hr.bottom)/(H*.5))).toFixed(3)};
+   if(webgl){const o=1-sm((H*.75-hr.bottom)/(H*.5));webgl.style.opacity=o.toFixed(3);if(o<.005)webgl.dataset.off=1;else if(webgl.dataset.off){delete webgl.dataset.off;webgl.dispatchEvent(new Event('fp-wake'))}}};
  addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);fade()}
 if(!storyOk)story.classList.add('static');
+/* телефон: сцены не закрепляются, блоки идут в колонку и плавно проявляются */
+if(PHONE){document.documentElement.classList.add('ph-home');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ph-in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  document.querySelectorAll('.story .cap,.sf,.alt-col').forEach(el=>{el.classList.add('ph-f');io.observe(el)})}
 
 /* ---- сцена: высотомер, набор высоты, самолёты ---- */
 const scene=document.getElementById('scene'),sky=document.getElementById('sky'),sx=sky.getContext('2d'),alt=FPAltimeter(document.getElementById('altC'),{baro:1013});
@@ -408,7 +427,7 @@ const PLANE='<svg viewBox="0 0 64 64"><path fill="currentColor" d="M62 32c0-1.6-
 document.getElementById('planes').innerHTML=['p1','p2','p3'].map(c=>`<div class="plane ${c}">${PLANE}</div>`).join('');
 let drawn=-1,shown=0,cur=0,tgt=0,last=performance.now(),tx=0,ty=0,puffs=[];
 for(let i=0;i<12;i++)puffs.push({x:Math.random(),y:Math.random()*1.4-.2,r:.07+Math.random()*.1,z:.3+Math.random()*.7,i:i%3});
-function prog(){const r=scene.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
+function prog(){const r=scene.getBoundingClientRect();return Math.min(1,Math.max(0,PHONE?(innerHeight*.9-r.top)/(r.height+innerHeight*.2):-r.top/(r.height-innerHeight)))}
 /* облако-спрайт рисуется один раз, потом только переносится: так дешевле для видеокарты */
 let sprites=null,spriteTheme='';
 function makeSprites(lt){sprites=[];for(let n=0;n<3;n++){const c=document.createElement('canvas');c.width=512;c.height=256;const g2=c.getContext('2d'),s=n*2.1+.4;
@@ -437,10 +456,10 @@ function loop(now){const dt=Math.min(64,now-last);last=now;const p=prog(),t=now/
   const prev=cur;cur+=(tgt-cur)*(1-Math.exp(-dt/220));const vy=Math.max(0,cur-prev)*1000/Math.max(dt,1);
   if(Math.abs(cur-drawn)>.3){alt.draw(Math.max(0,cur));drawn=cur}altFt.textContent=`${f(Math.max(0,cur))} ft (${f(Math.max(0,cur)*ISA.FT)} м)`;
   drawSky(vy,dt);
-  const n=Math.min(4,Math.floor((p+.04)/.18));sfs.forEach((el,i)=>{el.classList.toggle('on',i<n||RED);el.classList.toggle('cur',i===n-1)});
-  if(!RED)raf2=requestAnimationFrame(loop)}
+  const n=Math.min(4,Math.floor((p+.04)/.18));sfs.forEach((el,i)=>{el.classList.toggle('on',i<n||RED||PHONE);el.classList.toggle('cur',i===n-1)});
+  if(!RED)raf2=FP.raf(loop)}
 let raf2=0;
-new IntersectionObserver(es=>{cancelAnimationFrame(raf2);if(es[0].isIntersecting){last=performance.now();raf2=requestAnimationFrame(loop)}}).observe(scene);
+new IntersectionObserver(es=>{cancelAnimationFrame(raf2);FP.caf(loop);if(es[0].isIntersecting){last=performance.now();raf2=FP.raf(loop)}}).observe(scene);
 const tilt=()=>{box.style.transform=`perspective(1400px) rotateX(${8-ty*10}deg) rotateY(${-14+tx*16}deg)`};tilt();
 scene.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/r.width));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/r.height));tilt()});
 if(RED){addEventListener('scroll',()=>requestAnimationFrame(loop),{passive:true});loop(performance.now())}
@@ -464,9 +483,9 @@ function draw(now){const b=cv.getBoundingClientRect(),dpr=.5,W=b.width,H=b.heigh
  orb(W*(.18+.12*Math.sin(t*.17+2)),H*(.35+.2*Math.cos(t*.23)),Mx*.32,.26*k,.08*k);
  orb(W*(.82+.12*Math.cos(t*.19)),H*(.42+.2*Math.sin(t*.27+3)),Mx*.3,.24*k,.07*k);
  beams.forEach(o=>{const x=o.x*W,a=Math.max(0,.55-Math.abs(x-gx)/W*1.6)*(.55+.45*Math.sin(t*o.s+o.p));if(a<=0)return;const lg=cx.createLinearGradient(0,gy-H*.55,0,gy+H*.2);lg.addColorStop(0,'rgba(198,244,50,0)');lg.addColorStop(.75,`rgba(${lt?'110,150,0':'198,244,50'},${a*.5})`);lg.addColorStop(1,'rgba(198,244,50,0)');cx.fillStyle=lg;cx.fillRect(x,gy-H*.55,2,H*.75)});
- if(!RED)raf=requestAnimationFrame(draw)}
+ if(!RED)raf=FP.raf(draw)}
 hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=(e.clientX-b.left)/b.width;my=(e.clientY-b.top)/b.height;if(RED)draw(performance.now())});
-new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[0].isIntersecting)raf=requestAnimationFrame(draw)}).observe(hero);
+new IntersectionObserver(es=>{cancelAnimationFrame(raf);FP.caf(draw);if(es[0].isIntersecting)raf=FP.raf(draw)}).observe(hero);
 document.addEventListener('fp-theme',()=>{if(RED)draw(performance.now())});
 })();
 </script>
