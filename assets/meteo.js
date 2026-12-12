@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.1';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.2';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -61,16 +61,16 @@ FP.brand = (href)=>`<a class="logo" href="${href}">${FP.logo()}<span><b>Форм
 /* ---------- темы по рабочей программе дисциплины (2 и 3 семестры) ---------- */
 FP.TOPICS=[
  {sem:'2 семестр',items:[
-  {n:1,t:'Введение в дисциплину. Состав и строение атмосферы',href:'t1.html',rpdT:'Введение. Состав и строение атмосферы',rpd:'состав и строение атмосферы, стандартная атмосфера, реальная атмосфера, влияние отклонений от стандартной атмосферы на безопасность полётов',pz:'«Анализ параметров стандартной атмосферы и отклонений от неё реальных условий»',secs:[['1.1','Общие сведения','s11'],['1.2','Газовый состав','s12'],['1.3','Строение атмосферы','s13'],['1.4','Стандартная атмосфера','s14'],['1.5','Реальная атмосфера','s15']]},
-  {n:2,t:'Физические характеристики атмосферы',href:'t2.html',rpdT:'Физические характеристики атмосферы',rpd:'температура, влажность, давление и плотность воздуха, барометрические формулы, барометрическая высота, QFE, QNH, QFF, барическое поле, влияние на взлётно-посадочные характеристики и полёт на эшелоне',pz:'«Влияние параметров атмосферы на полёт и лётно-технические характеристики ВС»',secs:[['2.1','Параметры атмосферы','s21'],['2.2','Практика 01','s22'],['2.3','Измерения','s23'],['2.4','Влияние на полёт','s24'],['2.5','Барометрическая высота','s25'],['2.6','Барическое поле','s26'],['2.7','Практика 02','s27','soon']]},
-  {n:3,page:'t3.html',t:'Динамика атмосферы. Ветер и его влияние на полёт',plan:['характеристики ветра и его измерение','ветер на картах погоды','ветер в барических системах','изменение ветра с высотой','опасные явления, связанные с ветром']},
-  {n:4,page:'t4.html',t:'Термодинамические процессы в атмосфере',plan:['адиабатические процессы','сухо- и влажноадиабатический градиенты','вертикальные движения воздуха','устойчивость атмосферы','температурно-ветровое зондирование']},
-  {n:5,page:'t5.html',t:'Туманы, облака, осадки. Видимость',plan:['конденсация и сублимация','туманы и дымки','облака и их классификация','осадки','видимость, минимумы погоды']}]},
+  {n:1,short:'Состав и строение атмосферы',t:'Введение в дисциплину. Состав и строение атмосферы',href:'t1.html',rpdT:'Введение. Состав и строение атмосферы',rpd:'состав и строение атмосферы, стандартная атмосфера, реальная атмосфера, влияние отклонений от стандартной атмосферы на безопасность полётов',pz:'«Анализ параметров стандартной атмосферы и отклонений от неё реальных условий»',secs:[['1.1','Общие сведения','s11'],['1.2','Газовый состав','s12'],['1.3','Строение атмосферы','s13'],['1.4','Стандартная атмосфера','s14'],['1.5','Реальная атмосфера','s15']]},
+  {n:2,short:'Физические характеристики атмосферы',t:'Физические характеристики атмосферы',href:'t2.html',rpdT:'Физические характеристики атмосферы',rpd:'температура, влажность, давление и плотность воздуха, барометрические формулы, барометрическая высота, QFE, QNH, QFF, барическое поле, влияние на взлётно-посадочные характеристики и полёт на эшелоне',pz:'«Влияние параметров атмосферы на полёт и лётно-технические характеристики ВС»',secs:[['2.1','Параметры атмосферы','s21'],['2.2','Практика 01','s22'],['2.3','Измерения','s23'],['2.4','Влияние на полёт','s24'],['2.5','Барометрическая высота','s25'],['2.6','Барическое поле','s26'],['2.7','Практика 02','s27','soon']]},
+  {n:3,short:'Ветер и его влияние на полёт',page:'t3.html',t:'Динамика атмосферы. Ветер и его влияние на полёт',plan:['характеристики ветра и его измерение','ветер на картах погоды','ветер в барических системах','изменение ветра с высотой','опасные явления, связанные с ветром']},
+  {n:4,short:'Термодинамические процессы',page:'t4.html',t:'Термодинамические процессы в атмосфере',plan:['адиабатические процессы','сухо- и влажноадиабатический градиенты','вертикальные движения воздуха','устойчивость атмосферы','температурно-ветровое зондирование']},
+  {n:5,short:'Туманы, облака, осадки, видимость',page:'t5.html',t:'Туманы, облака, осадки. Видимость',plan:['конденсация и сублимация','туманы и дымки','облака и их классификация','осадки','видимость, минимумы погоды']}]},
  {sem:'3 семестр',items:[
-  {n:6,page:'t6.html',t:'Наблюдения за фактической погодой в аэропортах',plan:['метеорологические органы и наблюдения','MET REPORT и SPECIAL','METAR и SPECI','предупреждения по аэродрому и о сдвиге ветра']},
-  {n:7,page:'t7.html',t:'Синоптические процессы. Карты погоды. Прогноз погоды. Авиационные прогнозы',plan:['воздушные массы и фронты','циклоны и антициклоны','приземные и высотные карты','авиационные прогнозы, GAMET']},
-  {n:8,page:'t8.html',t:'Опасные для авиации явления погоды',plan:['турбулентность и болтанка','обледенение','грозы и микропорыв','статическое электричество','сдвиг ветра']},
-  {n:9,page:'t9.html',t:'Основы метеорологического обеспечения полётов',plan:['принципы метеообеспечения','виды и источники метеоинформации','сроки и формы предоставления','автоматизированные системы']}]}];
+  {n:6,short:'Фактическая погода в аэропортах',page:'t6.html',t:'Наблюдения за фактической погодой в аэропортах',plan:['метеорологические органы и наблюдения','MET REPORT и SPECIAL','METAR и SPECI','предупреждения по аэродрому и о сдвиге ветра']},
+  {n:7,short:'Синоптические процессы и прогнозы',page:'t7.html',t:'Синоптические процессы. Карты погоды. Прогноз погоды. Авиационные прогнозы',plan:['воздушные массы и фронты','циклоны и антициклоны','приземные и высотные карты','авиационные прогнозы, GAMET']},
+  {n:8,short:'Опасные явления погоды',page:'t8.html',t:'Опасные для авиации явления погоды',plan:['турбулентность и болтанка','обледенение','грозы и микропорыв','статическое электричество','сдвиг ветра']},
+  {n:9,short:'Метеообеспечение полётов',page:'t9.html',t:'Основы метеорологического обеспечения полётов',plan:['принципы метеообеспечения','виды и источники метеоинформации','сроки и формы предоставления','автоматизированные системы']}]}];
 
 /* боковая панель со всеми темами, как в тренажёре по аэродинамике.
    cur – номер открытой темы (0 – главная). На странице темы её подразделы заполняет FP.topic в #snav */
@@ -78,15 +78,16 @@ FP.side = (cur)=>{
   const openSet=new Set(FP.store.json('fp-meteo-side',cur?[cur]:[]));if(cur)openSet.add(cur);
   const item=tp=>{
     const on=tp.n===cur, ready=!!tp.href, op=openSet.has(tp.n);
-    const list=on?'<ul class="snav" id="snav"></ul>':ready?`<ul class="snav sub">${tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro${x[3]?' class="is-soon"':''}><span class="num">${x[0]}</span><span>${x[1]}</span>${x[3]?'<span class="soon-b">скоро</span>':'<span class="dot"></span>'}</a></li>`).join('')}</ul>`
+    const list=on?'<ul class="snav" id="snav"></ul>':ready?`<ul class="snav sub">${tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro${x[3]?' class="is-soon"':''}><span class="num">${x[0]}</span><span>${x[1]}</span>${x[3]?'<span class="soon-b">скоро</span>':`<span class="dot${FP.secDone(x[2])?' ok':''}"></span>`}</a></li>`).join('')}</ul>`
                     :`<ul class="snav plan">${tp.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('')}</ul><a class="soon-tag" href="${tp.page}">План раздела →</a>`;
-    return `<div class="tp ${on?'cur':''} ${ready?'':'off'} ${op?'open':''}" data-n="${tp.n}"><button class="tp-h" type="button" aria-expanded="${op}"><span class="tn">${tp.n}</span><span class="tt">${tp.t}</span>${ready?'':'<span class="soon-b">скоро</span>'}<i class="car" aria-hidden="true"></i></button><div class="tp-b"><div>${list}</div></div></div>`;
+    return `<div class="tp ${on?'cur':''} ${ready?'':'off'} ${op?'open':''}" data-n="${tp.n}"><button class="tp-h" type="button" aria-expanded="${op}"><span class="tn">${tp.n}</span><span class="tt" title="${tp.t}">${tp.short||tp.t}</span>${ready?'':'<span class="soon-b">скоро</span>'}<i class="car" aria-hidden="true"></i></button><div class="tp-b"><div>${list}</div></div></div>`;
   };
   return `<aside class="side glass" id="fpSide" aria-label="Темы дисциплины">
-  <div class="side-head"><a class="sbrand" href="index.html">${FP.logo()}<b>Формула<br>полёта</b></a><p class="sbrand-sub">Компьютерная тренировка по авиационной метеорологии</p></div>
+  <div class="side-head"><a class="sbrand" href="index.html">${FP.logo()}<b>Формула<br>полёта</b></a><p class="sbrand-sub">Компьютерная тренировка по авиационной метеорологии</p>
+    <a class="side-home" href="index.html"><span class="tn">←</span><span>Главная метеорологии</span></a></div>
   <div class="side-body">
-    <a class="side-home" href="index.html"><span class="tn">←</span><span>Главная метеорологии</span></a>
     <button class="side-intro" type="button" onclick="FP.intro()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><b>Предисловие</b><small>видео о дисциплине, 3,5 мин</small></span></button>
+    <ul class="side-tools" aria-label="Инструменты">${[['search','Поиск','K'],['gloss','Глоссарий'],['prog','Мой прогресс'],['calc','Калькулятор МСА']].map(x=>`<li><button type="button" onclick="FP.tools('${x[0]}')">${FP.ti(x[0])}<span>${x[1]}</span>${x[2]?`<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`:''}</button></li>`).join('')}</ul>
     ${FP.TOPICS.map(g=>`<div class="sem"><div class="sem-h">${g.sem}</div>${g.items.map(item).join('')}</div>`).join('')}
     <p class="side-foot">© 2026 М.&nbsp;Д.&nbsp;Назаркин</p>
   </div></aside>`;
@@ -160,6 +161,7 @@ FP.head = ()=>{
   h.addEventListener('click',e=>{const b=e.target.closest('.fh-item>.fh-link');if(!b)return;const it=b.parentNode,on=!it.classList.contains('open');
     h.querySelectorAll('.fh-item.open').forEach(x=>x.classList.remove('open'));if(on)it.classList.add('open')});
   document.addEventListener('click',e=>{if(!e.target.closest('.fh-item'))h.querySelectorAll('.fh-item.open').forEach(x=>x.classList.remove('open'))});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){h.querySelectorAll('.fh-item.open').forEach(x=>x.classList.remove('open'));if(h.contains(document.activeElement))document.activeElement.blur()}});
 };
 
 /* ---------- каркас страницы: фон, верхняя панель, плашка, подвал ----------
@@ -171,6 +173,8 @@ FP.chrome = (opts={})=>{
   document.body.insertAdjacentHTML('beforeend',`
 <div class="topbar" role="toolbar" aria-label="Вид страницы">
   ${opts.side!==false?`<button class="pill lg side-btn" id="sideBtn" type="button" aria-label="Темы дисциплины">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>Темы</span></button>`:''}
+  <button class="pill lg tb-search" id="tbSearch" type="button" aria-label="Поиск и инструменты" title="Поиск и инструменты" onclick="FP.tools('search')">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>')}<span>Поиск</span></button>
+  <button class="pill lg tb-set" id="tbSet" type="button" aria-label="Настройки" title="Настройки" onclick="FP.settings()">${ic('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>')}<span>Настройки</span></button>
   <button class="pill lg to-top" id="toTop" type="button" aria-label="Вернуться в начало страницы" title="Вернуться в начало">${ic('<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>')}<span>В начало</span></button>
     ${lecture?`<button class="pill lg lec" id="lecBtn" type="button" aria-pressed="false" title="Крупный шрифт, без меню и служебной информации">${ic('<path class="scr" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Режим лекции</span></button>`:''}
   <div class="theme-sw" id="themeBtn" role="radiogroup" aria-label="Оформление"><button type="button" role="radio" data-th="light" aria-label="Светлое оформление" title="Светлое"><svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g class="rays"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg></button><button type="button" role="radio" data-th="dark" aria-label="Тёмное оформление" title="Тёмное"><svg class="ts-cloud" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.5h9.6a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 10.6 4 4 0 0 0 7.2 18.5Z"/></svg></button></div>
@@ -206,6 +210,7 @@ FP.chrome = (opts={})=>{
   const close=()=>root.classList.remove('side-open');
   if(FP.$('#sideBtn'))FP.$('#sideBtn').onclick=()=>root.classList.toggle('side-open');
   FP.$('#sideVeil').onclick=close;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('side-open'))close()});
   document.addEventListener('click',e=>{if(e.target.closest('#fpSide a'))close()});
   /* плавное появление страницы и плавный уход при переходе между страницами тренажёра */
   root.classList.add('fp-enter');requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('fp-in')));
@@ -250,6 +255,7 @@ FP.intro=(o={})=>{
       else{root.classList.add('fp-leave');setTimeout(()=>{location.href=u.href},380)}},RM?0:750)};
   v.addEventListener('ended',done);
   m.querySelector('.intro-skip').onclick=done;
+  m.addEventListener('click',e=>{if(e.target===m)done()});
   addEventListener('keydown',function k(e){if(e.key==='Escape'&&document.getElementById('fpIntro')){removeEventListener('keydown',k);done()}});
 };
 
@@ -298,13 +304,18 @@ const NI={phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11
   doc:'<path d="M6 3.5h9l3 3V20.5H6z"/><path d="M15 3.5v3h3M9 11h6M9 14.5h6"/>',
   reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',
   nav:'<path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  prog:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+  back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['chart','Модель – отдельная вкладка','Теория, Модель, В полёте, Проверь себя. Модель можно развернуть на весь экран, а при первом показе подсказка покажет, что ползунки можно тянуть.'],
-  ['doc','Шапка раздела','строка рабочей программы спрятана в кнопку «Эта тема в РПД», рядом – «Нашли ошибку?» с адресом для письма.'],
-  ['reset','«Сброс» и память','кнопка «Сброс» возвращает все ползунки, а вкладка и положения ползунков запоминаются, когда Вы возвращаетесь в раздел.'],
-  ['nav','Соседние разделы внизу','«Предыдущий раздел», «В начало» и «Следующий раздел» – в том числе с переходом на следующую страницу.'],
-  ['plan','Разделы 2.7 и 3–9','пока они готовятся, в меню у них метка «скоро», а на странице – план того, что там будет.']];
+  ['search','Поиск по всему тренажёру','⌘K, Ctrl+K или «/»: разделы, теория, «В полёте», вопросы и термины. Результат открывает нужный абзац и подсвечивает его.'],
+  ['book','Глоссарий в тексте','термины подчёркнуты точками – наведите или нажмите, и появится определение с формулой.'],
+  ['prog','Мой прогресс','зелёная галочка у раздела, когда открыты все вкладки и тест решён без ошибок, и список вопросов для повторения.'],
+  ['calc','Калькулятор МСА','температура, давление, плотность и скорость звука по высоте или высота по давлению.'],
+  ['back','Ссылки к месту и «Продолжить»','ссылка на другой раздел ведёт к нужному абзацу, кнопка «Вернуться» – обратно; на главной – последний открытый раздел.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -346,7 +357,7 @@ FP.quiz = (host,secId,Q)=>{
     if(k!==0)qd.querySelector(`[data-k="${k}"]`).classList.add('bad');const fb=qd.querySelector('.fb');fb.hidden=false;fb.textContent=(k===0?'Верно. ':'Неверно. ')+Q[i][2]};
   const score=()=>{const v=Object.values(saved);host.querySelector('[data-score]').textContent=`${v.filter(x=>x===0).length} из ${Q.length}`};
   host.querySelectorAll('.q').forEach(qd=>{const i=+qd.dataset.i;if(i in saved)show(qd,i,saved[i])});
-  host.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||b.disabled)return;const qd=b.closest('.q'),i=+qd.dataset.i,k=+b.dataset.k;saved[i]=k;FP.store.put(key,saved);show(qd,i,k);score()});
+  host.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||b.disabled)return;const qd=b.closest('.q'),i=+qd.dataset.i,k=+b.dataset.k;saved[i]=k;FP.store.put(key,saved);show(qd,i,k);score();document.dispatchEvent(new CustomEvent('fp-quiz',{detail:{sec:secId}}))});
   score();
   return ()=>{FP.store.del(key)};
 };
@@ -392,7 +403,7 @@ FP.topic = cfg=>{
     <div id="views"></div><nav class="sec-foot" id="pager" aria-label="Соседние разделы"></nav>${FP.footer()}</main>`;
   const TP=FP.TOPICS.flatMap(g=>g.items).find(t=>t.n===cfg.n)||{};
   document.body.appendChild(app);FP.sideInit();
-  const views={}, secs=cfg.sections;let cur=null;
+  const views={}, secs=cfg.sections;let cur=null;FP.cfg=cfg;
   const save=()=>FP.store.put(stKey,state);
   function build(sec){
     const st=state[sec.id]||{}, v=document.createElement('div');v.className='sec-view';
@@ -407,11 +418,16 @@ FP.topic = cfg=>{
     v.querySelectorAll('input[type=range]').forEach(r=>{if(st[r.id]!=null)r.value=st[r.id]});
     v.addEventListener('input',e=>{if(e.target.type==='range'){(state[sec.id]=state[sec.id]||{})[e.target.id]=e.target.value;save()}});
     const pick=t=>{v.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));v.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==t);
-      (state[sec.id]=state[sec.id]||{}).tab=t;save();
+      (state[sec.id]=state[sec.id]||{}).tab=t;save();sec.tab=t;
+      if(t==='theory'||t==='flight')FP.terms(v.querySelector(`[data-p="${t}"]`));
       const seen=new Set(FP.store.json('fp-meteo-tabs-'+sec.id,[]));seen.add(t);FP.store.put('fp-meteo-tabs-'+sec.id,[...seen]);
       document.dispatchEvent(new CustomEvent('fp-tab',{detail:{sec:sec.id,tab:t}}));
       FP.hint(v.querySelector(`[data-p="${t}"]`));dispatchEvent(new Event('resize'))};
     v.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)pick(b.dataset.t)});
+    v.__pick=t=>{if(tabs.includes(t))pick(t)};
+    FP.store.set('fp-meteo-quiz-n-'+sec.id,`${sec.quiz?sec.quiz.length:0}/${tabs.length}`);
+    if(sec.quiz)FP.store.put('fp-meteo-quiz-q-'+sec.id,sec.quiz.map(q=>String(q[0]).replace(/<[^>]+>/g,'').replace(/\\\(|\\\)/g,'')));
+    sec.allTabs=tabs;
     requestAnimationFrame(()=>FP.slide(v.querySelector('.tabs'),{item:'.tab'}));
     if(sec.mount)Object.keys(sec.mount).forEach(t=>{const p=v.querySelector(`[data-p="${t}"]`);if(p)sec.mount[t](p)});
     if(sec.quiz)FP.quiz(v.querySelector('[data-p="quiz"] .quiz-host'),sec.id,sec.quiz);
@@ -427,10 +443,10 @@ FP.topic = cfg=>{
   }
   function nav(cid){
     if(cfg.plan){FP.$('#snav').innerHTML=cfg.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('');FP.$('#snav').classList.add('plan');return}
-    FP.$('#snav').innerHTML=secs.map(s=>`<li><a href="#${s.id}" ${s.id===cid?'aria-current="page"':''}${s.stub?' class="is-soon"':''}><span class="num">${s.n}</span><span>${s.short||s.title}</span>${s.stub?'<span class="soon-b">скоро</span>':`<span class="dot ${visited.has(s.id)?'done':''}"></span>`}</a></li>`).join('');
+    FP.$('#snav').innerHTML=secs.map(s=>`<li><a href="#${s.id}" ${s.id===cid?'aria-current="page"':''}${s.stub?' class="is-soon"':''}><span class="num">${s.n}</span><span>${s.short||s.title}</span>${s.stub?'<span class="soon-b">скоро</span>':`<span class="dot ${FP.secDone(s.id)?'ok':visited.has(s.id)?'done':''}" ${FP.secDone(s.id)?'title="Раздел пройден полностью"':''}></span>`}</a></li>`).join('');
   }
   function show(id,o={}){
-    const sec=secs.find(s=>s.id===id)||secs[0];cur=sec;
+    const sec=secs.find(s=>s.id===id)||secs[0];cur=sec;FP.cur=sec;
     visited.add(sec.id);FP.store.put(visKey,[...visited]);
     FP.store.put('fp-meteo-last',{href:location.pathname.split('/').pop()+'#'+sec.id,n:sec.n,title:sec.short||sec.title});
     Object.values(views).forEach(x=>x.hidden=true);
@@ -438,7 +454,7 @@ FP.topic = cfg=>{
     views[sec.id].hidden=false;
     FP.$('#sKick').textContent=`Раздел ${sec.n}`;FP.$('#sTitle').innerHTML=`<span class="shine">${(sec.h1||sec.title).replace(/<\/?em[^>]*>/g,'')}</span>`;
     const f=FP.$('#sF');f.hidden=!sec.f;f.innerHTML=sec.f||'';FP.typeset(f);
-    nav(sec.id);
+    nav(sec.id);if(sec.story)setTimeout(()=>checkDone(sec.id),0);
     /* низ раздела: предыдущий – в начало – следующий, в том числе на соседних страницах */
     const all=FP.allSecs(),here=location.pathname.split('/').pop()||'index.html',gi=all.findIndex(x=>x.href===`${here}#${sec.id}`);
     const pr=gi>0?all[gi-1]:null,nx=gi>=0&&gi<all.length-1?all[gi+1]:null;
@@ -453,8 +469,20 @@ FP.topic = cfg=>{
   FP.$('#sErrB').onclick=()=>{const s=cur?`раздел ${cur.n} «${(cur.short||cur.title)}»`:'';
     FP.modal('Нашли ошибку?',`<p>Опечатка в тексте, неверная формула или странное поведение модели – напишите нам, мы поправим.</p><p>Укажите, где это: ${s}, вкладка и что именно не так. Снимок экрана очень помогает.</p><p class="fm-mail"><a href="mailto:Milleinelium@yandex.ru?subject=${encodeURIComponent('Метеорология, '+s)}">Milleinelium@yandex.ru</a></p><div class="fm-row"><a class="btn lime" href="mailto:Milleinelium@yandex.ru?subject=${encodeURIComponent('Метеорология, '+s)}">Написать письмо</a><button class="btn" type="button" data-copy>Скопировать адрес</button></div>`);
     const c=document.querySelector('.fp-modal:last-child [data-copy]');if(c)c.onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText('Milleinelium@yandex.ru'):Promise.reject()).then(()=>{c.textContent='Адрес скопирован'}).catch(()=>{c.textContent='Milleinelium@yandex.ru'})}};
+  /* раздел пройден полностью: открыты все вкладки и «Проверь себя» без ошибок */
+  const checkDone=id=>{const s=secs.find(x=>x.id===id);if(!s||s.stub||(!s.story&&!s.allTabs))return;
+    const seen=FP.store.json('fp-meteo-tabs-'+id,[]),qz=FP.store.json('fp-meteo-quiz-'+id,{});
+    const ok=s.story?true:s.allTabs.every(t=>seen.includes(t))&&(!s.quiz||s.quiz.every((q,i)=>qz[i]===0));
+    const d=new Set(FP.store.json('fp-meteo-done',[]));if(ok===d.has(id))return;ok?d.add(id):d.delete(id);FP.store.put('fp-meteo-done',[...d]);nav(cur.id)};
+  document.addEventListener('fp-tab',e=>checkDone(e.detail.sec));document.addEventListener('fp-quiz',e=>checkDone(e.detail.sec));
+  /* переход к месту внутри страницы: раздел, вкладка, абзац или положение прокрутки */
+  FP.open=t=>{if(t.id&&(!cur||cur.id!==t.id)&&secs.some(s=>s.id===t.id)){history.replaceState(null,'','#'+t.id);show(t.id)}
+    const v=views[cur.id];if(t.tab&&v&&v.__pick)v.__pick(t.tab);
+    setTimeout(()=>{if(t.find){const p=v&&(v.querySelector('.pane:not([hidden])')||v);const el=FP.findIn(p,t.find);if(el)FP.flash(el)}else if(t.y!=null)scrollTo(0,t.y);FP.backBtn()},t.find?250:60)};
   const route=()=>show(location.hash.slice(1)||secs[0].id);
   addEventListener('hashchange',route);route();
+  {let g=null;try{g=JSON.parse(sessionStorage.getItem('fp-meteo-go'));sessionStorage.removeItem('fp-meteo-go')}catch(e){}
+   if(g)setTimeout(()=>FP.open(g),350);else FP.backBtn()}
   if(FP.introPending())setTimeout(()=>FP.intro({label:'К теме →'}),500);
   document.addEventListener('fp-theme',()=>{Object.values(views).forEach(v=>v.dispatchEvent(new Event('rerender')))});
 };
@@ -486,4 +514,199 @@ FP.slider=(id,label,min,max,step,val)=>`<div class="ctl"><div class="top"><label
 FP.vals=(el,ids)=>ids.map(i=>+el.querySelector('#'+i).value);
 FP.out=(el,id,txt)=>{el.querySelector('#o-'+id).textContent=txt};
 FP.bind=(el,fn)=>{el.addEventListener('input',e=>{if(e.target.type==='range')fn()});fn()};
+
+/* ====================== 3.2: инструменты ======================
+   Глоссарий с подсказками в тексте, окно инструментов (поиск, глоссарий, «Мой прогресс», калькулятор МСА),
+   переход к месту с подсветкой и «Вернуться к …», настройки. */
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* текст блока без формул MathJax – одинаково для индекса поиска и для поиска места на странице */
+FP.textOf=el=>{const c=el.cloneNode(true);c.querySelectorAll('mjx-container,script,style,svg,.fp-tip').forEach(x=>x.remove());return c.textContent.replace(/[\u200b\u200c]/g,'').replace(/\s+/g,' ').trim()};
+const norm=t=>String(t).toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+
+/* ---------- глоссарий: определения взяты из теории разделов 1–2 ----------
+   [термин, формула TeX или '', определение, раздел, основа для поиска в тексте] */
+FP.GLOSS=[
+ ['Стандартная атмосфера (СА, МСА)','','Условное вертикальное распределение температуры, давления и плотности воздуха, которое по международному соглашению представляет среднегодовое состояние атмосферы для средних широт (около 45° с. ш.). В России действует ГОСТ 4401-81.','t1.html#s14','стандартн[а-я]* атмосфер[а-я]*|МСА'],
+ ['Тропосфера','','Нижний основной слой атмосферы. Температура падает с высотой в среднем на 0,65 °C на 100 м. Более 80 % массы атмосферы и около 90 % водяного пара; здесь образуются облака, циклоны и антициклоны.','t1.html#s13','тропосфер[а-я]*'],
+ ['Тропопауза','','Переходный слой толщиной от нескольких сотен метров до 1–2 км, где падение температуры с высотой прекращается или резко ослабевает. Задерживающий слой: часто служит верхней границей облачности.','t1.html#s13','тропопауз[а-я]*'],
+ ['Стратосфера','','Слой над тропопаузой. До 20–25 км температура почти постоянна (−56,5 °C в СА), выше растёт почти до 0 °C из-за поглощения ультрафиолета озоном. Водяного пара ничтожно мало, облака редки.','t1.html#s13','стратосфер[а-я]*'],
+ ['Мезосфера','','Слой над стратопаузой (около 50–55 км), где температура падает с высотой; у верхней границы, в мезопаузе, – самые низкие температуры в атмосфере, около −90 °C.','t1.html#s13','мезосфер[а-я]*'],
+ ['Озоносфера','','Слой повышенной концентрации озона в стратосфере. Озон поглощает ультрафиолетовое излучение Солнца и служит источником тепла для стратосферы.','t1.html#s13','озоносфер[а-я]*'],
+ ['Ионосфера','','Область ионизированного воздуха в мезосфере и термосфере с высокой электропроводностью. Отражает, преломляет и поглощает радиоволны, особенно КВ-диапазона.','t1.html#s13','ионосфер[а-я]*'],
+ ['Аэрозоли','','Пыль, дым, кристаллы морских солей, вулканический пепел. Ухудшают видимость и служат ядрами конденсации.','t1.html#s12','аэрозол[а-я]*'],
+ ['Вертикальный градиент температуры','\\gamma = -\\dfrac{\\Delta T}{\\Delta H}\\cdot 100','Изменение температуры на 100 м высоты, °C/100 м. γ > 0 – температура падает с высотой.','t2.html#s21','вертикальн[а-я]* градиент[а-я]*'],
+ ['Изотермия','\\gamma = 0','Слой, в котором вертикальный градиент температуры равен нулю: температура с высотой не меняется.','t2.html#s21','изотерми[а-я]*'],
+ ['Инверсия','\\gamma < 0','Слой, в котором вертикальный градиент температуры отрицательный: температура с высотой растёт.','t2.html#s21','инверси[а-я]*'],
+ ['Кривая стратификации','','График распределения температуры по высоте по данным зондирования.','t2.html#s21','крив[а-я]* стратификаци[а-я]*'],
+ ['Адвекция','','Горизонтальный перенос тёплого или холодного воздуха.','t2.html#s21','адвекци[а-я]*'],
+ ['Точка росы','T_d','Температура, до которой нужно охладить воздух при неизменных давлении и влагосодержании, чтобы он стал насыщенным.','t2.html#s21','точк[а-я]* росы'],
+ ['Дефицит точки росы','\\Delta = t - T_d','Разность температуры воздуха и точки росы: чем она меньше, тем ближе туман и низкая облачность.','t2.html#s21','дефицит[а-я]* точки росы'],
+ ['Упругость водяного пара','e','Парциальное давление водяного пара, гПа. Упругость насыщения E зависит только от температуры.','t2.html#s21','упругост[а-я]* (водяного )?пара'],
+ ['Относительная влажность','f = \\dfrac{e}{E}\\cdot 100\\,\\%','Отношение упругости водяного пара к упругости насыщения при той же температуре, в процентах.','t2.html#s21','относительн[а-я]* влажност[а-я]*'],
+ ['Удельная влажность','s \\approx \\dfrac{622\\,e}{p}','Масса водяного пара в 1 кг воздуха, г/кг. Не меняется при нагревании, охлаждении, расширении и сжатии воздуха, если нет конденсации или испарения.','t2.html#s21','удельн[а-я]* влажност[а-я]*'],
+ ['Абсолютная влажность','a','Масса водяного пара в 1 м³ воздуха, г/м³.','t2.html#s21','абсолютн[а-я]* влажност[а-я]*'],
+ ['Атмосферное давление','p','Сила, действующая со стороны атмосферы на единицу площади; численно равно весу столба воздуха единичного сечения до верхней границы атмосферы. 1 гПа = 1 мбар = 100 Па.','t2.html#s21','атмосферн[а-я]* давлени[а-я]*'],
+ ['Плотность воздуха','\\rho = \\dfrac{p}{RT}','Масса единицы объёма воздуха, кг/м³. Непосредственно не измеряется, а вычисляется из уравнения состояния. Тем больше, чем выше давление и ниже температура.','t2.html#s21','плотност[а-я]* воздуха'],
+ ['Аэрологическая диаграмма','','Термодинамический график, на котором по осям отложены температура и давление (в логарифмическом масштабе). На бланк нанесены изобары, изотермы, сухие и влажные адиабаты.','t2.html#s22','аэрологическ[а-я]* диаграмм[а-я]*'],
+ ['Сухие адиабаты','','Линии равной потенциальной температуры: по ним изменяется температура поднимающегося ненасыщенного воздуха, около 1 °C на 100 м.','t2.html#s22','сух[а-я]* адиабат[а-я]*'],
+ ['Барическая ступень','h \\approx \\dfrac{8000\\,(1 + \\alpha t)}{p}','Высота, на которую надо подняться, чтобы давление понизилось на 1 гПа, м/гПа. У уровня моря при 0 °C около 8 м/гПа, на 5 км – около 15 м/гПа.','t2.html#s25','барическ[а-я]* ступен[а-я]*'],
+ ['Барометрическая высота','','Высота в СА, на которой давление равно фактическому на уровне полёта. По ней тарирована шкала высотомера.','t1.html#s14','барометрическ[а-я]* высот[а-я]*'],
+ ['Высота по плотности','','Высота в СА с той же плотностью воздуха, что и фактическая (плотностная высота).','t1.html#s14','высот[а-я]* по плотности|плотностн[а-я]* высот[а-я]*'],
+ ['QFE','','Давление на уровне порога ВПП. Высотомер показывает высоту над аэродромом, на земле – ноль.','t2.html#s25','QFE'],
+ ['QNH','','Давление, приведённое к уровню моря по СА. Высотомер показывает высоту над уровнем моря, на земле – превышение аэродрома.','t2.html#s25','QNH'],
+ ['QNE','','Стандартная установка 1013,25 гПа (760 мм рт. ст.), полёт по эшелонам; высотомер показывает барометрическую высоту.','t2.html#s25','QNE'],
+ ['QFF','','Давление, приведённое к уровню моря по фактической температуре; используется на картах погоды.','t2.html#s25','QFF'],
+ ['Эшелон перехода','','Наименьший эшелон, лежащий выше высоты перехода не меньше чем на слой перехода. При низком давлении эшелон перехода поднимается.','t2.html#s25','эшелон[а-я]* перехода'],
+ ['Барическое поле','','Распределение атмосферного давления в пространстве; поле скалярное. На картах его изображают изобарами.','t2.html#s26','барическ[а-я]* пол[а-я]*'],
+ ['Барический градиент','','Вектор, направленный по нормали к изобарической поверхности в сторону уменьшения давления; по модулю равен изменению давления на единицу расстояния.','t2.html#s26','барическ[а-я]* градиент[а-я]*'],
+ ['Циклон','','Барическая система с пониженным к центру давлением, изобары замкнуты. Барический градиент направлен к центру.','t2.html#s26','циклон[а-я]*'],
+ ['Антициклон','','Барическая система с повышенным к центру давлением. Градиент направлен от центра.','t2.html#s26','антициклон[а-я]*'],
+ ['Ложбина','','Полоса пониженного давления между областями повышенного, вытянутая от циклона. Изобары V-образны.','t2.html#s26','ложбин[а-я]*'],
+ ['Гребень','','Полоса повышенного давления между областями пониженного, вытянутая от антициклона. Изобары U-образны.','t2.html#s26','гребн[а-я]*|гребень'],
+ ['Седловина','','Поле между двумя циклонами (или ложбинами) и двумя антициклонами (или гребнями), расположенными крест-накрест. Ветры слабые и неустойчивые.','t2.html#s26','седловин[а-я]*'],
+ ['Погода','','Состояние атмосферы, характеризующееся комплексом атмосферных явлений и физических (метеорологических) величин в определённый момент или промежуток времени.','t1.html#s11',''],
+ ['Климат','','Многолетний, относительно устойчивый режим погоды в данном регионе, определяемый его географическими условиями.','t1.html#s11','']];
+FP.GLOSS.forEach(g=>{g.rx=g[4]?new RegExp('(^|[^а-яёa-z])('+g[4].replace(/ /g,'[\\s\\u00a0]+')+')(?![а-яёa-z])','i'):null});
+const secLabel=href=>{const x=FP.allSecs().find(s=>s.href===href);return x?`${x.n} ${x.title}`:''};
+const gf=g=>g[1]?`\\(${g[1]}\\)`:'';
+
+/* подчёркивание терминов: первое упоминание каждого термина на вкладке */
+FP.terms=pane=>{if(!pane||pane.dataset.terms||FP.store.get('fp-meteo-terms')==='0')return;pane.dataset.terms='1';
+  const used={};
+  const w=document.createTreeWalker(pane,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;if(!p||!n.nodeValue||n.nodeValue.length<4)return NodeFilter.FILTER_REJECT;
+    if(p.closest('mjx-container,a,button,h1,h2,h3,h4,label,output,.fp-term,.q,.opts,script,style,svg,select,table,.ro,.ctl,.kick,.g1000,.stub,.wip'))return NodeFilter.FILTER_REJECT;
+    return p.closest('p,li')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const q=[];while(w.nextNode())q.push(w.currentNode);
+  let n;while((n=q.shift())){for(let k=0;k<FP.GLOSS.length;k++){const g=FP.GLOSS[k];if(used[k]||!g.rx)continue;
+    const m=g.rx.exec(n.nodeValue);if(!m)continue;used[k]=1;
+    const mid=n.splitText(m.index+m[1].length),tail=mid.splitText(m[2].length);
+    const sp=document.createElement('span');sp.className='fp-term';sp.tabIndex=0;sp.dataset.g=k;sp.setAttribute('role','button');sp.setAttribute('aria-label',m[2]+' – определение');
+    mid.parentNode.replaceChild(sp,mid);sp.appendChild(mid);q.unshift(n,tail);break}}};
+let tip=null,tipFor=null;
+const showTip=el=>{const g=FP.GLOSS[+el.dataset.g];if(!g)return;
+  if(!tip){tip=document.createElement('div');tip.className='fp-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+    tip.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();hideTip();FP.go(a.dataset.go,{tab:'theory',back:1})}})}
+  tipFor=el;const here=FP.cur?location.pathname.split('/').pop()+'#'+FP.cur.id:'',lab=g[3]!==here?secLabel(g[3]):'';
+  tip.innerHTML=`<b>${esc(g[0])}</b>${g[1]?`<span class="tf">${gf(g)}</span>`:''}<span class="td">${esc(g[2])}</span>${lab?`<a href="${g[3]}" data-go="${g[3]}">Подробнее: ${esc(lab)} →</a>`:''}`;
+  FP.typeset(tip);tip.classList.add('on');tip.t0=Date.now();
+  const r=el.getBoundingClientRect(),wd=Math.min(340,innerWidth-20);tip.style.width=wd+'px';
+  tip.style.left=Math.max(10,Math.min(innerWidth-wd-10,r.left))+'px';
+  const h=tip.offsetHeight||160;tip.style.top=(r.bottom+8+h>innerHeight?Math.max(10,r.top-8-h):r.bottom+8)+'px'};
+const hideTip=()=>{if(tip)tip.classList.remove('on');tipFor=null};
+document.addEventListener('mouseover',e=>{if(matchMedia('(hover:none)').matches)return;const t=e.target.closest&&e.target.closest('.fp-term');if(t)showTip(t);else if(!(e.target.closest&&e.target.closest('.fp-tip')))hideTip()});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.fp-term');if(t){if(tipFor===t&&Date.now()-tip.t0>400)hideTip();else if(tipFor!==t)showTip(t);return}if(!(e.target.closest&&e.target.closest('.fp-tip')))hideTip()});
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('fp-term'))showTip(e.target)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tip&&tip.classList.contains('on'))hideTip()});
+addEventListener('scroll',()=>{if(tip&&tip.classList.contains('on'))hideTip()},{passive:true});
+
+/* ---------- переход к месту: раздел, вкладка, абзац; подсветка и «Вернуться к …» ---------- */
+const GO='fp-meteo-go',BACK='fp-meteo-back';
+const ss={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+FP.here=()=>{const c=FP.cur;return c?{href:location.pathname.split('/').pop()+'#'+c.id,tab:c.tab,y:scrollY,label:`${c.n} ${c.short||c.title}`}:null};
+FP.go=(href,o={})=>{const [page,id]=href.split('#'),here=location.pathname.split('/').pop()||'index.html';
+  if(o.back){const h=FP.here();if(h&&h.href!==href)ss.set(BACK,h)}
+  const t={id,tab:o.tab||null,find:o.find||null,y:o.y};
+  if((page||here)===here&&FP.open){FP.open(t);return}
+  ss.set(GO,t);root.classList.add('fp-leave');setTimeout(()=>{location.href=href},300)};
+FP.flash=el=>{if(!el)return;el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  el.classList.remove('anchor-flash');void el.offsetWidth;el.classList.add('anchor-flash');setTimeout(()=>el.classList.remove('anchor-flash'),4200)};
+FP.findIn=(pane,find)=>{if(!pane||!find)return null;const f=norm(find);
+  return [...pane.querySelectorAll('h3,h4,p,li,.callout,.q')].find(e=>norm(FP.textOf(e)).includes(f))||null};
+/* кнопка «Вернуться к …» */
+FP.backBtn=()=>{const b=ss.get(BACK);let el=document.getElementById('fpBack');if(!b){if(el)el.remove();return}
+  if(!el){el=document.createElement('button');el.id='fpBack';el.type='button';el.className='fp-back';document.body.appendChild(el)}
+  el.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg><span>Вернуться к ${esc(b.label)}</span><i class="x" aria-label="Скрыть">×</i>`;
+  el.onclick=e=>{ss.del(BACK);el.remove();if(e.target.closest('.x'))return;FP.go(b.href,{tab:b.tab,y:b.y})};
+  requestAnimationFrame(()=>el.classList.add('on'))};
+/* ссылки на другие разделы в тексте: <a href="t2.html#s25" data-tab="theory" data-find="начало абзаца"> */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.xref');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();e.stopPropagation();
+  const href=a.getAttribute('href'),here=location.pathname.split('/').pop();FP.go(href.startsWith('#')?here+href:href,{tab:a.dataset.tab,find:a.dataset.find,back:1})},true);
+
+/* ---------- окно инструментов ---------- */
+const TI={search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',gloss:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+  prog:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+FP.ti=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${TI[k]}</svg>`;
+let dlg=null,dTop,dBody,curT='search',lastFocus=null;
+const loadIdx=cb=>{if(window.FP_SEARCH){cb();return}const s=document.createElement('script');s.src='assets/search-index.js';s.onload=cb;s.onerror=cb;document.head.appendChild(s)};
+FP.tools=t=>{if(!dlg){dlg=document.createElement('div');dlg.className='fp-dlg';dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Инструменты');
+    dlg.innerHTML=`<div class="fp-dlg-box"><div class="fp-dlg-tabs" role="tablist">${[['search','Поиск'],['gloss','Глоссарий'],['prog','Мой прогресс'],['calc','Калькулятор МСА']].map(x=>`<button type="button" role="tab" data-t="${x[0]}">${FP.ti(x[0])}<span>${x[1]}</span></button>`).join('')}<button type="button" class="fm-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fp-dlg-top"></div><div class="fp-dlg-body"></div></div>`;
+    document.body.appendChild(dlg);dTop=dlg.querySelector('.fp-dlg-top');dBody=dlg.querySelector('.fp-dlg-body');
+    dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.fm-x')){closeTools();return}const b=e.target.closest('[data-t]');if(b)setT(b.dataset.t)})}
+  lastFocus=document.activeElement;dlg.classList.add('on');root.classList.add('fp-dlg-on');setT(t||'search')};
+const closeTools=()=>{if(!dlg)return;dlg.classList.remove('on');root.classList.remove('fp-dlg-on');hideTip();if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}};
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),open=dlg&&dlg.classList.contains('on');
+  if((e.metaKey||e.ctrlKey)&&(k==='k'||k==='л')){e.preventDefault();open?closeTools():FP.tools('search');return}
+  if(e.key==='/'&&!/^(input|textarea|select)$/i.test(e.target.tagName||'')&&!e.target.isContentEditable&&!open&&!document.querySelector('.fp-modal,.fp-news-ov,#fpIntro')){e.preventDefault();FP.tools('search');return}
+  if(k==='escape'&&open){e.stopPropagation();closeTools()}});
+const setT=t=>{curT=t;dlg.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));dTop.innerHTML='';dBody.innerHTML='';dBody.scrollTop=0;
+  ({search:tSearch,gloss:tGloss,prog:tProg,calc:tCalc})[t]()};
+const mark=(txt,words)=>{let h=esc(txt);words.forEach(w=>{if(w.length<2)return;h=h.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/е/g,'[её]')+')','gi'),'<mark>$1</mark>')});return h};
+const snip=(txt,w)=>{const i=norm(txt).indexOf(w);if(i<0)return txt.slice(0,150)+(txt.length>150?'…':'');const a=Math.max(0,i-60);return (a?'…':'')+txt.slice(a,a+170)+(a+170<txt.length?'…':'')};
+function tSearch(){
+  dTop.innerHTML=`<label class="fp-sbox">${FP.ti('search')}<input type="search" placeholder="Поиск: раздел, термин, формула, вопрос" aria-label="Поиск по тренажёру" autocomplete="off"><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></label>`;
+  const inp=dTop.querySelector('input');setTimeout(()=>inp.focus(),60);
+  const run=()=>{const q=norm(inp.value);if(q.length<2){dBody.innerHTML=`<p class="fp-hint">Наберите хотя бы две буквы. Ищем по названиям разделов, тексту теории и «В полёте», вопросам «Проверь себя» и глоссарию.</p>`;return}
+    const ws=q.split(' ').filter(Boolean),hit=t=>ws.every(w=>norm(t).includes(w)),res=[];
+    FP.allSecs().forEach(s=>{if(hit(s.n+' '+s.title))res.push({w:9,href:s.href,h:`${s.n} ${s.title}`,sub:s.soon?'раздел готовится':'раздел',tab:null})});
+    FP.GLOSS.forEach((g,i)=>{if(hit(g[0]+' '+g[2]))res.push({w:hit(g[0])?8:4,gl:i,h:g[0],sub:'глоссарий',x:g[2]})});
+    ((window.FP_SEARCH||{}).items||[]).forEach(it=>{const full=it.hd+' '+it.x;if(hit(full))res.push({w:(hit(it.hd)?3:1)+(it.tab==='theory'?1:0),href:it.href,tab:it.tab,find:it.f,h:`${it.n} ${it.s}`,sub:({theory:'теория',model:'модель',flight:'в полёте',quiz:'проверь себя'})[it.tab]+(it.hd?' – '+it.hd:''),x:it.x})});
+    res.sort((a,b)=>b.w-a.w);const top=res.slice(0,40);
+    dBody.innerHTML=top.length?`<p class="fp-hint">Найдено: ${res.length}${res.length>40?', показаны первые 40':''}</p><ul class="fp-res">${top.map((r,i)=>`<li><button type="button" data-i="${i}"><b>${mark(r.h,ws)}</b><small>${esc(r.sub)}</small>${r.x?`<span>${mark(snip(r.x,ws[0]),ws)}</span>`:''}</button></li>`).join('')}</ul>`
+      :`<p class="fp-hint">Ничего не найдено. Попробуйте другое слово или начало слова: «инверс», «QNH», «точка росы».</p>`;
+    dBody.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const r=top[+b.dataset.i];if(r.gl!=null){setT('gloss');const el=dBody.querySelector(`[data-g="${r.gl}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('anchor-flash')}return}
+      closeTools();FP.go(r.href,{tab:r.tab,find:r.find,back:1})})};
+  inp.addEventListener('input',run);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=dBody.querySelector('[data-i]');if(b)b.click()}});
+  run();loadIdx(()=>{if(curT==='search')run()})}
+function tGloss(){
+  dTop.innerHTML=`<label class="fp-sbox">${FP.ti('search')}<input type="search" placeholder="Найти термин" aria-label="Найти термин" autocomplete="off"></label>`;
+  const inp=dTop.querySelector('input'),list=[...FP.GLOSS.map((g,i)=>({g,i}))].sort((a,b)=>a.g[0].localeCompare(b.g[0],'ru'));
+  const draw=()=>{const q=norm(inp.value);dBody.innerHTML=`<dl class="fp-gl">${list.filter(x=>!q||norm(x.g[0]+' '+x.g[2]).includes(q)).map(({g,i})=>`<div data-g="${i}"><dt>${esc(g[0])}${g[1]?` <span class="tf">${gf(g)}</span>`:''}</dt><dd>${esc(g[2])}${secLabel(g[3])?` <a href="${g[3]}" data-go="${g[3]}">${esc(secLabel(g[3]))} →</a>`:''}</dd></div>`).join('')||'<p class="fp-hint">Такого термина пока нет.</p>'}</dl>`;FP.typeset(dBody)};
+  dBody.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();closeTools();FP.go(a.dataset.go,{tab:'theory',back:1})}};
+  inp.addEventListener('input',draw);draw()}
+/* прогресс: открытые вкладки и результат «Проверь себя» по каждому разделу */
+FP.secDone=id=>(FP.store.json('fp-meteo-done',[])).includes(id);
+function tProg(){dBody.onclick=null;
+  const vis=new Set(FP.store.json('fp-meteo-visited',[])),done=new Set(FP.store.json('fp-meteo-done',[]));
+  const ready=FP.TOPICS.flatMap(g=>g.items).filter(t=>t.href);let all=0,dn=0,weak=[];
+  const rows=ready.map(t=>`<h4>Раздел ${t.n}. ${esc(t.short||t.t)}</h4><ul class="fp-prog">${t.secs.filter(x=>!x[3]).map(x=>{const id=x[2],qz=FP.store.json('fp-meteo-quiz-'+id,{}),qn=FP.store.get('fp-meteo-quiz-n-'+id),tabs=FP.store.json('fp-meteo-tabs-'+id,[]);
+      const ok=Object.values(qz).filter(v=>v===0).length,ans=Object.keys(qz).length;all++;if(done.has(id))dn++;
+      (FP.store.json('fp-meteo-quiz-q-'+id,[])).forEach((q,i)=>{if(qz[i]!=null&&qz[i]!==0)weak.push({id,href:`${t.href}#${id}`,n:x[0],q})});
+      const st=done.has(id)?'done':vis.has(id)?'seen':'';
+      return `<li class="${st}"><a href="${t.href}#${id}" data-href="${t.href}#${id}"><i>${st==='done'?FP.ti('check'):''}</i><span><b>${x[0]} ${esc(x[1])}</b><small>${st==='done'?'пройден полностью':vis.has(id)?`открыто вкладок: ${tabs.length}${qn?` из ${qn.split('/')[1]}`:''}${ans?`, тест: ${ok} из ${qn?qn.split('/')[0]:ans}`:''}`:'ещё не открыт'}</small></span></a></li>`}).join('')}</ul>`).join('');
+  dBody.innerHTML=`<div class="fp-pbar"><div><b>${dn} из ${all}</b> разделов пройдено полностью</div><i style="--p:${all?dn/all*100:0}%"></i></div><p class="fp-hint">Раздел считается пройденным, когда открыты все его вкладки и «Проверь себя» решён без ошибок. Прогресс хранится только в этом браузере.</p>${rows}
+    ${weak.length?`<h4>Вопросы для повторения</h4><ul class="fp-weak">${weak.map(w=>`<li><a href="${w.href}" data-href="${w.href}" data-tab="quiz">${esc(w.n)}: ${esc(w.q)}</a></li>`).join('')}</ul>`:''}
+    <div class="fm-row"><button class="btn" type="button" data-reset>Сбросить прогресс</button></div>`;
+  dBody.querySelectorAll('[data-href]').forEach(a=>a.onclick=e=>{e.preventDefault();closeTools();FP.go(a.dataset.href,{tab:a.dataset.tab,back:1})});
+  dBody.querySelector('[data-reset]').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='А Вы уверены? Нажмите ещё раз';return}
+    try{Object.keys(localStorage).filter(k=>/^fp-meteo-(quiz-|tabs-|visited|done|last)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}tProg()}}
+/* калькулятор МСА: высота ↔ температура, давление, плотность, скорость звука */
+function tCalc(){dBody.onclick=null;const {ISA:I,f}=FP;
+  dTop.innerHTML=`<div class="fp-calc-in"><label>Высота в СА<input type="number" inputmode="decimal" step="any" value="3000" data-h></label><div class="seg" data-u><button type="button" data-v="m" aria-pressed="true">м</button><button type="button" data-v="ft" aria-pressed="false">ft</button></div><span class="or">или</span><label>Давление, гПа<input type="number" inputmode="decimal" step="any" data-p placeholder="например, 700"></label></div>`;
+  const h=dTop.querySelector('[data-h]'),p=dTop.querySelector('[data-p]'),u=dTop.querySelector('[data-u]');let unit='m';FP.slide(u);
+  const draw=H=>{if(!isFinite(H)||H<-2000||H>47000){dBody.innerHTML='<p class="fp-hint">Калькулятор считает от −2000 до 47 000 м (до 20 км – как в ГОСТ 4401-81 по тропосфере и изотермическому слою).</p>';return}
+    if(H>20000){dBody.innerHTML='<p class="fp-hint">Выше 20 км в СА начинается рост температуры – этот слой калькулятор пока не считает. Введите высоту до 20 000 м.</p>';return}
+    const T=I.T(H),P=I.P(H),R=I.RHO(H),a=Math.sqrt(I.K*I.R*T);
+    dBody.innerHTML=`<div class="ro-grid fp-calc">${FP.ro('hl','Высота',`${f(H)} м`,`${f(H/I.FT)} ft, ${FP.fl(H)}`)}${FP.ro('','Температура',`${FP.sg(T-273.15,1)} °C`,`${f(T,2)} K`)}${FP.ro('','Давление',`${f(P/100,1)} гПа`,`${f(P/133.322,1)} мм рт. ст.`)}${FP.ro('','Плотность',`${f(R,4)} кг/м³`,`ρ/ρ₀ = ${f(R/I.RHO0,3)}`)}${FP.ro('','Скорость звука',`${f(a,1)} м/с`,`${f(a*3.6)} км/ч`)}${FP.ro('','Барическая ступень',`${f(I.R*T/(I.G*P)*100,1)} м/гПа`,'на этой высоте')}</div>
+      <p class="fp-hint">Формулы: \\(T = T_0 - \\beta H\\) до 11 км, выше – изотермия 216,65 K; \\(p = p_0\\left(1 - \\dfrac{\\beta H}{T_0}\\right)^{5{,}256}\\); \\(\\rho = \\dfrac{p}{RT}\\); \\(a = \\sqrt{kRT}\\). Подробнее – раздел <a href="t1.html#s14" data-go="t1.html#s14">1.4 Стандартная атмосфера</a>.</p>`;
+    FP.typeset(dBody);dBody.querySelector('[data-go]').onclick=e=>{e.preventDefault();closeTools();FP.go('t1.html#s14',{tab:'theory',back:1})}};
+  const fromH=()=>{p.value='';const v=parseFloat(String(h.value).replace(',','.'));draw(unit==='ft'?v*I.FT:v)};
+  const fromP=()=>{const v=parseFloat(String(p.value).replace(',','.'));if(!isFinite(v)||v<=0)return fromH();const H=I.Hp(v*100);h.value=Math.round(unit==='ft'?H/I.FT:H);draw(H)};
+  h.addEventListener('input',fromH);p.addEventListener('input',fromP);
+  u.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.v===unit)return;u.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const v=parseFloat(h.value);unit=b.dataset.v;if(isFinite(v))h.value=Math.round(unit==='ft'?v/I.FT:v*I.FT);fromH()});
+  fromH()}
+
+/* ---------- настройки ---------- */
+FP.settings=()=>{const gl=FP.store.get('fp-meteo-glass')!=='0',tm=FP.store.get('fp-meteo-terms')!=='0';
+  const sw=(k,on,t,s)=>`<div class="fp-set"><div><b>${t}</b><small>${s}</small></div><div class="seg" data-k="${k}"><button type="button" data-v="1" aria-pressed="${on}">Вкл</button><button type="button" data-v="0" aria-pressed="${!on}">Выкл</button></div></div>`;
+  const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
+  m.el.querySelectorAll('.seg').forEach(g=>{FP.slide(g);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    const k=g.dataset.k,on=b.dataset.v==='1';
+    if(k==='glass'){if(on&&FP.glassWarn&&FP.glassWarn()&&!b.dataset.sure){b.dataset.sure=1;g.insertAdjacentHTML('afterend','<p class="fp-sure">Сейчас компьютер работает от батареи или это телефон – стекло расходует больше энергии. А Вы уверены? Нажмите «Вкл» ещё раз.</p>');g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));return}
+      FP.store.set('fp-meteo-glass',on?'1':'0');FP.store.set('fp-meteo-glass-user','1');document.dispatchEvent(new Event('fp-glass'))}
+    if(k==='terms'){FP.store.set('fp-meteo-terms',on?'1':'0');root.classList.toggle('no-terms',!on)}})})};
+if(FP.store.get('fp-meteo-terms')==='0')root.classList.add('no-terms');
+
 })();
