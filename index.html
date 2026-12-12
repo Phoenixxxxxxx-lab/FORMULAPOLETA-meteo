@@ -224,6 +224,25 @@ html.fp-lite .roam,html.fp-lite .planes{display:none}
 .finale h2{margin:10px auto 0;max-width:none}
 .finale .fin-sub{font-size:1.05rem;font-weight:600;color:var(--lime-ink);margin:12px 0 0}
 .finale p.fin-p{margin:22px auto 26px;max-width:60ch}
+/* ====== 3.0: телефон – герой в одну колонку, параметры атмосферы под заголовком ====== */
+@media (max-width:760px){
+  .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .nav-top{height:104px}
+  .hero-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 14px;min-height:0;padding-block:18px 10px}
+  .hero-c{grid-column:1/-1;order:-1}
+  .hero-logo{width:96px;height:96px;margin-bottom:12px}
+  .dirline{font-size:.6rem;letter-spacing:.16em}
+  .brandline{font-size:.66rem;letter-spacing:.14em;margin-bottom:12px}
+  .hero h1{font-size:clamp(1.55rem,7.4vw,2.1rem)}
+  .sub{font-size:.74rem;margin:18px auto 22px}
+  .cta .btn{height:44px;padding:0 18px;font-size:.84rem}
+  .stats{gap:14px}
+  .stats .stat:nth-child(3){display:none}
+  .stat{min-height:78px}
+  .stat b{font-size:1.3rem}
+  .stat span{font-size:.54rem;letter-spacing:.06em}
+  .stat::before{display:none}
+}
 </style>
 </head>
 <body>

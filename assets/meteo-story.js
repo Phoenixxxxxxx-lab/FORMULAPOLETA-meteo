@@ -413,6 +413,8 @@ window.FPStory=function(root){
   ScrollTrigger.create({trigger:root,start:'top bottom',end:'bottom top',onToggle:s=>{if(s.isActive&&!on){on=true;gsap.ticker.add(tick)}else if(!s.isActive&&on){on=false;gsap.ticker.remove(tick)}}});
   frame();
 
+  /* подписи разбиваются на слова только после загрузки шрифта, иначе SplitText мерит слова по запасному шрифту */
+  const build=()=>{
   const split=el=>window.SplitText?new SplitText(el,{type:'words'}).words:[el];
   const caps=[...root.querySelectorAll('.cap')].map(c=>({el:c,w:split(c.querySelectorAll('h2,p,.kick'))}));
   const tl=gsap.timeline({defaults:{ease:'power2.out'},scrollTrigger:{trigger:root,start:'top top',end:'bottom bottom',scrub:reduce?true:1}});
@@ -437,6 +439,8 @@ window.FPStory=function(root){
   tl.to(S,{dim:.62,duration:6},84).to(S,{ks:1.1,ky:380,duration:10},84);
   const c=caps[4];tl.fromTo(c.el,{autoAlpha:0},{autoAlpha:1,duration:.4},86).from(c.w,{opacity:0,y:40,scale:.92,duration:3,stagger:.18},86)
     .to(S,{dim:1,duration:7,ease:'power1.in'},94).to(c.el,{autoAlpha:0,y:-50,duration:5,ease:'power1.in'},97).to({},{duration:2});
+  ScrollTrigger.refresh()};
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(build);
   return true;
 };
 })();

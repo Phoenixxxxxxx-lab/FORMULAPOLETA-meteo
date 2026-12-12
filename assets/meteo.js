@@ -3,6 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
+FP.VERSION='3.0';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -175,7 +176,7 @@ FP.chrome = (opts={})=>{
   <div class="theme-sw" id="themeBtn" role="radiogroup" aria-label="Оформление"><button type="button" role="radio" data-th="light" aria-label="Светлое оформление" title="Светлое"><svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g class="rays"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg></button><button type="button" role="radio" data-th="dark" aria-label="Тёмное оформление" title="Тёмное"><svg class="ts-cloud" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.5h9.6a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 10.6 4 4 0 0 0 7.2 18.5Z"/></svg></button></div>
 </div>
 <div class="side-veil" id="sideVeil"></div>
-<div class="alpha" role="note">АЛЬФА версия 1</div>`);
+<div class="alpha" role="note">АЛЬФА версия ${FP.VERSION}</div>`);
   const tsw=FP.$('#themeBtn'),applyTh=th=>{const l=th==='light';if(l)root.dataset.theme='light';else delete root.dataset.theme;FP.store.set('fp-theme',l?'light':'dark');tsw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b.dataset.th===(l?'light':'dark')));document.dispatchEvent(new Event('fp-theme'))};
   /* смена оформления «как в кино»: свет медленно гаснет и медленно разгорается */
   const setTh=th=>{const cur=root.dataset.theme==='light'?'light':'dark';if(th===cur){applyTh(th);return}
@@ -217,6 +218,7 @@ FP.chrome = (opts={})=>{
     e.preventDefault();root.classList.add('fp-leave');setTimeout(()=>{location.href=u.href},380);
   });
   FP.reveal(document);
+  FP.news();
 };
 
 /* ---------- видео-предисловие ----------
@@ -258,6 +260,7 @@ FP.reveal = el=>{
   items.forEach(x=>io.observe(x));
 };
 FP.LEGAL = `
+<p class="legal-ver">Версия ${FP.VERSION} от ${FP.VDATE}, альфа-версия.</p>
 <h3><span>01</span>Назначение тренажёра</h3>
 <p>«Формула полёта. Авиационная метеорология» – вспомогательное учебное средство для самостоятельной работы обучающихся и для методической поддержки преподавателей. Тренажёр не заменяет учебную литературу, лекции и практические занятия.</p>
 <h3><span>02</span>Ограничение ответственности</h3>
@@ -285,8 +288,29 @@ FP.legal = ()=>{let m=document.getElementById('fpLegal');
     m=document.getElementById('fpLegal');const close=()=>{m.hidden=true;document.body.style.overflow=''};
     m.querySelector('.legal-x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()})}
   m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.legal-x').focus()};
+/* ---------- номер версии и окно «Что нового» ----------
+   При каждом выпуске: поднять FP.VERSION и заменить пункты FP.NEWS (3–5 пунктов). Окно показывается один раз на версию. */
+const NI={phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
+  text:'<path d="M5 6h14M5 10.5h14M5 15h9"/><path d="M17 14l2.5 2.5L17 19"/>',
+  tag:'<path d="M4 12.5V5h7.5L20 13.5 13.5 20z"/><circle cx="8.3" cy="8.8" r="1.3"/>',
+  star:'<path d="M12 3.5l1.9 5 5.1 1.9-5.1 1.9-1.9 5-1.9-5L5 10.4l5.1-1.9z"/>'};
+FP.NEWS=[
+  ['phone','Удобнее на телефоне','шапка раздела и главная страница выстроены в одну колонку: заголовок, формула и параметры атмосферы больше не сжимаются и не уходят за край экрана.'],
+  ['tag','Плашка «АЛЬФА» не закрывает текст','на телефоне она перенесена в подвал страницы.'],
+  ['text','Заголовки появляются ровнее','слова на главной разбиваются для анимации только после загрузки шрифта.'],
+  ['star','Номер версии','его видно в правовой информации, а это окно рассказывает, что изменилось в новом выпуске.']];
+FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
+  const ov=document.createElement('div');ov.className='fp-news-ov';
+  ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
+  const onKey=e=>{if(e.key==='Escape')close()};
+  const close=()=>{FP.store.set(K,FP.VERSION);document.removeEventListener('keydown',onKey);ov.classList.remove('on');setTimeout(()=>ov.remove(),400)};
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.nv-ok'))close()});
+  /* не поверх видео-предисловия и не в режиме лекции */
+  const show=()=>{if(root.classList.contains('lecture'))return;if(document.getElementById('fpIntro')){setTimeout(show,1500);return}
+    document.body.appendChild(ov);document.addEventListener('keydown',onKey);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')))};
+  setTimeout(show,2200)};
 FP.footer = ()=>`<footer class="foot">
-  <div class="row"><b style="color:var(--ink);font-family:var(--f-brand);font-size:.85rem">Формула полёта</b><span>Авиационная метеорология</span><button class="back" type="button" onclick="FP.legal()">Правовая информация</button><span style="margin-left:auto">© 2026 М.&nbsp;Д.&nbsp;Назаркин</span></div>
+  <div class="row"><b style="color:var(--ink);font-family:var(--f-brand);font-size:.85rem">Формула полёта</b><span>Авиационная метеорология</span><button class="back" type="button" onclick="FP.legal()">Правовая информация</button><span class="foot-alpha">АЛЬФА версия ${FP.VERSION}</span><span style="margin-left:auto">© 2026 М.&nbsp;Д.&nbsp;Назаркин</span></div>
   <details class="foot-auth"><summary>Авторы</summary><p><b>Тимофеев Вадим Иванович</b> – научное и учебно-методическое содержание, научная редакция и экспертиза материала.</p><p><b>Назаркин Максим Дмитриевич</b> – автор идеи и руководитель проекта: концепция и методика, программная реализация, интерактивные модели, дизайн и анимация.</p></details>
   <p class="foot-note">Разделы и семестры – по рабочей программе дисциплины для профиля ЛЭГВС (25.03.03 «Аэронавигация»), СПбГУ ГА. Тренажёр – инициативная разработка и не является официальным ресурсом университета.</p></footer>`;
 

@@ -515,3 +515,36 @@ html.th-up::view-transition-new(root){animation-name:thInUp}
 @keyframes thInUp{0%{opacity:0;filter:brightness(.15)}45%{opacity:.15;filter:brightness(.3)}100%{opacity:1;filter:brightness(1)}}
 #thVeil{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:0;background:#000;transition:opacity .9s cubic-bezier(.45,0,.25,1)}
 #thVeil.on{opacity:.92}
+
+/* ====== 3.0: окно «Что нового», версия, телефон ====== */
+.fp-news-ov{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,4,.62);opacity:0;transition:opacity .35s ease}
+.fp-news-ov.on{opacity:1}
+.fp-news{width:min(470px,100%);max-height:calc(100vh - 40px);overflow:auto;padding:24px 24px 20px;border-radius:24px;color:var(--ink);background:#141611;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);transform:translateY(14px) scale(.95);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="light"] .fp-news{background:#FFFFFF}
+.fp-news-ov.on .fp-news{transform:none}
+.fp-news h4{margin:0 0 4px;font-family:var(--f-brand);font-size:1.2rem;font-weight:700}
+.fp-news .nv-sub{margin:0 0 16px;font-size:.74rem;color:var(--ink-2)}
+.fp-news ul{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:14px}
+.fp-news li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;font-size:.78rem;line-height:1.45;color:var(--ink-2)}
+.fp-news li i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#0B0B0C;background:linear-gradient(135deg,#8DB51C,#C6F432 60%,#E6FF8A)}
+.fp-news li svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fp-news li b{display:block;font-size:.86rem;color:var(--ink);margin-bottom:2px}
+.fp-news .nv-ok{display:block;width:100%;font:inherit;font-weight:600;font-size:.9rem;padding:12px;border:0;border-radius:999px;cursor:pointer;color:#0B0B0C;background:linear-gradient(120deg,#9FD61C,#C6F432 55%,#E6FF8A)}
+.fp-news .nv-ok:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+html.lecture .fp-news-ov{display:none}
+.legal-ver{margin:14px 0 0!important;font-size:.78rem;color:var(--lime-ink)}
+.foot-alpha{display:none;font-family:var(--f-brand);font-weight:700;font-size:.72rem;letter-spacing:.04em;color:rgba(242,179,61,.8)}
+@media (max-width:760px){
+  /* шапка раздела – одна колонка, карточка формулы под заголовком */
+  .work{padding:74px 16px 90px}
+  .whead{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+  .whead h1{font-size:clamp(1.45rem,6.4vw,1.9rem);max-width:none}
+  .whead .fbox{justify-self:stretch;min-width:0;max-width:100%;overflow-x:auto;padding:12px 16px;font-size:1.02rem}
+  /* верхние кнопки – только значки, чтобы все помещались */
+  .topbar{right:12px;gap:8px}
+  .topbar .pill.lg{width:42px!important;padding:0 12px!important}
+  .topbar .pill.lg span{display:none}
+  /* плашка «АЛЬФА» – в подвале, а не поверх текста */
+  .alpha{display:none}
+  .foot-alpha{display:inline}
+}
