@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.6';FP.VDATE='13.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.7';FP.VDATE='13.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -69,6 +69,17 @@ FP.typeset = el=>{ if(!el)return; if(!el.getClientRects().length){TSQ.add(el);re
   if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(()=>{}); };
 FP.typesetPending=()=>{TSQ.forEach(el=>{if(!el.isConnected)TSQ.delete(el);else if(el.getClientRects().length){TSQ.delete(el);FP.typeset(el)}})};
 document.addEventListener('fp-tab',()=>requestAnimationFrame(FP.typesetPending));
+/* ---------- оглавление раздела справа, как в АиДП: заголовки открытой вкладки, подсветка текущего ---------- */
+FP.toc=(()=>{let nav=null,hs=[],raf=0;
+  const spy=()=>{raf=0;if(!nav||!hs.length)return;let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<160)k=i});nav.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('on',i===k))};
+  const build=()=>{if(!nav){nav=document.createElement('nav');nav.className='fp-toc';nav.setAttribute('aria-label','Содержание раздела');document.body.appendChild(nav);
+      nav.addEventListener('click',e=>{const a=e.target.closest('[data-h]');if(!a)return;e.preventDefault();const h=hs[+a.dataset.h];if(h)h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});
+      addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(spy)},{passive:true})}
+    const v=[...document.querySelectorAll('.sec-view')].find(x=>!x.hidden),p=v&&[...v.querySelectorAll('.pane')].find(x=>!x.hidden&&x.offsetParent);
+    hs=p&&!(FP.cur&&FP.cur.story)?[...p.querySelectorAll('h3')].filter(h=>h.offsetParent&&!h.closest('.q,.fp-modal,.drag-hint')&&h.textContent.trim()):[];
+    root.classList.toggle('fp-has-toc',hs.length>=2);
+    nav.innerHTML='<b>На этой странице</b>'+hs.map((h,i)=>`<a href="#" data-h="${i}">${h.textContent.replace(/\s+/g,' ').trim().slice(0,70).replace(/</g,'&lt;')}</a>`).join('');spy()};
+  document.addEventListener('fp-tab',()=>setTimeout(build,80));return {build}})();
 
 /* ---------- логотип «Формула полёта» (лаймово-белый вариант) ---------- */
 let logoN=0;
@@ -220,10 +231,10 @@ FP.chrome = (opts={})=>{FP.metaTheme();
   const ic=(p)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   document.body.insertAdjacentHTML('beforeend',`
 <div class="topbar" role="toolbar" aria-label="Вид страницы">
+  <button class="pill lg to-top" id="toTop" type="button" aria-label="Вернуться в начало страницы" title="Вернуться в начало">${ic('<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>')}<span>В начало</span></button>
   ${opts.side!==false?`<button class="pill lg side-btn" id="sideBtn" type="button" aria-label="Темы дисциплины">${ic('<path d="M4 7h16M4 12h16M4 17h16"/>')}<span>Темы</span></button>`:''}
   <button class="pill lg tb-search" id="tbSearch" type="button" aria-label="Поиск и инструменты" title="Поиск и инструменты" onclick="FP.tools('search')">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>')}<span>Поиск</span></button>
   <button class="pill lg tb-set" id="tbSet" type="button" aria-label="Настройки" title="Настройки" onclick="FP.settings()">${ic('<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>')}<span>Настройки</span></button>
-  <button class="pill lg to-top" id="toTop" type="button" aria-label="Вернуться в начало страницы" title="Вернуться в начало">${ic('<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>')}<span>В начало</span></button>
     ${lecture?`<button class="pill lg lec" id="lecBtn" type="button" aria-pressed="false" title="Крупный шрифт, без меню и служебной информации">${ic('<path class="scr" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')}<span>Режим лекции</span></button>`:''}
   <div class="theme-sw" id="themeBtn" role="radiogroup" aria-label="Оформление"><button type="button" role="radio" data-th="light" aria-label="Светлое оформление" title="Светлое"><svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g class="rays"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg></button><button type="button" role="radio" data-th="dark" aria-label="Тёмное оформление" title="Тёмное"><svg class="ts-cloud" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18.5h9.6a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.7 10.6 4 4 0 0 0 7.2 18.5Z"/></svg></button></div>
 </div>
@@ -378,10 +389,9 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['nav','Меню списком','все подразделы всех тем видны сразу, над каждой группой – название темы. Выбранный пункт отмечен стеклянной каплей, её можно перетащить к другому пункту.'],
-  ['star','Вид боковой панели','в светлой теме панель по умолчанию тёмная («Графит»); в настройках можно выбрать «Лайм», «Туман» или «Светлую».'],
-  ['plan','Узор фона','еле заметные самолёты под материалом; в настройках – облака, изобары, сетка аэрологической диаграммы или без узора.'],
-  ['text','Удобная ширина','поле раздела не расползается на широком мониторе, а пропорционально крупнеет; строки теории стали короче.']];
+  ['nav','Оглавление раздела справа','на широком экране справа – список заголовков открытой вкладки; текущий подсвечен, нажатие ведёт к нужному месту.'],
+  ['text','Поле как в АиДП','материал занимает всю ширину до оглавления, на большом мониторе пропорционально крупнеет.'],
+  ['star','Ровная верхняя панель','кнопка «В начало» больше не оставляет пустого места между кнопками.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;

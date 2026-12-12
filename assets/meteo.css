@@ -905,3 +905,23 @@ html.no-pat .work{zoom:1;max-width:none}
 html{background:var(--bg)}
 body{background:transparent}
 .app .side-body a{-webkit-user-drag:none}
+
+/* ===== 3.7: поле как в АиДП – без жёсткой колонки, справа оглавление раздела ===== */
+html.fp-topic .work{max-width:none;margin-inline:0}
+.fp-toc{position:fixed;right:18px;top:120px;width:220px;max-height:calc(100vh - 200px);overflow:auto;z-index:30;font-size:.74rem;line-height:1.35;padding:14px 10px 14px 14px;border-radius:18px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);border:1px solid var(--line);display:none;scrollbar-width:thin}
+.fp-toc b{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px 8px;font-weight:500}
+.fp-toc a{display:block;padding:6px 8px;border-radius:10px;color:var(--ink-2);text-decoration:none;border-left:2px solid transparent;transition:color .2s,background-color .2s}
+.fp-toc a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.fp-toc a.on{color:var(--ink);border-left-color:var(--lime);background:color-mix(in srgb,var(--lime) 10%,transparent)}
+@media (min-width:1400px){
+  html.fp-has-toc:not(.lecture):not(.pane-fs):not(.no-pat) .fp-toc{display:block}
+  html.fp-has-toc:not(.lecture):not(.no-pat) .work{padding-right:calc(270px / var(--mz,1))}
+}
+/* верхняя панель: скрытая «В начало» не оставляет пустого места */
+html:not(.tt-show) .topbar .to-top{width:0!important;min-width:0;padding:0!important;margin-right:-10px;border:0;box-shadow:none;overflow:hidden}
+.pane h3{scroll-margin-top:96px}
+/* узкое поле рядом с оглавлением: карточки по одной в ряд, чтобы таблицы не обрезались */
+.pane{container-type:inline-size}
+@container (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+.pane table{max-width:100%}
