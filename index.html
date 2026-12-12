@@ -330,7 +330,7 @@ html.fp-lite .roam,html.fp-lite .planes{display:none}
       <h2>Формула полёта – <em>направления</em></h2>
       <div class="fin-sub">Авиационная метеорология</div>
       <p class="fin-p">Погода – это язык, на котором говорит небо. Давайте учиться его понимать. Первый раздел – состав и строение атмосферы и стандартная атмосфера.</p>
-      <a class="btn lime" href="t1.html" data-intro>Перейти к разделу 1 →</a>
+      <a class="btn lime" href="t1.html" data-intro>Перейти к разделу 1 <svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg></a>
     </section>
     <div id="foot"></div>
   </div></div>
@@ -368,7 +368,7 @@ document.querySelector('.fin-logo').innerHTML=FP.logoAnim();
    requestAnimationFrame(()=>requestAnimationFrame(()=>{nw.classList.remove('pre');old.classList.add('out')}));setTimeout(()=>old.remove(),1200)},2600)}}
 
 /* темы по рабочей программе дисциплины */
-document.getElementById('tcards').innerHTML=FP.TOPICS.map(g=>`<div class="sem-row"><span class="kick">${g.sem} ЛЭГВС</span></div>`+g.items.map(t=>`<div class="tcard glass ${t.href?'on':'off'}"><div class="tn">${t.n}</div><h3>${t.t}</h3><ul>${t.href?t.secs.map(x=>`<li><a href="${t.href}#${x[2]}" data-intro>${x[0]} ${x[1]}</a></li>`).join(''):t.plan.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${t.href?`<a class="btn lime go" href="${t.href}" data-intro>Открыть раздел ${t.n}</a>`:`<a class="soon" href="${t.page}">скоро – план раздела →</a>`}</div>`).join('')).join('');
+document.getElementById('tcards').innerHTML=FP.TOPICS.map(g=>`<div class="sem-row"><span class="kick">${g.sem} ЛЭГВС</span></div>`+g.items.map(t=>`<div class="tcard glass ${t.href?'on':'off'}"><div class="tn">${t.n}</div><h3>${t.t}</h3><ul>${t.href?t.secs.map(x=>`<li><a href="${t.href}#${x[2]}" data-intro>${x[0]} ${x[1]}</a></li>`).join(''):t.plan.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>${t.href?`<a class="btn lime go" href="${t.href}" data-intro>Открыть раздел ${t.n}</a>`:`<a class="soon" href="${t.page}">скоро – план раздела ${FP.AR}</a>`}</div>`).join('')).join('');
 
 /* объёмные облака WebGL; если WebGL нет – рисованные облака в шапке */
 let webgl=null;

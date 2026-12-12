@@ -162,7 +162,7 @@
 .atm-box .cv{cursor:grab;touch-action:none}.atm-box .cv:active{cursor:grabbing}
 .lbls-atm .lb{font-size:.72rem}
 .atm-ui{position:absolute;left:20px;right:20px;bottom:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:14px;align-items:end;z-index:3;color:#fff;
-  padding:16px 18px;border-radius:24px;background:rgba(10,12,8,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  padding:16px 18px;border-radius:24px;background:rgba(10,12,8,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 @media (max-width:900px){.atm-ui{grid-template-columns:1fr}}
 .atm-ui .ctl label{color:rgba(255,255,255,.7)}.atm-ui .ctl output{color:#C6F432}
 .atm-ro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -810,7 +810,7 @@ const s14={id:'s14',n:'1.4',title:'Стандартная атмосфера',h1
   FP.plot(el.querySelector('#ch14t'),{x0:-70,x1:20,y0:0,y1:20,xt:[-60,-40,-20,0,20],yt:[0,5,10,15,20],xl:'t, °C',fill:1,band:[11,11.3],bandLabel:'тропопауза',series:[{pts:hs.map(h=>[ISA.T(h)-273.15,h/1000]),c:'var(--lime-line)'}],marks:[[T-273.15,H/1000,'var(--lime-line)']],hline:H/1000});
   FP.plot(el.querySelector('#ch14p'),{x0:0,x1:1050,y0:0,y1:20,xt:[0,250,500,750,1000],yt:[0,5,10,15,20],xl:'p, гПа; ρ, ‰ от ρ₀',band:[11,11.3],series:[{pts:hs.map(h=>[ISA.P(h)/100,h/1000]),c:'var(--chart-2)'},{pts:hs.map(h=>[ISA.RHO(h)/ISA.RHO0*1000,h/1000]),c:'var(--lime-line)'}],marks:[[p/100,H/1000,'var(--chart-2)'],[rho/ISA.RHO0*1000,H/1000,'var(--lime-line)']],hline:H/1000});
   const lv=[0,500,1000,1500,2000,3000,4000,5000,6000,8000,9000,10000,11000,12000,15000,20000],near=lv.reduce((a,b)=>Math.abs(b-H)<Math.abs(a-H)?b:a);
-  el.querySelector('[data-tbl]').innerHTML='<thead><tr><th>H, м</th><th>H, ft</th><th>t, °C</th><th>p, гПа</th><th>мм рт. ст.</th><th>ρ, кг/м³</th><th>ρ/ρ₀</th><th>a, м/с</th></tr></thead><tbody>'+lv.map(h=>`<tr class="${h===near?'hl':''}"><td>${f(h)}</td><td>${f(h/FT)}</td><td>${f(ISA.T(h)-273.15,1)}</td><td>${f(ISA.P(h)/100,1)}</td><td>${f(ISA.P(h)/133.322,1)}</td><td>${f(ISA.RHO(h),4)}</td><td>${f(ISA.RHO(h)/ISA.RHO0,3)}</td><td>${f(Math.sqrt(ISA.K*ISA.R*ISA.T(h)),1)}</td></tr>`).join('')+'</tbody>'})}},
+  el.querySelector('[data-tbl]').innerHTML='<thead><tr><th>H, м</th><th>H, ft</th><th>t, °C</th><th>p, гПа</th><th>мм рт. ст.</th><th>ρ, кг/м³</th><th>'+FP.fr('ρ','ρ₀')+'</th><th>a, м/с</th></tr></thead><tbody>'+lv.map(h=>`<tr class="${h===near?'hl':''}"><td>${f(h)}</td><td>${f(h/FT)}</td><td>${f(ISA.T(h)-273.15,1)}</td><td>${f(ISA.P(h)/100,1)}</td><td>${f(ISA.P(h)/133.322,1)}</td><td>${f(ISA.RHO(h),4)}</td><td>${f(ISA.RHO(h)/ISA.RHO0,3)}</td><td>${f(Math.sqrt(ISA.K*ISA.R*ISA.T(h)),1)}</td></tr>`).join('')+'</tbody>'})}},
  quiz:[['Температура на уровне моря в СА:',['+15 °C','0 °C','+20 °C','+4 °C'],'T₀ = 288,15 K = +15 °C.'],
   ['Вертикальный градиент температуры в тропосфере СА:',['0,65 °C на 100 м','1 °C на 100 м','0,5 °C на 1000 м','2 °C на 100 м'],'β = 0,0065 K/м, около 2 °C на 1000 ft. 1 °C на 100 м – сухоадиабатический градиент (раздел 4).'],
   ['Высота тропопаузы в СА и температура над ней:',['11 000 м, −56,5 °C','9000 м, −45 °C','11 000 м, −50 °C','15 000 м, −56,5 °C'],'От 11 до 20 км температура в СА постоянна.'],

@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.2';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.3';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -35,11 +35,18 @@ const nf={};
 FP.f=(x,d=0)=>{nf[d]=nf[d]||new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});return nf[d].format(x).replace('-','−')};
 FP.sg=(x,d=0)=>(x>0?'+':'')+FP.f(x,d);
 FP.fl=m=>'FL'+String(Math.max(0,Math.round(m/0.3048/100))).padStart(3,'0');
+FP.AR='<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>';FP.AL='<svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3.5M7.5 4l-4 4 4 4"/></svg>';
+FP.fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
 FP.ro=(cls,l,v,s='')=>`<div class="ro glass ${cls}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 FP.$=(sel,el=document)=>el.querySelector(sel);
 
 /* ---------- MathJax ---------- */
-FP.typeset = el=>{ if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(()=>{}); };
+/* скрытый блок MathJax не измерит (размеры NaN) – набор откладывается до показа вкладки */
+const TSQ=new Set();
+FP.typeset = el=>{ if(!el)return; if(!el.getClientRects().length){TSQ.add(el);return}
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([el]).catch(()=>{}); };
+FP.typesetPending=()=>{TSQ.forEach(el=>{if(!el.isConnected)TSQ.delete(el);else if(el.getClientRects().length){TSQ.delete(el);FP.typeset(el)}})};
+document.addEventListener('fp-tab',()=>requestAnimationFrame(FP.typesetPending));
 
 /* ---------- логотип «Формула полёта» (лаймово-белый вариант) ---------- */
 let logoN=0;
@@ -79,12 +86,12 @@ FP.side = (cur)=>{
   const item=tp=>{
     const on=tp.n===cur, ready=!!tp.href, op=openSet.has(tp.n);
     const list=on?'<ul class="snav" id="snav"></ul>':ready?`<ul class="snav sub">${tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro${x[3]?' class="is-soon"':''}><span class="num">${x[0]}</span><span>${x[1]}</span>${x[3]?'<span class="soon-b">скоро</span>':`<span class="dot${FP.secDone(x[2])?' ok':''}"></span>`}</a></li>`).join('')}</ul>`
-                    :`<ul class="snav plan">${tp.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('')}</ul><a class="soon-tag" href="${tp.page}">План раздела →</a>`;
+                    :`<ul class="snav plan">${tp.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('')}</ul><a class="soon-tag" href="${tp.page}">План раздела ${FP.AR}</a>`;
     return `<div class="tp ${on?'cur':''} ${ready?'':'off'} ${op?'open':''}" data-n="${tp.n}"><button class="tp-h" type="button" aria-expanded="${op}"><span class="tn">${tp.n}</span><span class="tt" title="${tp.t}">${tp.short||tp.t}</span>${ready?'':'<span class="soon-b">скоро</span>'}<i class="car" aria-hidden="true"></i></button><div class="tp-b"><div>${list}</div></div></div>`;
   };
   return `<aside class="side glass" id="fpSide" aria-label="Темы дисциплины">
   <div class="side-head"><a class="sbrand" href="index.html">${FP.logo()}<b>Формула<br>полёта</b></a><p class="sbrand-sub">Компьютерная тренировка по авиационной метеорологии</p>
-    <a class="side-home" href="index.html"><span class="tn">←</span><span>Главная метеорологии</span></a></div>
+    <a class="side-home" href="index.html"><span class="tn">${FP.AL}</span><span>Главная метеорологии</span></a></div>
   <div class="side-body">
     <button class="side-intro" type="button" onclick="FP.intro()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><b>Предисловие</b><small>видео о дисциплине, 3,5 мин</small></span></button>
     <ul class="side-tools" aria-label="Инструменты">${[['search','Поиск','K'],['gloss','Глоссарий'],['prog','Мой прогресс'],['calc','Калькулятор МСА']].map(x=>`<li><button type="button" onclick="FP.tools('${x[0]}')">${FP.ti(x[0])}<span>${x[1]}</span>${x[2]?`<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`:''}</button></li>`).join('')}</ul>
@@ -102,7 +109,7 @@ FP.sideInit=()=>{const sd=FP.$('#fpSide');if(!sd)return;
    Бегунок плавно переезжает к выбранному варианту; его можно перетащить пальцем или мышью. */
 FP.slide=(box,{item='button',active,pick}={})=>{
   if(!box||box.__sl)return;box.__sl=1;box.classList.add('sl');
-  const ind=document.createElement('i');ind.className='sl-ind';ind.setAttribute('aria-hidden','true');box.prepend(ind);
+  const ind=document.createElement('i');ind.className='sl-ind';ind.setAttribute('aria-hidden','true');box.prepend(ind);if(FP.lens)FP.lens(ind);
   const items=()=>[...box.querySelectorAll(':scope>'+item)];
   const isOn=active||(b=>b.getAttribute('aria-selected')==='true'||b.getAttribute('aria-pressed')==='true'||b.getAttribute('aria-current')==='page');
   const place=(b,instant)=>{if(!b)return;if(instant)ind.style.transition='none';ind.style.width=b.offsetWidth+'px';ind.style.height=b.offsetHeight+'px';ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
@@ -134,7 +141,7 @@ FP.head = ()=>{
   const menu=tp=>{
     const items=tp.href?tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro><b>${x[0]}</b><span>${x[1]}</span></a></li>`).join('')
                        :tp.plan.map(x=>`<li><span class="later"><b></b><span>${x}</span></span></li>`).join('');
-    const go=tp.href?`<a class="fh-open" href="${tp.href}" data-intro>Открыть раздел ${tp.n} →</a>`:`<p class="fh-wip">Раздел готовится</p><a class="fh-open soon" href="${tp.page}">Что здесь будет →</a>`;
+    const go=tp.href?`<a class="fh-open" href="${tp.href}" data-intro>Открыть раздел ${tp.n} ${FP.AR}</a>`:`<p class="fh-wip">Раздел готовится</p><a class="fh-open soon" href="${tp.page}">Что здесь будет ${FP.AR}</a>`;
     return `<div class="fh-item"><button class="fh-link${tp.href?'':' wip'}" type="button" aria-haspopup="true"><span>Раздел ${tp.n}</span><i class="car" aria-hidden="true"></i></button>
       <div class="fh-menu${tp.n>6?' right':''}"><p class="fh-mt">${tp.t}</p><ul>${items}</ul>${go}</div></div>`;
   };
@@ -238,7 +245,7 @@ FP.intro=(o={})=>{
   document.body.insertAdjacentHTML('beforeend',`<div class="intro" id="fpIntro" role="dialog" aria-modal="true" aria-label="Предисловие к курсу">
   <div class="intro-box">
     <div class="intro-head"><div><span class="kick">Предисловие к курсу</span><b>Авиационная метеорология</b></div>
-      <button class="btn intro-skip" type="button">${o.label||(o.then?'Перейти к темам →':'Закрыть')}</button></div>
+      <button class="btn intro-skip" type="button">${o.label||(o.then?'Перейти к темам '+FP.AR:'Закрыть')}</button></div>
     <div class="intro-frame"><video id="fpIntroV" src="assets/video/predislovie.mp4" poster="assets/video/predislovie.jpg" playsinline preload="auto" controls></video>
       <button class="intro-sound" type="button" hidden><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Включить звук</span></button></div>
   </div></div>`);
@@ -296,7 +303,7 @@ FP.legal = ()=>{let m=document.getElementById('fpLegal');
   m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.legal-x').focus()};
 /* ---------- номер версии и окно «Что нового» ----------
    При каждом выпуске: поднять FP.VERSION и заменить пункты FP.NEWS (3–5 пунктов). Окно показывается один раз на версию. */
-const NI={phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
+const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10.5c.8-.9 2-1.2 3-1"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/>',
   text:'<path d="M5 6h14M5 10.5h14M5 15h9"/><path d="M17 14l2.5 2.5L17 19"/>',
   tag:'<path d="M4 12.5V5h7.5L20 13.5 13.5 20z"/><circle cx="8.3" cy="8.8" r="1.3"/>',
   star:'<path d="M12 3.5l1.9 5 5.1 1.9-5.1 1.9-1.9 5-1.9-5L5 10.4l5.1-1.9z"/>',
@@ -311,11 +318,10 @@ const NI={phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['search','Поиск по всему тренажёру','⌘K, Ctrl+K или «/»: разделы, теория, «В полёте», вопросы и термины. Результат открывает нужный абзац и подсвечивает его.'],
-  ['book','Глоссарий в тексте','термины подчёркнуты точками – наведите или нажмите, и появится определение с формулой.'],
-  ['prog','Мой прогресс','зелёная галочка у раздела, когда открыты все вкладки и тест решён без ошибок, и список вопросов для повторения.'],
-  ['calc','Калькулятор МСА','температура, давление, плотность и скорость звука по высоте или высота по давлению.'],
-  ['back','Ссылки к месту и «Продолжить»','ссылка на другой раздел ведёт к нужному абзацу, кнопка «Вернуться» – обратно; на главной – последний открытый раздел.']];
+  ['glass','Жидкое стекло на переключателях','бегунок вкладок и режимов стал стеклянной линзой: подписи под ним преломляются, по краю – радужная кромка. Выключается в настройках.'],
+  ['text','Дроби в формулах','все формулы с делением набраны дробью – в теории, на табло моделей, в вопросах и в тетради на главной.'],
+  ['star','Только значки, без символов','стрелки в ссылках и кнопках нарисованы значками – одинаково во всех браузерах.'],
+  ['chart','Легче для компьютера','большие панели больше не размывают фон под собой – прокрутка плавнее.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -354,7 +360,7 @@ FP.quiz = (host,secId,Q)=>{
   host.innerHTML=`<div class="row" style="justify-content:space-between;max-width:84ch"><span class="note">Выберите один ответ. После выбора появится объяснение.</span><span class="chip" data-score></span></div>`+
     Q.map((q,i)=>`<div class="q glass" data-i="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${order[i].map(k=>`<button type="button" data-k="${k}">${q[1][k]}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('');
   const show=(qd,i,k)=>{qd.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.k===0)x.classList.add('ok')});
-    if(k!==0)qd.querySelector(`[data-k="${k}"]`).classList.add('bad');const fb=qd.querySelector('.fb');fb.hidden=false;fb.textContent=(k===0?'Верно. ':'Неверно. ')+Q[i][2]};
+    if(k!==0)qd.querySelector(`[data-k="${k}"]`).classList.add('bad');const fb=qd.querySelector('.fb');fb.hidden=false;fb.innerHTML=(k===0?'Верно. ':'Неверно. ')+Q[i][2];if(/\\\(/.test(Q[i][2]))FP.typeset(fb)};
   const score=()=>{const v=Object.values(saved);host.querySelector('[data-score]').textContent=`${v.filter(x=>x===0).length} из ${Q.length}`};
   host.querySelectorAll('.q').forEach(qd=>{const i=+qd.dataset.i;if(i in saved)show(qd,i,saved[i])});
   host.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(!b||b.disabled)return;const qd=b.closest('.q'),i=+qd.dataset.i,k=+b.dataset.k;saved[i]=k;FP.store.put(key,saved);show(qd,i,k);score();document.dispatchEvent(new CustomEvent('fp-quiz',{detail:{sec:secId}}))});
@@ -458,8 +464,8 @@ FP.topic = cfg=>{
     /* низ раздела: предыдущий – в начало – следующий, в том числе на соседних страницах */
     const all=FP.allSecs(),here=location.pathname.split('/').pop()||'index.html',gi=all.findIndex(x=>x.href===`${here}#${sec.id}`);
     const pr=gi>0?all[gi-1]:null,nx=gi>=0&&gi<all.length-1?all[gi+1]:null;
-    const lnk=(x,dir)=>x?`<a class="sf-${dir}${x.soon?' soon':''}" href="${x.href.startsWith(here+'#')?x.href.slice(here.length):x.href}"><small>${dir==='prev'?'← Предыдущий раздел':'Следующий раздел →'}</small><b>${x.n} ${x.title}</b></a>`
-      :`<a class="sf-${dir}" href="index.html"><small>${dir==='prev'?'← На главную':'На главную →'}</small><b>Формула полёта. Метеорология</b></a>`;
+    const lnk=(x,dir)=>x?`<a class="sf-${dir}${x.soon?' soon':''}" href="${x.href.startsWith(here+'#')?x.href.slice(here.length):x.href}"><small>${dir==='prev'?FP.AL+' Предыдущий раздел':'Следующий раздел '+FP.AR}</small><b>${x.n} ${x.title}</b></a>`
+      :`<a class="sf-${dir}" href="index.html"><small>${dir==='prev'?FP.AL+' На главную':'На главную '+FP.AR}</small><b>Формула полёта. Метеорология</b></a>`;
     FP.$('#pager').innerHTML=lnk(pr,'prev')+`<button class="sf-top" type="button">${FP.ico('up')}<span>В начало</span></button>`+lnk(nx,'next');
     FP.$('#pager .sf-top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     if(!o.keep)window.scrollTo(0,0);
@@ -483,7 +489,7 @@ FP.topic = cfg=>{
   addEventListener('hashchange',route);route();
   {let g=null;try{g=JSON.parse(sessionStorage.getItem('fp-meteo-go'));sessionStorage.removeItem('fp-meteo-go')}catch(e){}
    if(g)setTimeout(()=>FP.open(g),350);else FP.backBtn()}
-  if(FP.introPending())setTimeout(()=>FP.intro({label:'К теме →'}),500);
+  if(FP.introPending())setTimeout(()=>FP.intro({label:'К теме '+FP.AR}),500);
   document.addEventListener('fp-theme',()=>{Object.values(views).forEach(v=>v.dispatchEvent(new Event('rerender')))});
 };
 
@@ -587,7 +593,7 @@ const showTip=el=>{const g=FP.GLOSS[+el.dataset.g];if(!g)return;
   if(!tip){tip=document.createElement('div');tip.className='fp-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
     tip.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();hideTip();FP.go(a.dataset.go,{tab:'theory',back:1})}})}
   tipFor=el;const here=FP.cur?location.pathname.split('/').pop()+'#'+FP.cur.id:'',lab=g[3]!==here?secLabel(g[3]):'';
-  tip.innerHTML=`<b>${esc(g[0])}</b>${g[1]?`<span class="tf">${gf(g)}</span>`:''}<span class="td">${esc(g[2])}</span>${lab?`<a href="${g[3]}" data-go="${g[3]}">Подробнее: ${esc(lab)} →</a>`:''}`;
+  tip.innerHTML=`<b>${esc(g[0])}</b>${g[1]?`<span class="tf">${gf(g)}</span>`:''}<span class="td">${esc(g[2])}</span>${lab?`<a href="${g[3]}" data-go="${g[3]}">Подробнее: ${esc(lab)} ${FP.AR}</a>`:''}`;
   FP.typeset(tip);tip.classList.add('on');tip.t0=Date.now();
   const r=el.getBoundingClientRect(),wd=Math.min(340,innerWidth-20);tip.style.width=wd+'px';
   tip.style.left=Math.max(10,Math.min(innerWidth-wd-10,r.left))+'px';
@@ -662,7 +668,7 @@ function tSearch(){
 function tGloss(){
   dTop.innerHTML=`<label class="fp-sbox">${FP.ti('search')}<input type="search" placeholder="Найти термин" aria-label="Найти термин" autocomplete="off"></label>`;
   const inp=dTop.querySelector('input'),list=[...FP.GLOSS.map((g,i)=>({g,i}))].sort((a,b)=>a.g[0].localeCompare(b.g[0],'ru'));
-  const draw=()=>{const q=norm(inp.value);dBody.innerHTML=`<dl class="fp-gl">${list.filter(x=>!q||norm(x.g[0]+' '+x.g[2]).includes(q)).map(({g,i})=>`<div data-g="${i}"><dt>${esc(g[0])}${g[1]?` <span class="tf">${gf(g)}</span>`:''}</dt><dd>${esc(g[2])}${secLabel(g[3])?` <a href="${g[3]}" data-go="${g[3]}">${esc(secLabel(g[3]))} →</a>`:''}</dd></div>`).join('')||'<p class="fp-hint">Такого термина пока нет.</p>'}</dl>`;FP.typeset(dBody)};
+  const draw=()=>{const q=norm(inp.value);dBody.innerHTML=`<dl class="fp-gl">${list.filter(x=>!q||norm(x.g[0]+' '+x.g[2]).includes(q)).map(({g,i})=>`<div data-g="${i}"><dt>${esc(g[0])}${g[1]?` <span class="tf">${gf(g)}</span>`:''}</dt><dd>${esc(g[2])}${secLabel(g[3])?` <a href="${g[3]}" data-go="${g[3]}">${esc(secLabel(g[3]))} ${FP.AR}</a>`:''}</dd></div>`).join('')||'<p class="fp-hint">Такого термина пока нет.</p>'}</dl>`;FP.typeset(dBody)};
   dBody.onclick=e=>{const a=e.target.closest('[data-go]');if(a){e.preventDefault();closeTools();FP.go(a.dataset.go,{tab:'theory',back:1})}};
   inp.addEventListener('input',draw);draw()}
 /* прогресс: открытые вкладки и результат «Проверь себя» по каждому разделу */
@@ -681,14 +687,14 @@ function tProg(){dBody.onclick=null;
   dBody.querySelectorAll('[data-href]').forEach(a=>a.onclick=e=>{e.preventDefault();closeTools();FP.go(a.dataset.href,{tab:a.dataset.tab,back:1})});
   dBody.querySelector('[data-reset]').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='А Вы уверены? Нажмите ещё раз';return}
     try{Object.keys(localStorage).filter(k=>/^fp-meteo-(quiz-|tabs-|visited|done|last)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}tProg()}}
-/* калькулятор МСА: высота ↔ температура, давление, плотность, скорость звука */
+/* калькулятор МСА: высота, температура, давление, плотность, скорость звука */
 function tCalc(){dBody.onclick=null;const {ISA:I,f}=FP;
   dTop.innerHTML=`<div class="fp-calc-in"><label>Высота в СА<input type="number" inputmode="decimal" step="any" value="3000" data-h></label><div class="seg" data-u><button type="button" data-v="m" aria-pressed="true">м</button><button type="button" data-v="ft" aria-pressed="false">ft</button></div><span class="or">или</span><label>Давление, гПа<input type="number" inputmode="decimal" step="any" data-p placeholder="например, 700"></label></div>`;
   const h=dTop.querySelector('[data-h]'),p=dTop.querySelector('[data-p]'),u=dTop.querySelector('[data-u]');let unit='m';FP.slide(u);
   const draw=H=>{if(!isFinite(H)||H<-2000||H>47000){dBody.innerHTML='<p class="fp-hint">Калькулятор считает от −2000 до 47 000 м (до 20 км – как в ГОСТ 4401-81 по тропосфере и изотермическому слою).</p>';return}
     if(H>20000){dBody.innerHTML='<p class="fp-hint">Выше 20 км в СА начинается рост температуры – этот слой калькулятор пока не считает. Введите высоту до 20 000 м.</p>';return}
     const T=I.T(H),P=I.P(H),R=I.RHO(H),a=Math.sqrt(I.K*I.R*T);
-    dBody.innerHTML=`<div class="ro-grid fp-calc">${FP.ro('hl','Высота',`${f(H)} м`,`${f(H/I.FT)} ft, ${FP.fl(H)}`)}${FP.ro('','Температура',`${FP.sg(T-273.15,1)} °C`,`${f(T,2)} K`)}${FP.ro('','Давление',`${f(P/100,1)} гПа`,`${f(P/133.322,1)} мм рт. ст.`)}${FP.ro('','Плотность',`${f(R,4)} кг/м³`,`ρ/ρ₀ = ${f(R/I.RHO0,3)}`)}${FP.ro('','Скорость звука',`${f(a,1)} м/с`,`${f(a*3.6)} км/ч`)}${FP.ro('','Барическая ступень',`${f(I.R*T/(I.G*P)*100,1)} м/гПа`,'на этой высоте')}</div>
+    dBody.innerHTML=`<div class="ro-grid fp-calc">${FP.ro('hl','Высота',`${f(H)} м`,`${f(H/I.FT)} ft, ${FP.fl(H)}`)}${FP.ro('','Температура',`${FP.sg(T-273.15,1)} °C`,`${f(T,2)} K`)}${FP.ro('','Давление',`${f(P/100,1)} гПа`,`${f(P/133.322,1)} мм рт. ст.`)}${FP.ro('','Плотность',`${f(R,4)} кг/м³`,`${FP.fr('ρ','ρ₀')} = ${f(R/I.RHO0,3)}`)}${FP.ro('','Скорость звука',`${f(a,1)} м/с`,`${f(a*3.6)} км/ч`)}${FP.ro('','Барическая ступень',`${f(I.R*T/(I.G*P)*100,1)} м/гПа`,'на этой высоте')}</div>
       <p class="fp-hint">Формулы: \\(T = T_0 - \\beta H\\) до 11 км, выше – изотермия 216,65 K; \\(p = p_0\\left(1 - \\dfrac{\\beta H}{T_0}\\right)^{5{,}256}\\); \\(\\rho = \\dfrac{p}{RT}\\); \\(a = \\sqrt{kRT}\\). Подробнее – раздел <a href="t1.html#s14" data-go="t1.html#s14">1.4 Стандартная атмосфера</a>.</p>`;
     FP.typeset(dBody);dBody.querySelector('[data-go]').onclick=e=>{e.preventDefault();closeTools();FP.go('t1.html#s14',{tab:'theory',back:1})}};
   const fromH=()=>{p.value='';const v=parseFloat(String(h.value).replace(',','.'));draw(unit==='ft'?v*I.FT:v)};
@@ -699,14 +705,102 @@ function tCalc(){dBody.onclick=null;const {ISA:I,f}=FP;
   fromH()}
 
 /* ---------- настройки ---------- */
-FP.settings=()=>{const gl=FP.store.get('fp-meteo-glass')!=='0',tm=FP.store.get('fp-meteo-terms')!=='0';
+FP.settings=()=>{const gl=FP.glassOn?FP.glassOn():FP.store.get('fp-meteo-glass')!=='0',tm=FP.store.get('fp-meteo-terms')!=='0';
   const sw=(k,on,t,s)=>`<div class="fp-set"><div><b>${t}</b><small>${s}</small></div><div class="seg" data-k="${k}"><button type="button" data-v="1" aria-pressed="${on}">Вкл</button><button type="button" data-v="0" aria-pressed="${!on}">Выкл</button></div></div>`;
   const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
   m.el.querySelectorAll('.seg').forEach(g=>{FP.slide(g);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const k=g.dataset.k,on=b.dataset.v==='1';
     if(k==='glass'){if(on&&FP.glassWarn&&FP.glassWarn()&&!b.dataset.sure){b.dataset.sure=1;g.insertAdjacentHTML('afterend','<p class="fp-sure">Сейчас компьютер работает от батареи или это телефон – стекло расходует больше энергии. А Вы уверены? Нажмите «Вкл» ещё раз.</p>');g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));return}
-      FP.store.set('fp-meteo-glass',on?'1':'0');FP.store.set('fp-meteo-glass-user','1');document.dispatchEvent(new Event('fp-glass'))}
+      if(on&&FP.glassWarn&&FP.glassWarn())try{sessionStorage.setItem('fp-meteo-glass-sure','1')}catch(e){}FP.store.set('fp-meteo-glass',on?'1':'0');FP.store.set('fp-meteo-glass-user','1');document.dispatchEvent(new Event('fp-glass'))}
     if(k==='terms'){FP.store.set('fp-meteo-terms',on?'1':'0');root.classList.toggle('no-terms',!on)}})})};
 if(FP.store.get('fp-meteo-terms')==='0')root.classList.add('no-terms');
+
+/* ---------- жидкое стекло: только бегунки переключателей (вкладки, оформление, режимы) ----------
+   Chromium: преломление подписей под бегунком (SVG-фильтр: карта смещения, три прохода R/G/B – радужный край).
+   Другие браузеры: блики, кромка и плёнка без преломления. Телефон и работа от батареи – выключено,
+   включить можно в настройках после вопроса «А Вы уверены?». Ключ fp-meteo-glass. */
+(()=>{
+const ua=navigator.userAgentData,CHR=!!(ua&&ua.brands&&ua.brands.some(b=>/Chromium|Google Chrome|YaBrowser|Yandex|Microsoft Edge|Opera/.test(b.brand)));
+const mq=q=>{try{return matchMedia(q).matches}catch(e){return false}};
+const phone=()=>mq('(max-width: 760px)')||mq('(pointer: coarse)');
+const sure=()=>{try{return sessionStorage.getItem('fp-meteo-glass-sure')==='1'}catch(e){return false}};
+let battery=false,on=false,moving=false,slow=false;
+FP.glassWarn=()=>phone()||battery;
+FP.glassOn=()=>on;
+const want=()=>{const v=FP.store.get('fp-meteo-glass');if(v==='0')return false;
+  if(FP.glassWarn())return sure();
+  if(v!=='1'&&mq('(prefers-reduced-transparency: reduce)'))return false;return true};
+const DPR=Math.min(2,window.devicePixelRatio||1),NS='http://www.w3.org/2000/svg';let defs=null;
+const ensureDefs=()=>{if(defs&&defs.isConnected)return defs;const s=document.createElementNS(NS,'svg');s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');
+  s.style.cssText='position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';defs=document.createElementNS(NS,'defs');s.appendChild(defs);document.body.appendChild(s);return defs};
+const gs=(x,m,s)=>{const d=(x-m)/s;return Math.exp(-d*d)};
+const SPEC=[];for(let i=0;i<7;i++){const l=400+i*50;SPEC.push([l,gs(l,610,45)+.3*gs(l,440,25),gs(l,545,45),gs(l,455,35)])}
+const SW=SPEC.reduce((a,s)=>[a[0]+s[1],a[1]+s[2],a[2]+s[3]],[0,0,0]);
+const cache={};
+/* карта смещения (фаска тянет подписи к кромке, центр чуть увеличен) и слой бликов с плёнкой */
+function maps(w,h,r){const key=w+'|'+h+'|'+r;if(cache[key])return cache[key];
+  const B=Math.min(Math.min(w,h)*.5,22),hx=w/2,hy=h/2,m0=h<60?.22:.06;
+  const sdf=(px,py)=>{const ax=Math.abs(px),ay=Math.abs(py),qx=ax-hx+r,qy=ay-hy+r;let sd,nx,ny;
+    if(qx>0&&qy>0){const ln=Math.hypot(qx,qy)||1;sd=ln-r;nx=qx/ln;ny=qy/ln}else if(qx>qy){sd=qx-r;nx=1;ny=0}else{sd=qy-r;nx=0;ny=1}
+    return [sd,px<0?-nx:nx,py<0?-ny:ny]};
+  const cd=document.createElement('canvas');cd.width=w;cd.height=h;const xd=cd.getContext('2d'),D=xd.createImageData(w,h),dd=D.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const px=x+.5-hx,py=y+.5-hy,o=(y*w+x)*4,s=sdf(px,py),dIn=-s[0];
+    if(dIn<=0){dd[o]=dd[o+1]=128;dd[o+3]=255;continue}
+    const t=Math.min(1,dIn/B),u=1-t,m=Math.min(1,.42*u/Math.sqrt(Math.max(.002,1-u*u)))*(1-t*t);
+    const dx=-s[1]*m-m0*px/Math.max(hx,1),dy=-s[2]*m-m0*py/Math.max(hy,1);
+    dd[o]=Math.max(0,Math.min(255,Math.round(128+127*dx)));dd[o+1]=Math.max(0,Math.min(255,Math.round(128+127*dy)));dd[o+3]=255}
+  xd.putImageData(D,0,0);
+  const OW=Math.round(w*DPR),OH=Math.round(h*DPR),co=document.createElement('canvas');co.width=OW;co.height=OH;
+  const xo=co.getContext('2d'),Do=xo.createImageData(OW,OH),od=Do.data,Lx=-.6,Ly=-.8;
+  for(let y=0;y<OH;y++)for(let x=0;x<OW;x++){const qx=(x+.5)/DPR-hx,qy=(y+.5)/DPR-hy,s=sdf(qx,qy),d=-s[0],oo=(y*OW+x)*4;if(d<=-.5)continue;
+    const cov=Math.min(1,d+.5),t=Math.min(1,Math.max(0,d)/B),u=1-t,lit=s[1]*Lx+s[2]*Ly,F=Math.pow(u,5)*.28;
+    const sp=Math.pow(Math.max(0,lit),2)*Math.pow(u,6)*.9+Math.pow(Math.max(0,-lit),3)*Math.pow(u,8)*.35;
+    const line=Math.max(0,1-Math.abs(d-.6)/.9)*(.48+.4*Math.max(0,lit));
+    const film=420+170*Math.sin(qx*.021+Math.sin(qy*.013)*2.2)+120*Math.sin(qy*.017-qx*.009+Math.sin(qx*.011)*1.7)+60*Math.sin((qx+qy)*.043),cosT=.3+.7*t;
+    let ir=0,ig=0,ib=0;for(let j=0;j<7;j++){const S=SPEC[j],v=.5+.5*Math.cos(4*Math.PI*1.33*film*cosT/S[0]);ir+=S[1]*v;ig+=S[2]*v;ib+=S[3]*v}
+    const fa=.06+.3*Math.pow(u,3),a=Math.min(1,(F+sp+line+fa)*cov);if(a<.004)continue;const n=F+sp+line+fa;
+    od[oo]=Math.min(255,255*(F+sp+line+fa*ir/SW[0])/n);od[oo+1]=Math.min(255,255*(F+sp+line+fa*ig/SW[1])/n);od[oo+2]=Math.min(255,255*(F+sp+line+fa*ib/SW[2])/n);od[oo+3]=Math.round(255*a)}
+  xo.putImageData(Do,0,0);
+  return (cache[key]={disp:cd.toDataURL('image/png'),ov:co.toDataURL('image/png')})}
+let uid=0;const items=new Set();
+const CM=['1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0','0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0','0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0'];
+function filterFor(it){if(it.f&&it.f.isConnected)return it.f;
+  const f=document.createElementNS(NS,'filter');f.id='fpLens'+(++uid);['x','y'].forEach(a=>f.setAttribute(a,'0'));
+  f.setAttribute('filterUnits','userSpaceOnUse');f.setAttribute('primitiveUnits','userSpaceOnUse');f.setAttribute('color-interpolation-filters','sRGB');
+  f.innerHTML='<feImage x="0" y="0" preserveAspectRatio="none" result="dm"/><feFlood flood-color="#0B0B0C" result="fl"/><feComposite in="SourceGraphic" in2="fl" operator="over" result="src"/>'+
+    [0,1,2].map(n=>`<feDisplacementMap in="src" in2="dm" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" type="matrix" values="${CM[n]}" result="c${n}"/>`).join('')+
+    '<feBlend in="c0" in2="c1" mode="screen" result="c01"/><feBlend in="c01" in2="c2" mode="screen"/>';
+  ensureDefs().appendChild(f);return (it.f=f)}
+const setBF=(el,v)=>{el.style.backdropFilter=v;el.style.webkitBackdropFilter=v};
+function update(it){const el=it.el;if(!el.isConnected){items.delete(it);if(it.f)it.f.remove();return}
+  if(!on){setBF(el,'');el.style.removeProperty('--lg-ov');return}
+  const w=el.offsetWidth,h=el.offsetHeight;if(w<8||h<8)return;
+  const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2);
+  const wb=Math.max(6,Math.round(w/6)*6),hb=Math.max(2,Math.round(h/2)*2),rb=Math.round(Math.min(r,wb/2,hb/2)),ck=wb+'|'+hb+'|'+rb;
+  let m;if(it.m&&!cache[ck]&&!it.force){m=it.m;clearTimeout(it.rt);it.rt=setTimeout(()=>{it.force=1;update(it);it.force=0},180)}else m=maps(wb,hb,rb);
+  it.m=m;el.style.setProperty('--lg-ov',`url(${m.ov})`);
+  if(!CHR||slow){setBF(el,'none');return}
+  const f=filterFor(it),S=Math.min(h*.34,16);f.setAttribute('width',w);f.setAttribute('height',h);
+  f.children[1].setAttribute('flood-color',root.dataset.theme==='light'?'#F3F4EF':'#0B0B0C');
+  const im=f.firstChild;if(im.getAttribute('href')!==m.disp)im.setAttribute('href',m.disp);im.setAttribute('width',w);im.setAttribute('height',h);
+  f.querySelectorAll('feDisplacementMap').forEach((d,n)=>d.setAttribute('scale',(S*[.78,1,1.22][n]).toFixed(1)));
+  setBF(el,moving?'none':`url(#${f.id})`)}
+const ro='ResizeObserver' in window?new ResizeObserver(es=>es.forEach(e=>e.target.__lg&&update(e.target.__lg))):null;
+FP.lens=el=>{if(!el||el.__lg)return;const it={el};el.__lg=it;items.add(it);if(ro)ro.observe(el);update(it)};
+const apply=()=>{on=want();root.dataset.glass=on?'on':'off';slow=false;items.forEach(update);if(on)setTimeout(watch,800)};
+/* во время прокрутки преломление снимается, через 160 мс возвращается */
+let mvT=0;addEventListener('scroll',()=>{if(!on)return;if(!moving){moving=true;items.forEach(it=>setBF(it.el,'none'))}
+  clearTimeout(mvT);mvT=setTimeout(()=>{moving=false;items.forEach(update)},160)},{capture:true,passive:true});
+/* страховка: если кадров меньше 24 в секунду, преломление выключается, блики остаются */
+let wid=0;function watch(){if(!CHR||!on||slow)return;const id=++wid,until=performance.now()+10000;let n=0,t0=0,bad=0;
+  const f=t=>{if(id!==wid||slow||!on)return;if(!t0)t0=t;n++;
+    if(t-t0>=2000){bad=n*1000/(t-t0)<24?bad+1:0;n=0;t0=t;if(bad>=2){slow=true;items.forEach(update);return}}
+    if(t<until&&!document.hidden)requestAnimationFrame(f)};requestAnimationFrame(f)}
+document.addEventListener('fp-glass',apply);
+addEventListener('storage',e=>{if(e.key==='fp-meteo-glass')apply()});
+new MutationObserver(()=>items.forEach(update)).observe(root,{attributes:true,attributeFilter:['data-theme']});
+if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{const was=battery;battery=!b.charging;if(was!==battery)apply()};u();b.addEventListener('chargingchange',u)}).catch(()=>{});
+apply();
+})();
 
 })();

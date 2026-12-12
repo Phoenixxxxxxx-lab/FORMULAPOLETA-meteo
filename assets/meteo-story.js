@@ -102,9 +102,9 @@ const L2W=(u,v)=>[NB.x+u*NBc-v*NBs,NB.y+u*NBs+v*NBc];
 const LIVE=[
   {u:40,v:-250,t:'Стандартная атмосфера:',w:330},
   {u:40,v:-184,t:'T = T₀ − 0,0065 · H',w:300},
-  {u:40,v:-118,t:'p = p₀ (1 − 0,0065 · H / T₀)',w:420,sup:'5,256'},
+  {u:40,v:-118,t:'p = p₀ (1 − ',fr:['0,0065 · H','T₀'],post:')',w:420,sup:'5,256'},
   {u:40,v:-52,t:'у земли 1 гПа ≈ 8,3 м высоты',w:410},
-  {u:40,v:14,t:'мороз → высотомер завышает!',w:400,mark:1}];
+  {u:40,v:14,t:'мороз – высотомер завышает!',w:400,mark:1}];
 const HEADC=L2W(250,-125);
 const dust=Array.from({length:70},()=>({u:rnd(),v:rnd(),s:.5+rnd()*1.4,ph:rnd()*6.3,sp:.2+rnd()*.6}));
 function deskLayer(){const Q=2,c=document.createElement('canvas');c.width=W*Q;c.height=H*Q;const x=c.getContext('2d');x.scale(Q,Q);
@@ -162,11 +162,14 @@ function drawDesk(x,t,S,layer){
   const n=LIVE.length,w=cl(S.write)*n;let tip=null;
   x.save();x.translate(NB.x,NB.y);x.rotate(NB.a);x.fillStyle='#15171c';x.textBaseline='alphabetic';
   LIVE.forEach((L,i)=>{const p=cl(w-i);if(p<=0)return;
-    x.font=`${L.mark?600:500} 19px "Unbounded",sans-serif`;const tw=x.measureText(L.t).width;let sw=0;
+    x.font=`${L.mark?600:500} 19px "Unbounded",sans-serif`;let tw=x.measureText(L.t).width,sw=0,fx=0,fw=0;
+    if(L.fr){fx=tw+4;x.font='500 15px "Unbounded",sans-serif';fw=Math.max(...L.fr.map(q=>x.measureText(q).width))+6;x.font='500 19px "Unbounded",sans-serif';tw=fx+fw+4+x.measureText(L.post).width}
     if(L.sup){x.font='500 12px "Unbounded",sans-serif';sw=x.measureText(L.sup).width+4;x.font='500 19px "Unbounded",sans-serif'}
     L.w=tw+sw;
-    x.save();x.beginPath();x.rect(L.u-6,L.v-30,L.w*p+8,44);x.clip();x.fillText(L.t,L.u,L.v);
-    if(L.sup){x.font='500 12px "Unbounded",sans-serif';x.fillText(L.sup,L.u+tw+3,L.v-12)}
+    x.save();x.beginPath();x.rect(L.u-6,L.v-(L.fr?38:30),L.w*p+8,L.fr?62:44);x.clip();x.fillText(L.t,L.u,L.v);
+    if(L.fr){x.font='500 15px "Unbounded",sans-serif';x.textAlign='center';const cx=L.u+fx+fw/2;x.fillText(L.fr[0],cx,L.v-14);x.fillText(L.fr[1],cx,L.v+16);x.textAlign='left';
+      x.strokeStyle='#15171c';x.lineWidth=1.4;x.beginPath();x.moveTo(L.u+fx,L.v-7);x.lineTo(L.u+fx+fw,L.v-7);x.stroke();x.font='500 19px "Unbounded",sans-serif';x.fillText(L.post,L.u+fx+fw+4,L.v)}
+    if(L.sup){x.font='500 12px "Unbounded",sans-serif';x.fillText(L.sup,L.u+tw+3,L.v-(L.fr?18:12))}
     if(L.mark){x.strokeStyle='#15171c';x.lineWidth=1.6;x.beginPath();x.moveTo(L.u,L.v+9);x.lineTo(L.u+L.w*p-10,L.v+8);x.stroke()}
     x.restore();
     if(p>0&&p<1)tip=[L.u+L.w*p,L.v-6+Math.sin(t*38)*1.5]});
