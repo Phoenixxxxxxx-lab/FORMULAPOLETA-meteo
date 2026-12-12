@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.5';FP.VDATE='12.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.6';FP.VDATE='13.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -15,6 +15,18 @@ FP.store = {
   json(k,def){ try { return JSON.parse(localStorage.getItem(k)) || def; } catch(e){ return def; } },
   put(k,o){ try { localStorage.setItem(k, JSON.stringify(o)); } catch(e){} }
 };
+/* ---------- вид боковой панели (светлая тема) и узор фона ---------- */
+FP.SIDE_LOOKS=[['graphite','Графит'],['lime','Лайм'],['fog','Туман'],['light','Светлая']];
+FP.BGS=[['planes','Самолёты'],['clouds','Облака'],['isobars','Изобары'],['diagram','Диаграмма'],['none','Без узора']];
+FP.looks=()=>{const sl=FP.store.get('fp-meteo-side'),bg=FP.store.get('fp-meteo-bg');
+  root.dataset.sideLook=FP.SIDE_LOOKS.some(x=>x[0]===sl)?sl:'graphite';root.dataset.bg=FP.BGS.some(x=>x[0]===bg)?bg:'planes'};
+FP.looks();
+/* масштаб поля раздела под большой экран, как в АиДП: z = min(ширина/1700, высота/950), не больше 1,45 */
+FP.fit=()=>{let z=Math.min(innerWidth/1700,innerHeight/950);z=z<1.03?1:Math.min(z,1.45);FP.mz=Math.round(z*100)/100;root.style.setProperty('--mz',String(FP.mz))};
+FP.mz=1;FP.fit();addEventListener('resize',FP.fit);
+/* холсты моделей в увеличенном поле рисуются в полном разрешении */
+try{const d=Object.getOwnPropertyDescriptor(Window.prototype,'devicePixelRatio')||Object.getOwnPropertyDescriptor(window,'devicePixelRatio');
+  if(d&&d.get)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get(){const r=d.get.call(window)||1;return root.classList.contains('fp-topic')&&!root.classList.contains('pane-fs')&&!root.classList.contains('no-pat')&&!root.classList.contains('lecture')?r*FP.mz:r}})}catch(e){}
 /* ---------- экономия кадров: без действий 2,5 с и на телефоне – до 30 к/с, окно не в фокусе – около 12, вкладка скрыта – стоп ---------- */
 {let act=performance.now(),cap=60;const PH=matchMedia('(max-width: 760px), (pointer: coarse)');
  const poke=()=>{act=performance.now()};['pointermove','pointerdown','keydown','wheel','touchstart','scroll'].forEach(e=>addEventListener(e,poke,{passive:true,capture:true}));
@@ -92,28 +104,46 @@ FP.TOPICS=[
 /* боковая панель со всеми темами, как в тренажёре по аэродинамике.
    cur – номер открытой темы (0 – главная). На странице темы её подразделы заполняет FP.topic в #snav */
 FP.side = (cur)=>{
-  const openSet=new Set(FP.store.json('fp-meteo-side',cur?[cur]:[]));if(cur)openSet.add(cur);
-  const item=tp=>{
-    const on=tp.n===cur, ready=!!tp.href, op=openSet.has(tp.n);
-    const list=on?'<ul class="snav" id="snav"></ul>':ready?`<ul class="snav sub">${tp.secs.map(x=>`<li><a href="${tp.href}#${x[2]}" data-intro${x[3]?' class="is-soon"':''}><span class="num">${x[0]}</span><span>${x[1]}</span>${x[3]?'<span class="soon-b">скоро</span>':`<span class="dot${FP.secDone(x[2])?' ok':''}"></span>`}</a></li>`).join('')}</ul>`
-                    :`<ul class="snav plan">${tp.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('')}</ul><a class="soon-tag" href="${tp.page}">План раздела ${FP.AR}</a>`;
-    return `<div class="tp ${on?'cur':''} ${ready?'':'off'} ${op?'open':''}" data-n="${tp.n}"><button class="tp-h" type="button" aria-expanded="${op}"><span class="tn">${tp.n}</span><span class="tt" title="${tp.t}">${tp.short||tp.t}</span>${ready?'':'<span class="soon-b">скоро</span>'}<i class="car" aria-hidden="true"></i></button><div class="tp-b"><div>${list}</div></div></div>`;
-  };
+  /* плоский список, как в АиДП: над группой – неактивная подпись темы, подразделы видны все сразу */
+  const lnk=(href,x,curId)=>`<li><a href="${href}" data-intro${x[3]?' class="is-soon"':''}${curId?' aria-current="page"':''}><span class="num">${x[0]}</span><span>${x[1]}</span>${x[3]?'<span class="soon-b">скоро</span>':`<span class="dot${FP.secDone(x[2])?' ok':''}"></span>`}</a></li>`;
+  const grp=tp=>{const on=tp.n===cur;
+    if(!tp.href)return `<div class="grp off"><a class="grp-soon" href="${tp.page}"${on?' aria-current="page"':''}><span class="num">${tp.n}</span><span>${tp.short||tp.t}</span><span class="soon-b">скоро</span></a></div>`;
+    return `<div class="grp${on?' cur':''}"><div class="grp-h">Раздел ${tp.n}. ${tp.short||tp.t}</div>${on?'<ul class="snav" id="snav"></ul>':`<ul class="snav">${tp.secs.map(x=>lnk(`${tp.href}#${x[2]}`,x)).join('')}</ul>`}</div>`};
   return `<aside class="side glass" id="fpSide" aria-label="Темы дисциплины">
   <div class="side-head"><a class="sbrand" href="index.html">${FP.logo()}<b>Формула<br>полёта</b></a><p class="sbrand-sub">Компьютерная тренировка по авиационной метеорологии</p>
-    <a class="side-home" href="index.html"><span class="tn">${FP.AL}</span><span>Главная метеорологии</span></a></div>
-  <div class="side-body">
+    <a class="side-home" href="index.html"><span class="tn">${FP.AL}</span><span>Главная метеорологии</span></a>
     <button class="side-intro" type="button" onclick="FP.intro()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><b>Предисловие</b><small>видео о дисциплине, 3,5 мин</small></span></button>
-    <ul class="side-tools" aria-label="Инструменты">${[['search','Поиск','K'],['gloss','Глоссарий'],['prog','Мой прогресс'],['calc','Калькулятор МСА']].map(x=>`<li><button type="button" onclick="FP.tools('${x[0]}')">${FP.ti(x[0])}<span>${x[1]}</span>${x[2]?`<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`:''}</button></li>`).join('')}</ul>
-    ${FP.TOPICS.map(g=>`<div class="sem"><div class="sem-h">${g.sem}</div>${g.items.map(item).join('')}</div>`).join('')}
+    <ul class="side-tools" aria-label="Инструменты">${[['search','Поиск','K'],['gloss','Глоссарий'],['prog','Мой прогресс'],['calc','Калькулятор МСА']].map(x=>`<li><button type="button" onclick="FP.tools('${x[0]}')">${FP.ti(x[0])}<span>${x[1]}</span>${x[2]?`<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`:''}</button></li>`).join('')}</ul></div>
+  <div class="side-body" id="sideBody">
+    ${FP.TOPICS.map(g=>`<div class="sem"><div class="sem-h">${g.sem}</div>${g.items.map(grp).join('')}</div>`).join('')}
     <p class="side-foot">© 2026 М.&nbsp;Д.&nbsp;Назаркин</p>
   </div></aside>`;
 };
+
 /* раскрытие разделов в боковой панели: плавно, без перехода на другую страницу */
-FP.sideInit=()=>{const sd=FP.$('#fpSide');if(!sd)return;
-  sd.addEventListener('click',e=>{const h=e.target.closest('.tp-h');if(!h)return;const tp=h.parentNode,on=!tp.classList.contains('open');
-    tp.classList.toggle('open',on);h.setAttribute('aria-expanded',on);
-    FP.store.put('fp-meteo-side',[...sd.querySelectorAll('.tp.open')].map(x=>+x.dataset.n))})};
+FP.sideInit=()=>{const sd=FP.$('#sideBody');if(!sd)return;
+  /* капля-линза на выбранном пункте: переезжает к новому пункту, её можно тянуть мышью */
+  const ind=document.createElement('i');ind.className='nav-ind';ind.setAttribute('aria-hidden','true');sd.prepend(ind);if(FP.lens)FP.lens(ind);
+  const links=()=>[...sd.querySelectorAll('.snav a,.grp-soon')];
+  const pos=a=>{const r=a.getBoundingClientRect(),b=sd.getBoundingClientRect(),z=r.width/(a.offsetWidth||1)||1;return {x:(r.left-b.left)/z+sd.scrollLeft,y:(r.top-b.top)/z+sd.scrollTop,w:a.offsetWidth,h:a.offsetHeight}};
+  const place=(a,instant)=>{if(!a){ind.style.opacity=0;return}ind.style.opacity='';if(instant)ind.style.transition='none';const p=pos(a);
+    ind.style.width=p.w+'px';ind.style.height=p.h+'px';ind.style.transform=`translate(${p.x}px,${p.y}px)`;if(instant){void ind.offsetWidth;ind.style.transition=''}};
+  let first=true;const sync=()=>{const a=sd.querySelector('.snav a[aria-current="page"],.grp-soon[aria-current="page"]');place(a,first);
+    if(a&&first){const p=pos(a);if(p.y<sd.scrollTop||p.y+p.h>sd.scrollTop+sd.clientHeight)sd.scrollTop=p.y-sd.clientHeight/3}first=false};
+  FP.sideSync=sync;
+  new MutationObserver(()=>requestAnimationFrame(sync)).observe(sd,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-current']});
+  new ResizeObserver(()=>sync()).observe(sd);(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{first=true;sync()});
+  let drag=null,skip=0;
+  sd.addEventListener('pointerdown',e=>{const a=e.target.closest('.snav a,.grp-soon');if(!a||e.button||e.pointerType!=='mouse'||!a.hasAttribute('aria-current'))return;drag={y:e.clientY,a,moved:0,id:e.pointerId}});
+  sd.addEventListener('pointermove',e=>{if(!drag)return;const dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dy)<6)return;
+    if(!drag.moved){drag.moved=1;sd.setPointerCapture(drag.id);sd.classList.add('drag')}
+    const p0=pos(drag.a),y=p0.y+dy;ind.style.transform=`translate(${p0.x}px,${y}px)`;
+    let best=null,bd=1e9;links().forEach(l=>{const p=pos(l),d=Math.abs(p.y+p.h/2-(y+p0.h/2));if(d<bd){bd=d;best=l}});drag.near=best;
+    if(best){const p=pos(best);ind.style.width=p.w+'px';ind.style.height=p.h+'px'}});
+  const end=()=>{if(!drag)return;const d=drag;drag=null;sd.classList.remove('drag');if(d.moved){if(d.near&&d.near!==d.a)d.near.click();else sync();skip=1;setTimeout(()=>skip=0,0)}};
+  sd.addEventListener('pointerup',end);sd.addEventListener('pointercancel',end);
+  sd.addEventListener('dragstart',e=>e.preventDefault());
+  sd.addEventListener('click',e=>{if(skip){e.preventDefault();e.stopPropagation()}},true)};
 
 /* ---------- плавные переключатели с бегунком ----------
    Бегунок плавно переезжает к выбранному варианту; его можно перетащить пальцем или мышью. */
@@ -348,9 +378,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['doc','Правовая информация пунктами','каждый пункт раскрывается отдельно, есть кнопка «Раскрыть всё».'],
-  ['tag','Что хранится в браузере','при первом входе – короткая плашка: файлы cookie не используются, настройки и прогресс хранятся только на Вашем устройстве.'],
-  ['star','Мелкие исправления','крестики окон и стрелки нарисованы значками, пункт о персональных данных дополнен.']];
+  ['nav','Меню списком','все подразделы всех тем видны сразу, над каждой группой – название темы. Выбранный пункт отмечен стеклянной каплей, её можно перетащить к другому пункту.'],
+  ['star','Вид боковой панели','в светлой теме панель по умолчанию тёмная («Графит»); в настройках можно выбрать «Лайм», «Туман» или «Светлую».'],
+  ['plan','Узор фона','еле заметные самолёты под материалом; в настройках – облака, изобары, сетка аэрологической диаграммы или без узора.'],
+  ['text','Удобная ширина','поле раздела не расползается на широком мониторе, а пропорционально крупнеет; строки теории стали короче.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -428,7 +459,7 @@ FP.allSecs=()=>FP.TOPICS.flatMap(g=>g.items).flatMap(t=>t.href?t.secs.map(x=>({n
 
 /* ---------- страница темы ----------
    cfg = {topic:'t1', n:1, title, sections:[{id,n,title,rpd,f,tabs:{theory,model,flight,quiz},mount:{theory(el),model(el),flight(el)},quiz:[...]}]} */
-FP.topic = cfg=>{
+FP.topic = cfg=>{root.classList.add("fp-topic");
   const stKey='fp-meteo-state', state=FP.store.json(stKey,{}), visKey='fp-meteo-visited', visited=new Set(FP.store.json(visKey,[]));
   const app=document.createElement('div');app.className='app';
   app.innerHTML=FP.side(cfg.n)+`
@@ -477,11 +508,12 @@ FP.topic = cfg=>{
     return v;
   }
   function nav(cid){
+    if(!FP.$('#snav'))return;
     if(cfg.plan){FP.$('#snav').innerHTML=cfg.plan.map(x=>`<li><span class="pl-i">${x}</span></li>`).join('');FP.$('#snav').classList.add('plan');return}
     FP.$('#snav').innerHTML=secs.map(s=>`<li><a href="#${s.id}" ${s.id===cid?'aria-current="page"':''}${s.stub?' class="is-soon"':''}><span class="num">${s.n}</span><span>${s.short||s.title}</span>${s.stub?'<span class="soon-b">скоро</span>':`<span class="dot ${FP.secDone(s.id)?'ok':visited.has(s.id)?'done':''}" ${FP.secDone(s.id)?'title="Раздел пройден полностью"':''}></span>`}</a></li>`).join('');
   }
   function show(id,o={}){
-    const sec=secs.find(s=>s.id===id)||secs[0];cur=sec;FP.cur=sec;
+    const sec=secs.find(s=>s.id===id)||secs[0];cur=sec;FP.cur=sec;root.classList.toggle('no-pat',!!sec.story);
     visited.add(sec.id);FP.store.put(visKey,[...visited]);
     FP.store.put('fp-meteo-last',{href:location.pathname.split('/').pop()+'#'+sec.id,n:sec.n,title:sec.short||sec.title});
     Object.values(views).forEach(x=>x.hidden=true);
@@ -736,12 +768,15 @@ function tCalc(){dBody.onclick=null;const {ISA:I,f}=FP;
 /* ---------- настройки ---------- */
 FP.settings=()=>{const gl=FP.glassOn?FP.glassOn():FP.store.get('fp-meteo-glass')!=='0',tm=FP.store.get('fp-meteo-terms')!=='0';
   const sw=(k,on,t,s)=>`<div class="fp-set"><div><b>${t}</b><small>${s}</small></div><div class="seg" data-k="${k}"><button type="button" data-v="1" aria-pressed="${on}">Вкл</button><button type="button" data-v="0" aria-pressed="${!on}">Выкл</button></div></div>`;
-  const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
+  const ch=(k,cur,t,sub,opts)=>`<div class="fp-set wide"><div><b>${t}</b><small>${sub}</small></div><div class="seg" data-k="${k}">${opts.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('')}</div></div>`;
+  const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+ch('side',root.dataset.sideLook,'Боковая панель','вид панели в светлой теме.',FP.SIDE_LOOKS)+ch('bg',root.dataset.bg,'Фон страницы','еле заметный неподвижный узор под материалом разделов.',FP.BGS)+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
   m.el.querySelectorAll('.seg').forEach(g=>{FP.slide(g);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const k=g.dataset.k,on=b.dataset.v==='1';
     if(k==='glass'){if(on&&FP.glassWarn&&FP.glassWarn()&&!b.dataset.sure){b.dataset.sure=1;g.insertAdjacentHTML('afterend','<p class="fp-sure">Сейчас компьютер работает от батареи или это телефон – стекло расходует больше энергии. А Вы уверены? Нажмите «Вкл» ещё раз.</p>');g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));return}
       if(on&&FP.glassWarn&&FP.glassWarn())try{sessionStorage.setItem('fp-meteo-glass-sure','1')}catch(e){}FP.store.set('fp-meteo-glass',on?'1':'0');FP.store.set('fp-meteo-glass-user','1');document.dispatchEvent(new Event('fp-glass'))}
-    if(k==='terms'){FP.store.set('fp-meteo-terms',on?'1':'0');root.classList.toggle('no-terms',!on)}})})};
+    if(k==='terms'){FP.store.set('fp-meteo-terms',on?'1':'0');root.classList.toggle('no-terms',!on)}
+    if(k==='side'){FP.store.set('fp-meteo-side',b.dataset.v);FP.looks()}
+    if(k==='bg'){FP.store.set('fp-meteo-bg',b.dataset.v);FP.looks()}})})};
 if(FP.store.get('fp-meteo-terms')==='0')root.classList.add('no-terms');
 
 /* ---------- жидкое стекло: только бегунки переключателей (вкладки, оформление, режимы) ----------

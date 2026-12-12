@@ -847,3 +847,61 @@ body{overflow-x:clip}
 html.lecture .fp-cookie{display:none}
 @media (max-width:760px){.fp-cookie{left:12px;right:12px;width:auto;bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
 .fp-back .x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;display:block}
+
+/* ===== 3.6: боковое меню – плоский список с каплей ===== */
+.side-head{padding:20px 18px 10px}
+.side-head .side-intro{margin-top:10px}
+.side-head .side-tools{margin:10px -8px 0;padding-top:8px}
+.side-body{position:relative;gap:4px;padding:6px 12px 20px;overscroll-behavior:contain}
+.sem-h{margin-top:6px}
+.grp{margin:2px 0 6px}
+.grp-h{font-size:.66rem;font-weight:500;letter-spacing:.02em;line-height:1.35;color:var(--ink-2);padding:10px 10px 4px;cursor:default;user-select:none}
+.grp .snav{margin:0}
+.side-body .snav a{position:relative;z-index:1;font-size:.8rem;padding:7px 10px;color:var(--ink)}
+.side-body .snav a:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.side-body .snav a[aria-current="page"],.side-body .snav a[aria-current="page"]:hover{background:none!important;box-shadow:none!important}
+.side-body .snav a[aria-current="page"]::before{content:none}
+.grp-soon{position:relative;z-index:1;display:grid;grid-template-columns:34px 1fr auto;gap:6px;align-items:start;padding:8px 10px;border-radius:12px;color:var(--ink-2);text-decoration:none;font-size:.8rem;line-height:1.3}
+.grp-soon .num{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-2);padding-top:1px}
+.grp-soon:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.grp-soon[aria-current="page"]{color:var(--ink)}
+.nav-ind{position:absolute;left:0;top:0;z-index:0;border-radius:12px;pointer-events:none;
+  background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .6s cubic-bezier(.32,.72,0,1),width .6s cubic-bezier(.32,.72,0,1),height .6s cubic-bezier(.32,.72,0,1),scale .3s cubic-bezier(.32,.72,0,1),opacity .3s}
+html[data-glass="on"] .nav-ind{z-index:2;background:var(--lg-ov,none) 0 0/100% 100% no-repeat rgba(255,255,255,.02);
+  box-shadow:0 12px 28px -12px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.2)}
+.side-body.drag{cursor:grabbing;user-select:none}
+.side-body.drag .nav-ind{transition:width .25s ease,height .25s ease,scale .3s;scale:1.06}
+
+/* ===== 3.6: варианты боковой панели в светлой теме (ключ fp-meteo-side) ===== */
+:root[data-theme="light"]:not([data-side-look="light"]) .app>.side.glass{--ink:#FFFFFF;--ink-2:#A9ACB3;--line:rgba(255,255,255,.1);--glass-2:rgba(255,255,255,.08);--lime-ink:#C6F432;--bg:#0B0B0C;
+  background:linear-gradient(180deg,#0B0B0C,#17181A);color:#fff;box-shadow:10px 0 44px -14px rgba(20,30,10,.35)}
+:root[data-theme="light"][data-side-look="lime"] .app>.side.glass{--ink:#0B0B0C;--ink-2:#3A4512;--line:rgba(11,11,12,.12);--glass-2:rgba(255,255,255,.32);--lime-ink:#2E3A00;--bg:#EAF9B8;
+  background:linear-gradient(180deg,#EAF9B8,#C6F432);color:#0B0B0C}
+:root[data-theme="light"][data-side-look="fog"] .app>.side.glass{--ink:#0B0B0C;--ink-2:#545A4C;--line:rgba(11,11,12,.09);--glass-2:rgba(11,11,12,.05);--lime-ink:#4F6A00;--bg:#F2F4EE;
+  background:url("bg/fog-side.svg") 0 0/300px auto repeat,#F2F4EE;color:#0B0B0C}
+:root[data-theme="light"][data-side-look="lime"] .side-intro,:root[data-theme="light"][data-side-look="lime"] .side-intro:hover{background:rgba(255,255,255,.4);animation:none}
+:root[data-theme="light"][data-side-look="lime"] .side-intro .pl{background:#0B0B0C;box-shadow:none}
+:root[data-theme="light"][data-side-look="lime"] .side-intro .pl svg{fill:#C6F432}
+:root[data-theme="light"][data-side-look="lime"] .snav .dot{box-shadow:inset 0 0 0 1.4px #3A4512}
+:root[data-theme="light"]:is([data-side-look="lime"],[data-side-look="fog"],[data-side-look="light"]) .side .soon-b{color:var(--ink);border-color:var(--line)}
+.side-head .sbrand svg{width:52px;height:52px}.side-head .sbrand b{font-size:1.2rem}.side-head .sbrand-sub{margin-top:10px;font-size:.74rem}
+
+/* ===== 3.6: узор фона поля (ключ fp-meteo-bg); на главной и в истории 1.1 его нет ===== */
+html.fp-topic:not(.no-pat):not([data-bg="none"]) body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-color:var(--ink);opacity:.022}
+html.fp-topic[data-bg="planes"] body::after{-webkit-mask-image:url("bg/planes.png");mask-image:url("bg/planes.png");-webkit-mask-size:355px 175px;mask-size:355px 175px}
+html.fp-topic[data-bg="clouds"] body::after{-webkit-mask-image:url("bg/clouds.svg");mask-image:url("bg/clouds.svg");-webkit-mask-size:360px 220px;mask-size:360px 220px;opacity:.03}
+html.fp-topic[data-bg="isobars"] body::after{-webkit-mask-image:url("bg/isobars.svg");mask-image:url("bg/isobars.svg");-webkit-mask-size:520px 330px;mask-size:520px 330px;opacity:.03}
+html.fp-topic[data-bg="diagram"] body::after{-webkit-mask-image:url("bg/diagram.svg");mask-image:url("bg/diagram.svg");-webkit-mask-size:320px 320px;mask-size:320px 320px;opacity:.026}
+
+/* ===== 3.6: ширина поля материала и масштаб на больших экранах ===== */
+html.fp-topic .work{width:100%;max-width:calc(1240px + 2 * clamp(24px,3.5vw,64px));margin-inline:auto;zoom:var(--mz,1)}
+html.pane-fs .work,html.lecture .work{zoom:1}
+/* Unbounded широкий: 56ch – это около 76 знаков русского текста */
+.pane p,.pane li,.pane dd,.pane .lead{max-width:56ch}
+.pane mjx-container:not([display="true"]){font-size:108%}
+html.no-pat .work{zoom:1;max-width:none}
+/* фон – у html, чтобы слои с z-index:-1 (свечение, узор) не перекрывались фоном body */
+html{background:var(--bg)}
+body{background:transparent}
+.app .side-body a{-webkit-user-drag:none}
