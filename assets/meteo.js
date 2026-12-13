@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.10';FP.VDATE='13.12.2026';FP.VTIME='16:09'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.11';FP.VDATE='13.12.2026';FP.VTIME='16:44'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -334,7 +334,7 @@ FP.LEGAL = `
 <p><b>Ответственность.</b> Незаконное использование результатов интеллектуальной деятельности влечёт ответственность, установленную законодательством Российской Федерации: гражданско-правовую, включая взыскание компенсации в размере от 10&nbsp;тыс. до 5&nbsp;млн&nbsp;руб. за каждый случай нарушения (ст.&nbsp;1301 ГК&nbsp;РФ), административную (ст.&nbsp;7.12 КоАП&nbsp;РФ) и уголовную (ст.&nbsp;146 УК&nbsp;РФ). Правообладатели фиксируют факты неправомерного использования и защищают свои права в установленном законом порядке.</p>
 <p id="fp-storage"><b>Cookie и данные в браузере.</b> Тренажёр не использует рекламные и аналитические cookie, счётчики посещений и не передаёт сведения о Ваших посещениях третьим лицам. В локальном хранилище Вашего браузера сохраняется только то, без чего сайт не работает: тема оформления, вид боковой панели и фона, уровень эффекта «жидкое стекло», положения ползунков и вкладок, ответы самопроверки, отметки прогресса и просмотренных разделов, последний открытый раздел, признаки того, что Вы уже видели предисловие, окно «Что нового» и это уведомление. Эти данные остаются на Вашем устройстве, их можно удалить в настройках браузера. Сайт размещён на GitHub Pages: при обращении к странице хостинг может обрабатывать технические данные (например, IP-адрес) по своим правилам.</p>
 <p><b>Шрифт и сторонние компоненты.</b> Шрифты Unbounded, Cormorant Garamond, Golos Text и JetBrains Mono распространяются по лицензии <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Отображение формул – библиотека MathJax, лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Анимации интерфейса – библиотеки Motion (лицензия MIT) и GSAP с модулями ScrollTrigger и SplitText (стандартная бесплатная лицензия GreenSock). Трёхмерные сцены – библиотека three.js (лицензия MIT). Объёмные облака, графика истории «от парты до кабины», модель высотомера и остальные модели – собственный программный код и графика. Права на эти компоненты принадлежат их правообладателям; в тренажёре они используются на условиях указанных лицензий.</p>
-<p><b>Источники данных.</b> Карты поверхности в разделе 1.1: Земля, Марс, Луна, Церера и спутники планет – снимки NASA, JPL, USGS и NASA Earth Observatory (Blue Marble), общественное достояние; кольца Сатурна – NASA / JPL / Space Science Institute (Cassini), общественное достояние. Солнце, Сатурн и Нептун – Solar System Scope; Меркурий – Shady Tex и Solar System Scope; Юпитер и Уран – Nestaeric (Sketchfab); все по лицензии <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>. Карты подготовлены в пакете Wakusei Planets (J. Morris, MIT). Учебные тексты, примеры и задачи тренажёра – собственные материалы авторов.</p>
+<p><b>Источники данных.</b> Модель Земли в разделе 1.1 – карта NASA Blue Marble (NASA / Goddard Space Flight Center, Visible Earth), общественное достояние; облака и фронты – собственная процедурная графика. Карты поверхности в истории 1.1: Земля, Марс, Луна, Церера и спутники планет – снимки NASA, JPL, USGS и NASA Earth Observatory (Blue Marble), общественное достояние; кольца Сатурна – NASA / JPL / Space Science Institute (Cassini), общественное достояние. Солнце, Сатурн и Нептун – Solar System Scope; Меркурий – Shady Tex и Solar System Scope; Юпитер и Уран – Nestaeric (Sketchfab); все по лицензии <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>. Карты подготовлены в пакете Wakusei Planets (J. Morris, MIT). Учебные тексты, примеры и задачи тренажёра – собственные материалы авторов.</p>
 <p><b>Версия.</b> ${FP.VERSION} – сборка от ${FP.VDATE}, ${FP.VTIME}.</p>
 <p><b>Статус тренажёра.</b> «Формула полёта» – инициативная разработка. Тренажёр не является официальным ресурсом какой-либо образовательной организации или метеорологической службы и не размещён ими.</p>
 <p><b>Контакты правообладателей.</b> Вопросы, замечания и обращения правообладателей: Назаркин М.&nbsp;Д., <a href="mailto:Milleinelium@yandex.ru">Milleinelium@yandex.ru</a>.</p>`;
@@ -371,9 +371,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['nav','Правовая информация как в АиДП','в подвале раздела кнопка плавно раскрывает текст; на главной – небольшая ссылка внизу, она открывает окно.'],
-  ['text','Правообладатели','указаны двое: Назаркин М. Д. и Тимофеев В. И. – в тексте, в подвале и в боковой панели.'],
-  ['star','Что хранится в браузере','в тексте перечислено всё, что сайт запоминает на Вашем устройстве, и сторонние компоненты с лицензиями.']];
+  ['plan','Новая модель Земли','подробная карта NASA, облака с вихрями и движущимися фронтами; при приближении появляется мелкая структура облаков.'],
+  ['nav','Удобнее вращать и приближать','Земля поворачивается вслед за курсором, приближение колёсиком и пальцами быстрее и ведёт прямо к поверхности.'],
+  ['star','Неспешный полёт к Земле','у каждой планеты история 1.1 задерживается дольше – текст успеваешь прочитать.'],
+  ['text','Заголовок 1.1 на фоне космоса','«Эта тема в РПД» и «Нашли ошибку?» – в конце истории.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -517,6 +518,10 @@ FP.topic = cfg=>{root.classList.add("fp-topic");
     views[sec.id].hidden=false;
     FP.$('#sKick').textContent=`Раздел ${sec.n}`;FP.$('#sTitle').innerHTML=`<span class="shine">${(sec.h1||sec.title).replace(/<\/?em[^>]*>/g,'')}</span>`;
     const f=FP.$('#sF');f.hidden=!sec.f;f.innerHTML=sec.f||'';FP.typeset(f);
+    /* история 1.1: заголовок лежит на фоне космоса, «Эта тема в РПД» и «Нашли ошибку?» – в конце истории */
+    {const act=FP.$('.wh-act');if(act){if(sec.story){let end=views[sec.id].querySelector('.story-end');if(!end){end=document.createElement('div');end.className='story-end';views[sec.id].appendChild(end)}end.appendChild(act)}
+      else if(act.previousElementSibling!==FP.$('#sTitle'))FP.$('#sTitle').after(act)}}
+    root.classList.toggle('story-head',!!sec.story);
     nav(sec.id);if(sec.story)setTimeout(()=>checkDone(sec.id),0);
     /* низ раздела: предыдущий – в начало – следующий, в том числе на соседних страницах */
     const all=FP.allSecs(),here=location.pathname.split('/').pop()||'index.html',gi=all.findIndex(x=>x.href===`${here}#${sec.id}`);

@@ -161,9 +161,15 @@
 .atm-box{position:relative;height:min(82vh,820px);margin:0 var(--wp);border-radius:32px;overflow:hidden;background:#020304;box-shadow:0 40px 100px -40px rgba(0,0,0,.6)}
 .atm-box .cv{cursor:grab;touch-action:none}.atm-box .cv:active{cursor:grabbing}
 .lbls-atm .lb{font-size:.72rem}
-.atm-ui{position:absolute;left:20px;right:20px;bottom:20px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:14px;align-items:end;z-index:3;color:#fff;
+.atm-ui{position:absolute;left:20px;right:20px;bottom:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;z-index:3;color:#fff;
   padding:16px 18px;border-radius:24px;background:rgba(10,12,8,.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 @media (max-width:900px){.atm-ui{grid-template-columns:1fr}}
+/* модель Земли – тёмная сцена: плашки и кнопки тёмные в обеих темах */
+.atm-box .atm-ui .ro,:root[data-theme="light"] .atm-box .atm-ui .ro{background:rgba(255,255,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)!important;color:#fff}
+.atm-box .atm-ui .btn,:root[data-theme="light"] .atm-box .atm-ui .btn{background:rgba(255,255,255,.08)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;border:0}
+.atm-box .atm-ui .btn:hover{box-shadow:inset 0 0 0 1px #C6F432!important}
+:root[data-theme="light"] .atm-box .atm-ui{background:rgba(10,12,8,.82)}
+.atm-box .lb,:root[data-theme="light"] .atm-box .lb{color:#fff}
 .atm-ui .ctl label{color:rgba(255,255,255,.7)}.atm-ui .ctl output{color:#C6F432}
 .atm-ro{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .atm-ro .ro{background:rgba(255,255,255,.06);padding:10px 12px}.atm-ro .ro .v{font-size:1.2rem;color:#fff}.atm-ro .ro.hl .v{color:#C6F432}.atm-ro .ro .l,.atm-ro .ro .s{color:rgba(255,255,255,.6)}
@@ -386,7 +392,7 @@ const SPACE=[
  {kf:[['Луна',30,.15,8],['Земля',55,.28,6.5],['Земля',38,.16,4.3]],e:'Третья от Солнца',h:'Это наша планета –<br>Земля',p:'Единственная известная планета, атмосферой которой можно дышать. Размеры и расстояния на этой схеме условные.'}];
 const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосфере',h1:'Атмосфера <em class="acc">как</em> рабочая среда',rpd:'Раздел 1',
  story:String.raw`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pg" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#E9FFB0"/><stop offset=".6" stop-color="#C6F432" stop-opacity=".55"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></radialGradient><radialGradient id="pg0" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#E9FFB0"/><stop offset=".6" stop-color="#C6F432" stop-opacity=".55"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></radialGradient><radialGradient id="pg1" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#FFE6B0"/><stop offset=".6" stop-color="#E8A33A" stop-opacity=".55"/><stop offset="1" stop-color="#E8A33A" stop-opacity="0"/></radialGradient><radialGradient id="pg2" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#D4EBFF"/><stop offset=".6" stop-color="#4E9BE0" stop-opacity=".55"/><stop offset="1" stop-color="#4E9BE0" stop-opacity="0"/></radialGradient><radialGradient id="pg3" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#CFF7EA"/><stop offset=".6" stop-color="#2FB59A" stop-opacity=".55"/><stop offset="1" stop-color="#2FB59A" stop-opacity="0"/></radialGradient><radialGradient id="pg4" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#E6DCFF"/><stop offset=".6" stop-color="#8C6FE0" stop-opacity=".55"/><stop offset="1" stop-color="#8C6FE0" stop-opacity="0"/></radialGradient></defs></svg>
- <section class="ch ch-space" style="height:${SPACE.length*165}vh"><div class="stage"><canvas class="cv"></canvas><div class="scrim"></div><div class="lbls"></div>
+ <section class="ch ch-space" style="height:${SPACE.length*280}vh"><div class="stage"><canvas class="cv"></canvas><div class="scrim"></div><div class="lbls"></div>
   ${SPACE.map((s,i)=>`<div class="cap sp" data-k="${i}">${s.e?`<span class="eyebrow">${s.e}</span>`:''}<h2>${s.h}</h2><p>${s.p}</p></div>`).join('')}
   <div class="sp-dots">${SPACE.map(()=>'<i></i>').join('')}</div>
   <div class="scroll-hint"><i></i>прокрутите вниз</div></div></section>
@@ -435,9 +441,9 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
    <div><b>Погода</b><span>прогноз в телефоне</span><span>сводки METAR и TAF перед вылетом</span><span>информация ATIS на подходе</span></div>
    <div><b>Климат</b><span>климатическое описание аэродрома</span><span>роза ветров при выборе направления ВПП</span><span>подготовка к зиме: обработка от обледенения</span></div></div></div></div></section>
 
- <section class="ch ch-atm"><div class="atm-head"><span class="eyebrow">Модель</span><h2>Атмосфера Земли – в масштабе</h2><p class="try">Попробуйте сами, всё у Вас в руках. Поворачивайте Землю, приближайте её и двигайте ползунки.</p></div>
+ <section class="ch ch-atm"><div class="atm-head"><span class="eyebrow">Модель</span><h2>Атмосфера Земли – в масштабе</h2><p class="try">Попробуйте сами, всё у Вас в руках. Поворачивайте Землю и приближайте её – у поверхности видны облака и движущиеся фронты. Толщина атмосферы показана в настоящем масштабе.</p></div>
   <div class="atm-box"><canvas class="cv cv-atm"></canvas><div class="lbls lbls-atm"></div>
-   <div class="atm-ui"><div class="ctrls">${FP.slider('atK','Утолщение слоёв',1,60,1,1)}${FP.slider('atH','Высота',0,120,1,11)}</div><div class="atm-ro" data-ro></div>
+   <div class="atm-ui"><div class="atm-ro" data-ro></div>
     <div class="atm-btn"><button class="btn" type="button" data-cam="far">Вся Земля</button><button class="btn" type="button" data-cam="limb">К горизонту</button></div></div>
    <div class="drag-hint"><i></i>потяните, чтобы повернуть</div></div>
   <div class="atm-def"><div><h3 class="h">Атмосфера и её масса</h3>
@@ -485,7 +491,7 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
      Путь камеры – цепочка остановок SPACE. Внутри остановки камера летит по ключевым кадрам kf (пролёт мимо спутников,
      затем к планете), подпись видна только во время остановки; между остановками – плавный перелёт по дуге. */
   {const ch=el.querySelector('.ch-space'),st=ch.querySelector('.stage'),hint=ch.querySelector('.scroll-hint'),scrim=ch.querySelector('.scrim');
-   const NS=SPACE.length,HOLD=.7,capEls=[...ch.querySelectorAll('.cap.sp')],dots=[...ch.querySelectorAll('.sp-dots i')];
+   const NS=SPACE.length,HOLD=.8,capEls=[...ch.querySelectorAll('.cap.sp')],dots=[...ch.querySelectorAll('.sp-dots i')];
    const capA=k=>k===0?-1:k,capB=k=>k===NS-1?NS+1:k+HOLD;
    const capW=(k,u)=>ss(capA(k),capA(k)+.08,u)*(1-ss(capB(k)-.08,capB(k),u));
    const capsUpd=u=>{let mx=0;capEls.forEach((c,k)=>{const o=capW(k,u);mx=Math.max(mx,o);const y=(1-ss(capA(k),capA(k)+.08,u))*36-ss(capB(k)-.08,capB(k),u)*36;
@@ -596,7 +602,7 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
     const view=(k,f)=>{const s=SPACE[k];
      if(!s.kf){const a=-.55+f*.14,R0=C.aspect>.9?185:260,pos=new V(Math.sin(a)*R0,R0*.62,Math.cos(a)*R0);return {pos,look:fr(pos,new V())}}
      const ks=s.kf.map(kfView);if(ks.length===1)return ks[0];
-     const e=sm5(ss(0,.85,f))*.9999;return {pos:new THREE.CatmullRomCurve3(ks.map(v=>v.pos),false,'centripetal').getPoint(e),look:new THREE.CatmullRomCurve3(ks.map(v=>v.look),false,'centripetal').getPoint(e)}};
+     const e=sm5(ss(0,.5,f))*.9999;return {pos:new THREE.CatmullRomCurve3(ks.map(v=>v.pos),false,'centripetal').getPoint(e),look:new THREE.CatmullRomCurve3(ks.map(v=>v.look),false,'centripetal').getPoint(e)}};
     const lk=new V();
     sc.upd=(p,dt,t)=>{curU=p*NS;capsUpd(curU);hint.style.opacity=(1-ss(0,.03,p)).toFixed(2);fit(R,C,st);
      Object.values(P).forEach(o=>{if(o.spin)o.m.rotation.y+=dt*o.spin;if(o.moon)o.m.getWorldPosition(o.wp)});
@@ -672,40 +678,75 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
    const massBelow=H=>{const Hm=H*1000;const p=Hm<=20000?FP.ISA.P(Hm):FP.ISA.P(20000)*Math.exp(-(Hm-20000)/6900);return 1-p/FP.ISA.P0};
    const mrs=[...ch.querySelectorAll('.mrow')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.4});mrs.forEach(m=>io.observe(m));
    let atm=null;
-   if(hasGL){const R=mkR(cvT),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.001,400);
-    S.add(new THREE.AmbientLight(0xffffff,.18));const dl=new THREE.DirectionalLight(0xffffff,1.15);dl.position.set(-12,4,8);S.add(dl);
+   if(hasGL){const R=mkR(cvT),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.001,400),PH=matchMedia('(max-width:860px)').matches;
     {const n=2500,g=new THREE.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,q=Math.sqrt(1-u*u);a.set([q*Math.cos(t)*150,u*150,q*Math.sin(t)*150],i*3)}g.setAttribute('position',new THREE.BufferAttribute(a,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.3,sizeAttenuation:false,color:0xffffff,transparent:true,opacity:.7})))}
-    const RE=6.371;const earth=new THREE.Mesh(new THREE.SphereGeometry(RE,128,96),new THREE.MeshStandardMaterial({map:earthTex(),roughness:.85}));S.add(earth);
-    const clouds=new THREE.Mesh(new THREE.SphereGeometry(RE*1.0015,128,96),new THREE.MeshStandardMaterial({map:cloudTex(),transparent:true,depthWrite:false}));S.add(clouds);
-    const LAY=[['Тропосфера',11,0xC6F432,.32],['Стратосфера',50,0x6FD3FF,.16],['Мезосфера',85,0x9D8CFF,.12],['Термосфера',120,0xFF9F6F,.07]];
-    const shells=LAY.map(([n,h,c,o])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(1,128,96),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o*2.2,depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending}));S.add(m);return {n,h,m}});
-    const halo=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),fresnel(0x7cc4ff,3,1.1));S.add(halo);
-    const hRing=new THREE.Mesh(new THREE.TorusGeometry(1,.004,6,256),new THREE.MeshBasicMaterial({color:0xffffff}));S.add(hRing);
-    const mk=t=>{const o=new THREE.Object3D();S.add(o);return {t,o}};const L=[mk('Земля'),mk('DA 40 NG ≈ 5 км'),mk('Лайнер ≈ 11 км'),mk('Линия Кармана 100 км'),mk('Высота H')];
+    const SUN=new THREE.Vector3(-12,4,8).normalize();
+    /* шум для облаков и мелкой фактуры поверхности: значения в узлах решётки + сглаживание, сумма октав */
+    const NOISE=`float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+     float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+      return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+     float fbm(vec3 p,int o){float s=0.,a=.5;for(int i=0;i<8;i++){if(i>=o)break;s+=a*n3(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}`;
+    const VS='varying vec2 vUv;varying vec3 vN;varying vec3 vP;varying vec3 vW;void main(){vUv=uv;vP=normalize(position);vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+    const RE=6.371,lo=ld('earth-2048.jpg');
+    const eMat=new THREE.ShaderMaterial({uniforms:{map:{value:lo},sun:{value:SUN},det:{value:0}},vertexShader:VS,
+     fragmentShader:`uniform sampler2D map;uniform vec3 sun;uniform float det;varying vec2 vUv;varying vec3 vN;varying vec3 vP;varying vec3 vW;${NOISE}
+      void main(){vec3 c=texture2D(map,vUv).rgb;vec3 n=normalize(vN);
+       if(det>0.){float d=fbm(vP*900.,4)-.5;c*=1.+d*.35*det;}
+       float l=dot(n,sun),day=smoothstep(-.08,.25,l);vec3 v=normalize(cameraPosition-vW);
+       float sea=smoothstep(.04,.12,c.b-max(c.r,c.g)*.9);float sp=pow(max(dot(reflect(-sun,n),v),0.),70.)*sea*.3;
+       vec3 col=c*(.16+1.05*max(l,0.))+vec3(1.,.95,.85)*sp*day;
+       col+=vec3(1.,.55,.25)*.08*(1.-abs(l*3.))*step(-.33,l)*step(l,.33);
+       gl_FragColor=vec4(col,1.);}`});
+    const earth=new THREE.Mesh(new THREE.SphereGeometry(RE,192,128),eMat);S.add(earth);
+    /* подробная карта NASA Blue Marble подгружается, когда модель рядом с экраном */
+    {let done=0;new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=1;TXL.load('assets/space/'+(PH?'earth-4096.webp':'earth-8192.webp'),t=>{t.anisotropy=R.capabilities.getMaxAnisotropy();t.minFilter=THREE.LinearMipmapLinearFilter;eMat.uniforms.map.value=t})},{rootMargin:'800px'}).observe(box)}
+    /* облака: вихри, движущиеся фронты умеренных широт и полоса тропической конвергенции; при приближении появляется мелкая структура */
+    const cMat=new THREE.ShaderMaterial({uniforms:{sun:{value:SUN},t:{value:0},det:{value:0}},vertexShader:VS,transparent:true,depthWrite:false,
+     fragmentShader:`uniform vec3 sun;uniform float t,det;varying vec2 vUv;varying vec3 vN;varying vec3 vP;varying vec3 vW;${NOISE}
+      void main(){vec3 p=vP*2.4;
+       vec3 q=vec3(fbm(p+vec3(0.,0.,t*.020),${PH?4:5}),fbm(p+vec3(5.2,1.3,t*.016),${PH?4:5}),fbm(p+vec3(1.7,9.2,-t*.018),${PH?4:5}));
+       float n=fbm(p*1.3+q*1.8+vec3(t*.012,0.,0.),${PH?5:6});
+       float lat=asin(clamp(vP.y,-1.,1.)),lon=atan(vP.z,vP.x),fr=0.;
+       for(int i=0;i<4;i++){float fi=float(i),sg=i<2?1.:-1.,ph=fi*1.9;
+        float c0=sg*(.78+.16*sin(2.*lon+ph-t*.035)+.06*sin(5.*lon-fi));
+        float seg=smoothstep(-.2,.5,sin(1.4*lon+ph*1.7-t*.03));
+        fr+=exp(-pow((lat-c0)/.07,2.))*seg;}
+       fr*=.45+.9*fbm(p*5.+q*2.+vec3(0.,t*.02,0.),4);
+       float itcz=exp(-pow((lat-.08*sin(lon*2.))/.09,2.))*smoothstep(.45,.7,fbm(p*3.+vec3(t*.03,0.,0.),4));
+       n+=fr*.38+itcz*.3+.03;
+       if(det>0.){n+=(fbm(vP*90.+q*3.,4)-.5)*.2*det+(fbm(vP*420.+q*5.,4)-.5)*.16*det;if(det>.6)n+=(fbm(vP*1900.,3)-.5)*.12*(det-.6)*2.5;}
+       float a=smoothstep(.5+.06*det,.74-.12*det,n);
+       float l=dot(normalize(vN),sun);vec3 col=vec3(1.)*(.25+.85*max(l,0.));
+       gl_FragColor=vec4(col,a*.92);}`});
+    const clouds=new THREE.Mesh(new THREE.SphereGeometry(RE*1.0016,192,128),cMat);S.add(clouds);
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(1,96,64),fresnel(0x7cc4ff,3,1.1));halo.scale.setScalar(RE+.09);S.add(halo);
+    const mk=t=>{const o=new THREE.Object3D();S.add(o);return {t,o}};const L=[mk('Земля'),mk('DA 40 NG ≈ 5 км'),mk('Лайнер ≈ 11 км'),mk('Линия Кармана 100 км')];
     const lbs=lblLayer(ch.querySelector('.lbls-atm'),L);
-    let th=.6,ph=1.15,dist=24,tth=th,tph=ph,tdist=dist,auto=true;const ptrs=new Map();let pd0=0;
-    cvT.addEventListener('pointerdown',e=>{cvT.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);auto=false;box.classList.add('used')});
+    let th=.6,ph=1.15,dist=24,tth=th,tph=ph,tdist=dist,auto=true,tilt=0,ttilt=0;const ptrs=new Map();let pd0=0;
+    const MIN=RE+.08,MAX=60,zoom=k=>{tdist=RE+clamp((tdist-RE)*k,MIN-RE,MAX-RE)};
+    const use=()=>{auto=false;box.classList.add('used')};
+    cvT.addEventListener('pointerdown',e=>{cvT.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);use()});
     cvT.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const [x0,y0]=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-     if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd0)tdist=clamp(tdist*pd0/d,RE+.25,60);pd0=d;return}
-     const k=(tdist-RE)/22+.02;tth-=(e.clientX-x0)*.006*Math.min(1,k*2);tph=clamp(tph-(e.clientY-y0)*.005*Math.min(1,k*2),.15,Math.PI-.15)});
+     if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd0)zoom(Math.pow(pd0/d,2.2));pd0=d;return}
+     /* Земля поворачивается вслед за курсором; у поверхности медленнее */
+     const k=Math.min(1,((tdist-RE)/22+.004)*2);tth+=(e.clientX-x0)*.006*k;tph=clamp(tph-(e.clientY-y0)*.005*k,.12,Math.PI-.12)});
     const up=e=>{ptrs.delete(e.pointerId);pd0=0};cvT.addEventListener('pointerup',up);cvT.addEventListener('pointercancel',up);
-    cvT.addEventListener('wheel',e=>{e.preventDefault();auto=false;box.classList.add('used');const k=Math.exp(e.deltaY*.0012);tdist=RE+clamp((tdist-RE)*k,.25,54)},{passive:false});
-    ch.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{auto=false;if(b.dataset.cam==='far'){tdist=24;tph=1.15}else{tdist=0;tph=Math.PI/2-.05}});
+    cvT.addEventListener('wheel',e=>{e.preventDefault();use();zoom(Math.exp(e.deltaY*(e.ctrlKey?.012:.004)))},{passive:false});
+    ch.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>{use();if(b.dataset.cam==='far'){tdist=24;tph=1.15;ttilt=0}else{tdist=RE+.35;tph=Math.PI/2-.05;ttilt=1}});
+    ro.innerHTML=FP.ro('hl','Половина массы атмосферы','ниже 5 км','на высоте полёта учебного самолёта')+FP.ro('','Слой 100 км',`${FP.f(100/6371*100,1)} %`,'радиуса Земли – как кожура у яблока');
     const v=new THREE.Vector3();
-    atm=(t,dt)=>{fit(R,C,box);const [K,H]=FP.vals(ch,['atK','atH']);
-     const minD=RE+Math.max(.25,.125*K+.3);if(tdist<minD)tdist=minD;
-     if(auto)tth+=dt*.05;th+=(tth-th)*.08;ph+=(tph-ph)*.08;dist+=(tdist-dist)*.08;
+    atm=(t,dt)=>{fit(R,C,box);
+     if(auto)tth-=dt*.05;th+=(tth-th)*.1;ph+=(tph-ph)*.1;dist+=(tdist-dist)*.1;tilt+=(ttilt-tilt)*.06;
      C.position.set(dist*Math.sin(ph)*Math.cos(th),dist*Math.cos(ph),dist*Math.sin(ph)*Math.sin(th));
-     const cz=clamp((16-dist)/(16-RE-.3));v.copy(C.position).normalize();const sdv=new THREE.Vector3(0,1,0).cross(v).normalize();C.near=Math.max(.0005,(dist-RE)*.2);C.updateProjectionMatrix();
-     C.up.set(0,1,0);C.lookAt(sdv.multiplyScalar(RE*ss(0,1,cz)*.98));
-     shells.forEach((s,i)=>{s.m.scale.setScalar(RE+s.h/1000*K);s.m.material.opacity=LAY[i][3]*(2.2-1.5*cz)*(K>8?.6:1)});halo.scale.setScalar(RE+.12*K);hRing.scale.setScalar(RE+H/1000*K);hRing.lookAt(C.position);
-     earth.rotation.y+=dt*.01;clouds.rotation.y+=dt*.013;
-     const hz=Math.acos(Math.min(.999,RE/dist));const pos=(h,o,ang)=>{v.copy(C.position).normalize();const sd=C.up.clone().cross(v).normalize(),upv=v.clone().cross(sd).normalize();const dir=sd.multiplyScalar(Math.cos(ang)).add(upv.multiplyScalar(Math.sin(ang)));o.position.copy(v.multiplyScalar(Math.cos(hz)).add(dir.multiplyScalar(Math.sin(hz))).multiplyScalar(RE+h/1000*K))};
-     pos(0,L[0].o,1.3);L[0].o.position.multiplyScalar(.5);pos(5,L[1].o,-.55);pos(11,L[2].o,-.2);pos(100,L[3].o,.2);pos(H,L[4].o,.55);
-     R.render(S,C);place(lbs,L,C,box.clientWidth,box.clientHeight,(it,d)=>{if(it.t==='Земля')return dist>14?1:0;return dist<30?1:0});
-     lbs[4].lastChild.textContent=`Высота ${FP.f(H)} км`;
-     const mb=massBelow(H);if(atm.k!==K+'/'+H){atm.k=K+'/'+H;FP.out(ch,'atK',`×${FP.f(K)}`);FP.out(ch,'atH',`${FP.f(H)} км`);
-     ro.innerHTML=FP.ro('hl','Ниже этой высоты',`${FP.f(mb*100,H<5?0:1)} %`,'массы атмосферы')+FP.ro('','Толщина слоя 100 км',`${FP.f(100/6371*100,1)} %`,'радиуса Земли – как кожура у яблока')}}}
+     const alt=dist-RE;C.near=Math.max(.0005,alt*.2);C.far=Math.max(60,dist+40);C.updateProjectionMatrix();
+     v.copy(C.position).normalize();const sdv=new THREE.Vector3(0,1,0).cross(v).normalize();C.up.set(0,1,0);
+     C.lookAt(sdv.multiplyScalar(RE*.98*tilt*ss(3,.3,alt)));
+     {const cd=C.position.clone().normalize(),rt=new THREE.Vector3(0,1,0).cross(cd).normalize(),uv=cd.clone().cross(rt);SUN.copy(cd).multiplyScalar(.7).addScaledVector(rt,-.55).addScaledVector(uv,.45).normalize()}
+     const det=ss(2.5,.15,alt);eMat.uniforms.det.value=det;cMat.uniforms.det.value=det;cMat.uniforms.t.value=t;
+     earth.rotation.y+=dt*.004;clouds.rotation.y+=dt*.006;
+     const hz=Math.acos(Math.min(.999,RE/dist));const pos=(h,o,ang)=>{v.copy(C.position).normalize();const sd=C.up.clone().cross(v).normalize(),upv=v.clone().cross(sd).normalize();const dir=sd.multiplyScalar(Math.cos(ang)).add(upv.multiplyScalar(Math.sin(ang)));o.position.copy(v.multiplyScalar(Math.cos(hz)).add(dir.multiplyScalar(Math.sin(hz))).multiplyScalar(RE+h/1000))};
+     pos(0,L[0].o,1.3);L[0].o.position.multiplyScalar(.5);pos(5,L[1].o,-.55);pos(11,L[2].o,-.2);pos(100,L[3].o,.2);
+     R.render(S,C);place(lbs,L,C,box.clientWidth,box.clientHeight,it=>it.t==='Земля'?(dist>14?1:0):(tilt>.5&&dist<RE+3?1:0))}}
    else box.classList.add('no-gl');
    scenes.push({ch,upd(p,dt,t){if(atm)atm(t,dt)}})}
 

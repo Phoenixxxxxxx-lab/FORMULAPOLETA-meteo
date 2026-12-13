@@ -974,3 +974,14 @@ html[data-glass="on"] .sl:not(.theme-sw)>.sl-ind,html[data-glass="on"] .sl.drag:
 .side-credits{font-size:.62rem;line-height:1.45;opacity:.75}
 @media (prefers-reduced-motion:reduce){.foot-more,.legal,.legal .legal-box{transition:none}}
 @media (max-width:860px){.legal{padding:12px}.legal-head{padding:16px 18px}.legal-head h2{font-size:1.15rem}.legal-body{padding:6px 18px 20px;font-size:.7rem;line-height:1.6}.foot-body{font-size:.7rem}}
+
+/* ===== 3.11: «Направления» обычным начертанием; заголовок 1.1 на фоне космоса ===== */
+.fp-dirs-w{font-weight:400}
+html.story-head .work{padding-top:0;position:relative}
+html.story-head .whead{position:absolute;z-index:6;top:78px;left:clamp(24px,3.5vw,64px);right:clamp(24px,3.5vw,64px);border:0;margin:0;padding:0;pointer-events:none}
+html.story-head .whead .kick{color:rgba(255,255,255,.72)}
+html.story-head .whead h1,html.story-head .whead h1 .shine{color:#fff;-webkit-text-fill-color:#fff;background:none;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+html.story-head .whead h1 .shine{background:linear-gradient(90deg,#fff 0%,#fff 40%,#C6F432 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.story-end{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;padding:36px 0 0;border-top:1px solid var(--line);margin-top:40px}
+.story-end .wh-act{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+@media (max-width:860px){html.story-head .whead{top:74px;left:16px;right:16px}}
