@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.8';FP.VDATE='13.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.9';FP.VDATE='13.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -121,7 +121,7 @@ FP.side = (cur)=>{
     if(!tp.href)return `<div class="grp off"><a class="grp-soon" href="${tp.page}"${on?' aria-current="page"':''}><span class="num">${tp.n}</span><span>${tp.short||tp.t}</span><span class="soon-b">скоро</span></a></div>`;
     return `<div class="grp${on?' cur':''}"><div class="grp-h">Раздел ${tp.n}. ${tp.short||tp.t}</div>${on?'<ul class="snav" id="snav"></ul>':`<ul class="snav">${tp.secs.map(x=>lnk(`${tp.href}#${x[2]}`,x)).join('')}</ul>`}</div>`};
   return `<aside class="side glass" id="fpSide" aria-label="Темы дисциплины">
-  <div class="side-head"><a class="sbrand" href="index.html">${FP.logo()}<b>Формула<br>полёта</b></a><p class="sbrand-sub">Компьютерная тренировка по авиационной метеорологии</p>
+  <div class="side-head"><a class="sbrand" href="index.html">${FP.logo()}<b>Формула полёта<span class="fp-dirs-w">Направления</span></b></a><p class="sbrand-sub">Компьютерная тренировка по авиационной метеорологии</p>
     <a class="side-home" href="index.html"><span class="tn">${FP.AL}</span><span>Главная метеорологии</span></a>
     <button class="side-intro" type="button" onclick="FP.intro()"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span><b>Предисловие</b><small>видео о дисциплине, 3,5 мин</small></span></button>
     <ul class="side-tools" aria-label="Инструменты">${[['search','Поиск','K'],['gloss','Глоссарий'],['prog','Мой прогресс'],['calc','Калькулятор МСА']].map(x=>`<li><button type="button" onclick="FP.tools('${x[0]}')">${FP.ti(x[0])}<span>${x[1]}</span>${x[2]?`<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`:''}</button></li>`).join('')}</ul></div>
@@ -198,7 +198,7 @@ FP.head = ()=>{
   };
   document.body.insertAdjacentHTML('afterbegin',`<header class="fp-head" id="fpHead">
   <div class="fh-row">
-    <a class="fh-brand" href="https://formula-poleta.ru/" aria-label="Формула полёта – на главную">${FP.logo()}<b>Формула полёта</b></a>
+    <a class="fh-brand" href="https://formula-poleta.ru/" aria-label="Формула полёта – на главную">${FP.logo()}<b>Формула полёта <span class="fp-dirs-w">– Направления</span></b></a>
     <nav class="fh-dirs" aria-label="Направления">
       <a class="fh-dir" data-dir="aero" href="https://formula-poleta.ru/#home"><i aria-hidden="true"></i><span>Аэродинамика</span></a>
       <a class="fh-dir" data-dir="meteo" href="index.html" aria-current="page"><i aria-hidden="true"></i><span>Метеорология</span></a>
@@ -206,9 +206,8 @@ FP.head = ()=>{
     </nav>
   </div>
   <div class="fh-row fh-sub">
-    <nav class="fh-topics" aria-label="Разделы дисциплины">${FP.TOPICS.map(g=>`<span class="fh-sem">${g.sem}</span>${g.items.map(menu).join('')}`).join('<span class="fh-gap"></span>')}
+    <nav class="fh-topics" aria-label="Разделы дисциплины">${FP.TOPICS.map(g=>`<span class="fh-sem" data-s="${g.sem.replace(/\s*семестр/i,' сем.')}">${g.sem}</span>${g.items.map(menu).join('')}`).join('<span class="fh-gap"></span>')}
       <button class="fh-link fh-pre" type="button" onclick="FP.intro()"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span><span>Предисловие</span></button></nav>
-    <button class="fh-link fh-legal" type="button" onclick="FP.legal()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Правовая информация</span></button>
   </div>
 </header>`);
   root.classList.add('has-head');
@@ -389,8 +388,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['glass','Мыльный пузырь на вкладках','бегунок «Теория – Модель – В полёте – Проверь себя» и переключатели моделей теперь прозрачная капля с радужной кромкой, как в боковом меню.'],
-  ['star','Без мигания','преломление в боковом меню и на вкладках больше не пропадает во время прокрутки.']];
+  ['nav','Низ раздела как в АиДП','крупные карточки «Предыдущий раздел – В начало – Следующий раздел», при наведении карточка приподнимается и подсвечивается.'],
+  ['text','Короче подвал','в подвале – логотип, «Правовая информация» и знак ©, без лишнего текста.'],
+  ['star','Семестры в шапке','на главной разделы разделены на 2 и 3 семестр, правовая информация – в подвале.'],
+  ['plan','Формула полёта – Направления','так теперь подписан логотип в шапке и в боковой панели.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -401,10 +402,11 @@ FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return
   const show=()=>{if(root.classList.contains('lecture'))return;if(document.getElementById('fpIntro')){setTimeout(show,1500);return}
     document.body.appendChild(ov);document.addEventListener('keydown',onKey);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')))};
   setTimeout(show,2200)};
-FP.footer = ()=>`<footer class="foot">
-  <div class="row"><b style="color:var(--ink);font-family:var(--f-brand);font-size:.85rem">Формула полёта</b><span>Авиационная метеорология</span><button class="back" type="button" onclick="FP.legal()">Правовая информация</button><span class="foot-alpha">АЛЬФА версия ${FP.VERSION}</span><span style="margin-left:auto">© 2026 М.&nbsp;Д.&nbsp;Назаркин</span></div>
-  <details class="foot-auth"><summary>Авторы</summary><p><b>Тимофеев Вадим Иванович</b> – научное и учебно-методическое содержание, научная редакция и экспертиза материала.</p><p><b>Назаркин Максим Дмитриевич</b> – автор идеи и руководитель проекта: концепция и методика, программная реализация, интерактивные модели, дизайн и анимация.</p></details>
-  <p class="foot-note">Разделы и семестры – по рабочей программе дисциплины для профиля ЛЭГВС (25.03.03 «Аэронавигация»), СПбГУ ГА. Тренажёр – инициативная разработка и не является официальным ресурсом университета.</p></footer>`;
+FP.footer = ()=>`<footer class="foot"><div class="foot-row">
+  <a class="foot-brand" href="index.html">${FP.logo()}<span>Формула полёта</span></a>
+  <button class="foot-legal" type="button" onclick="FP.legal()">Правовая информация<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <span class="foot-alpha">АЛЬФА версия ${FP.VERSION}</span>
+  <span class="foot-c">© 2026 М.&nbsp;Д.&nbsp;Назаркин. Все права защищены</span></div></footer>`;
 
 /* ---------- графики ---------- */
 FP.plot = (svg,o)=>{

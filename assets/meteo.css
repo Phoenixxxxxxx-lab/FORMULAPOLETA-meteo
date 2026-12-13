@@ -930,3 +930,39 @@ html:not(.tt-show) .topbar .to-top{width:0!important;min-width:0;padding:0!impor
 html[data-glass="on"] .sl:not(.theme-sw)>.sl-ind,html[data-glass="on"] .sl.drag:not(.theme-sw)>.sl-ind{background:var(--lg-ov,none) 0 0/100% 100% no-repeat rgba(255,255,255,.02);
   box-shadow:0 10px 24px -10px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.2)}
 :root[data-theme="light"][data-glass="on"] .sl:not(.theme-sw)>.sl-ind,:root[data-theme="light"][data-glass="on"] .sl.drag:not(.theme-sw)>.sl-ind{background-color:rgba(255,255,255,.12);box-shadow:0 10px 24px -10px rgba(20,25,40,.3),0 1px 2px rgba(20,25,40,.12)}
+
+/* ===== 3.9: «Формула полёта – Направления», семестры в шапке, низ раздела и подвал как в АиДП ===== */
+.fp-dirs-w{color:var(--lime-ink)}
+.sbrand .fp-dirs-w{display:block;font-size:.62em;letter-spacing:.01em;margin-top:5px}
+.fh-sem{display:inline-flex!important;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:.6rem;font-weight:600;letter-spacing:.1em;
+  color:var(--lime-ink);background:color-mix(in srgb,var(--lime) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lime) 40%,transparent);margin:0 6px 0 0}
+.fh-gap{width:1px!important;align-self:stretch;margin:6px 14px;background:var(--line);flex:none}
+@media (max-width:1460px){.fh-sem{font-size:0;padding:0 8px}.fh-sem::before{font-size:.6rem;content:attr(data-s)}}
+@media (max-width:1240px){.fh-sem{display:none!important}.fh-gap{margin:6px 6px}}
+
+.sec-foot{gap:14px;border-top:0;padding-top:0;margin:56px 0 10px}
+.sec-foot a,.sec-foot .sf-top{display:grid;gap:6px;align-content:center;padding:20px 24px;border-radius:22px;border:1px solid var(--line);color:var(--ink);text-decoration:none;
+  background:color-mix(in srgb,var(--ink) 4%,var(--bg));box-shadow:0 10px 30px -18px rgba(0,0,0,.5);transition:transform .3s cubic-bezier(.32,.72,0,1),border-color .25s,box-shadow .3s;height:auto}
+.sec-foot small{font-size:.66rem;letter-spacing:.1em}
+.sec-foot b{font-family:var(--f-brand);font-size:.95rem;line-height:1.3}
+.sec-foot .sf-prev{box-shadow:inset 4px 0 0 color-mix(in srgb,var(--ink-2) 50%,transparent),0 10px 30px -18px rgba(0,0,0,.5)}
+.sec-foot .sf-next,.sec-foot .sf-next:not(.soon){text-align:right;justify-items:end;background:color-mix(in srgb,var(--ink) 4%,var(--bg));box-shadow:inset -4px 0 0 var(--lime),0 10px 30px -18px rgba(0,0,0,.5)}
+:root[data-theme="light"] .sec-foot .sf-next{box-shadow:inset -4px 0 0 #8DB800,0 10px 30px -18px rgba(20,25,40,.3)}
+.sec-foot .sf-top{justify-items:center;text-align:center;font-size:.76rem;cursor:pointer;padding:16px 24px}
+.sec-foot .sf-top .ic{width:22px;height:22px}
+.sec-foot a:hover,.sec-foot .sf-top:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--lime) 60%,transparent)}
+.sec-foot .sf-next:hover{box-shadow:inset -4px 0 0 var(--lime),0 22px 44px -18px rgba(198,244,50,.45)}
+.sec-foot .sf-prev:hover{box-shadow:inset 4px 0 0 var(--lime),0 22px 44px -18px rgba(198,244,50,.3)}
+:root[data-theme="light"] .sec-foot a:hover,:root[data-theme="light"] .sec-foot .sf-top:hover{border-color:#8DB800}
+.sec-foot a.soon b{color:var(--ink-2)}
+
+.foot{margin-top:56px;padding:26px 0 24px;border-top:1px solid var(--line)}
+.foot-row{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.foot-brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink-2);text-decoration:none;font-family:var(--f-brand);font-weight:700;font-size:.9rem}
+.foot-brand svg{width:36px;height:36px;flex:none}
+.foot-brand:hover{color:var(--ink)}
+.foot-legal{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer;transition:border-color .2s}
+.foot-legal svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foot-legal:hover{border-color:var(--lime)}
+.foot-c{margin-left:auto;font-size:.78rem;color:var(--ink-2)}
+@media (max-width:860px){.foot-c{margin-left:0;width:100%}.sec-foot a,.sec-foot .sf-top{padding:16px 18px}}
