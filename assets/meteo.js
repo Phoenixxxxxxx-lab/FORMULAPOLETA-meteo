@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.11';FP.VDATE='13.12.2026';FP.VTIME='16:44'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.12';FP.VDATE='13.12.2026';FP.VTIME='17:06'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -371,10 +371,9 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['plan','Новая модель Земли','подробная карта NASA, облака с вихрями и движущимися фронтами; при приближении появляется мелкая структура облаков.'],
-  ['nav','Удобнее вращать и приближать','Земля поворачивается вслед за курсором, приближение колёсиком и пальцами быстрее и ведёт прямо к поверхности.'],
-  ['star','Неспешный полёт к Земле','у каждой планеты история 1.1 задерживается дольше – текст успеваешь прочитать.'],
-  ['text','Заголовок 1.1 на фоне космоса','«Эта тема в РПД» и «Нашли ошибку?» – в конце истории.']];
+  ['plan','Профиль атмосферы','приближайте Землю – у поверхности она сама переходит в профиль: слои, озоновый слой, линия Кармана, DA 40 NG, SSJ 100 и МКС.'],
+  ['star','Плавнее модель Земли','облака считаются заранее и обновляются несколько раз в секунду, кадр стал лёгким.'],
+  ['text','Спокойнее в космосе','подписи спутников гаснут, если попадают на текст, пояс астероидов исчезает плавно.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
