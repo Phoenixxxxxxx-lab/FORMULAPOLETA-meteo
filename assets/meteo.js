@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.9';FP.VDATE='13.12.2026'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.10';FP.VDATE='13.12.2026';FP.VTIME='16:09'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -127,7 +127,7 @@ FP.side = (cur)=>{
     <ul class="side-tools" aria-label="Инструменты">${[['search','Поиск','K'],['gloss','Глоссарий'],['prog','Мой прогресс'],['calc','Калькулятор МСА']].map(x=>`<li><button type="button" onclick="FP.tools('${x[0]}')">${FP.ti(x[0])}<span>${x[1]}</span>${x[2]?`<kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd>`:''}</button></li>`).join('')}</ul></div>
   <div class="side-body" id="sideBody">
     ${FP.TOPICS.map(g=>`<div class="sem"><div class="sem-h">${g.sem}</div>${g.items.map(grp).join('')}</div>`).join('')}
-    <p class="side-foot">© 2026 М.&nbsp;Д.&nbsp;Назаркин</p>
+    <p class="side-foot side-credits">${FP.CR}</p>
   </div></aside>`;
 };
 
@@ -326,42 +326,25 @@ FP.reveal = el=>{
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   items.forEach(x=>io.observe(x));
 };
+FP.CR='© 2026 М.&nbsp;Д.&nbsp;Назаркин, В.&nbsp;И.&nbsp;Тимофеев. Все права защищены';
 FP.LEGAL = `
-<p class="legal-ver">Версия ${FP.VERSION} от ${FP.VDATE}, альфа-версия.</p>
-<h3><span>01</span>Назначение тренажёра</h3>
-<p>«Формула полёта. Авиационная метеорология» – вспомогательное учебное средство для самостоятельной работы обучающихся и для методической поддержки преподавателей. Тренажёр не заменяет учебную литературу, лекции и практические занятия.</p>
-<h3><span>02</span>Ограничение ответственности</h3>
-<p>Примеры из лётной практики, включая сведения о самолёте DA&nbsp;40&nbsp;NG и воздушных судах с высокой степенью автоматизации, приведены в иллюстративных целях и <b>не являются эксплуатационной документацией</b>. Модели и расчёты учебные и содержат упрощения. При подготовке и выполнении полётов используются только руководство по лётной эксплуатации (AFM), сборники аэронавигационной информации, метеорологическая информация уполномоченных органов и действующие нормативные документы. Авторы не несут ответственности за использование материалов тренажёра в практической лётной работе.</p>
-<h3><span>03</span>Авторы и исключительное право</h3>
-<p><b>Авторы.</b> Тимофеев Вадим Иванович – соавтор: научное и учебно-методическое содержание, отбор и научная редакция учебного материала, экспертиза формулировок, расчётов и примеров, соответствие содержания рабочей программе дисциплины. Назаркин Максим Дмитриевич – соавтор, автор идеи и руководитель проекта: концепция и методическая архитектура тренажёра, сценарии разделов, программная реализация, интерактивные модели, визуальный дизайн и анимация.</p>
-<p>© 2026 М.&nbsp;Д.&nbsp;Назаркин. Тексты, интерактивные модели, программный код и оформление тренажёра являются объектами авторских прав (ст.&nbsp;1259 ГК РФ). Программа для ЭВМ охраняется как литературное произведение (ст.&nbsp;1261 ГК РФ); правовая охрана возникает в силу создания и не требует регистрации. Произведение создано в соавторстве (ст.&nbsp;1258 ГК РФ); исключительное право принадлежит Назаркину М.&nbsp;Д. (ст.&nbsp;1270 ГК РФ) на основании соглашения соавторов. Знак охраны авторского права – ст.&nbsp;1271 ГК РФ.</p>
-<p>Цитирование в учебных и научных целях допускается с указанием авторов и источника (ст.&nbsp;1274 ГК РФ). Копирование, изменение и распространение программного кода, моделей и оформления без письменного согласия правообладателя не допускаются.</p>
-<h3><span>04</span>Наименования воздушных судов и оборудования</h3>
-<p>Наименования DA&nbsp;40&nbsp;NG, Garmin G1000 и SSJ&nbsp;100 используются только для обозначения типа воздушного судна или оборудования; соответствующие обозначения принадлежат их правообладателям. Тренажёр не связан с Diamond Aircraft Industries, Garmin и разработчиками SSJ&nbsp;100 и не одобрен ими. Изображения приборов – собственная упрощённая реконструкция. Обращения правообладателей: Milleinelium@yandex.ru.</p>
-<h3><span>05</span>Персональные данные</h3>
-<p>Тренажёр не собирает и не передаёт персональные данные, не использует файлы cookie и счётчики посещений. Выбранная тема оформления, настройки, положения ползунков, ответы самопроверки, отметки прогресса и последний открытый раздел хранятся только в браузере на Вашем устройстве (localStorage) и не покидают его; удалить их можно очисткой данных сайта в браузере. Сайт размещён на GitHub Pages: при обращении к странице хостинг может обрабатывать технические данные (например, IP-адрес) по своим правилам.</p>
-<h3><span>06</span>Шрифты и сторонние компоненты</h3>
-<p>Шрифты Unbounded, Cormorant Garamond, Golos Text и JetBrains Mono – лицензия SIL Open Font License 1.1. Формулы набраны с помощью MathJax (лицензия Apache 2.0). Анимации интерфейса – библиотеки Motion (лицензия MIT) и GSAP с модулями ScrollTrigger и SplitText (стандартная бесплатная лицензия GreenSock). Объёмные облака, графика истории «от парты до кабины», модель высотомера и остальные модели – собственный программный код и графика. Трёхмерные сцены – библиотека three.js (лицензия MIT).</p>
-<p>Карты поверхности в разделе 1.1: Земля, Марс, Луна, Церера и спутники планет – снимки NASA, JPL, USGS и NASA Earth Observatory (Blue Marble), общественное достояние; кольца Сатурна – NASA / JPL / Space Science Institute (Cassini), общественное достояние. Солнце, Сатурн и Нептун – Solar System Scope; Меркурий – Shady Tex и Solar System Scope; Юпитер и Уран – Nestaeric (Sketchfab); все по лицензии CC BY 4.0 (creativecommons.org/licenses/by/4.0). Карты подготовлены в пакете Wakusei Planets (J. Morris, MIT).</p>
-<h3><span>07</span>Рабочая программа дисциплины и упоминание университета</h3>
-<p>Содержание тренажёра соотнесено с рабочей программой дисциплины «Авиационная метеорология» образовательной программы 25.03.03 «Аэронавигация», направленность «Лётная эксплуатация гражданских воздушных судов» (ЛЭГВС), Санкт-Петербургского государственного университета гражданской авиации имени Главного маршала авиации А.&nbsp;А.&nbsp;Новикова (СПбГУ ГА). Распределение разделов по семестрам (разделы 1–5 – 2 семестр, разделы 6–9 – 3 семестр) приведено так, как оно установлено этой программой для обучающихся по профилю ЛЭГВС.</p>
-<p>Наименование университета, шифр и профиль образовательной программы, названия разделов и их распределение по семестрам приводятся <b>исключительно в информационных целях</b> – чтобы обучающийся понимал, к какой учебной программе относится материал. Это общедоступные сведения: рабочие программы дисциплин размещаются университетами в открытом доступе. Текст рабочей программы на сайте не воспроизводится и не распространяется, приводятся только названия разделов. Символика, логотипы и иные средства индивидуализации университета не используются, а тренажёр не выдаётся за ресурс университета и не утверждает, что одобрен им. Автор проекта является обучающимся СПбГУ ГА и указывает программу, по которой учится, как сведения о себе и о назначении своей работы.</p>
-<h3><span>08</span>Статус тренажёра</h3>
-<p>«Формула полёта» – инициативная разработка авторов. Тренажёр не является официальным ресурсом СПбГУ ГА, не размещается университетом и не выражает его официальную позицию. Альфа-версия: возможны неточности, сообщения о них принимаются по почте.</p>
-<h3><span>09</span>Связь с авторами</h3>
-<p>Назаркин Максим Дмитриевич, Milleinelium@yandex.ru.</p>`;
+<p><b>О назначении тренажёра.</b> Раздел «Метеорология» тренажёра «Формула полёта» – вспомогательное учебное средство. Он создан для самостоятельной работы обучающихся и для методической поддержки преподавателей, ведущих дисциплины метеорологического цикла. Материалы раздела не заменяют аудиторных занятий, учебной литературы, указанной в рабочей программе дисциплины, и указаний преподавателя. Если они расходятся с аудиторными занятиями, рабочей программой или рекомендованной литературой, приоритет принадлежит последним. Раздел находится в стадии открытого бета-тестирования и может содержать неточности; замечания принимаются с благодарностью.</p>
+<p>Примеры, метеорологические сводки, карты и расчёты приведены в иллюстративных целях и не являются официальной метеорологической информацией, прогнозом погоды или эксплуатационной документацией. Сведения о самолёте DA&nbsp;40&nbsp;NG, оборудовании Garmin G1000 и воздушных судах с высокой степенью автоматизации (SSJ&nbsp;100) тоже учебные; наименования принадлежат их правообладателям, тренажёр не связан с ними и не одобрен ими. При подготовке и выполнении полётов следует пользоваться официальной метеорологической информацией и действующими нормативными документами.</p>
+<p><b>Правовая информация.</b> ${FP.CR.replace(' Все права защищены','')} Правообладатели – Назаркин Максим Дмитриевич и Тимофеев Вадим Иванович. Тексты, интерактивные модели, программный код и оформление тренажёра являются объектами авторских прав (ст.&nbsp;1259 Гражданского кодекса Российской Федерации); программа для ЭВМ охраняется как литературное произведение (ст.&nbsp;1261 ГК&nbsp;РФ). Авторские права возникают в силу создания произведения и не требуют регистрации (п.&nbsp;4 ст.&nbsp;1259 ГК&nbsp;РФ); исключительное право принадлежит М.&nbsp;Д.&nbsp;Назаркину и В.&nbsp;И.&nbsp;Тимофееву (ст.&nbsp;1229, 1270 ГК&nbsp;РФ), знак охраны авторского права проставлен в соответствии со ст.&nbsp;1271 ГК&nbsp;РФ. Все права защищены. Доступ к тренажёру предоставляется правообладателями для самостоятельного обучения. Цитирование допускается в порядке ст.&nbsp;1274 ГК&nbsp;РФ с указанием правообладателя и источника. Копирование, переработка, распространение и иное использование тренажёра, его программного кода, моделей, текстов и оформления, в том числе частично, возможны только с письменного согласия правообладателей.</p>
+<p><b>Ответственность.</b> Незаконное использование результатов интеллектуальной деятельности влечёт ответственность, установленную законодательством Российской Федерации: гражданско-правовую, включая взыскание компенсации в размере от 10&nbsp;тыс. до 5&nbsp;млн&nbsp;руб. за каждый случай нарушения (ст.&nbsp;1301 ГК&nbsp;РФ), административную (ст.&nbsp;7.12 КоАП&nbsp;РФ) и уголовную (ст.&nbsp;146 УК&nbsp;РФ). Правообладатели фиксируют факты неправомерного использования и защищают свои права в установленном законом порядке.</p>
+<p id="fp-storage"><b>Cookie и данные в браузере.</b> Тренажёр не использует рекламные и аналитические cookie, счётчики посещений и не передаёт сведения о Ваших посещениях третьим лицам. В локальном хранилище Вашего браузера сохраняется только то, без чего сайт не работает: тема оформления, вид боковой панели и фона, уровень эффекта «жидкое стекло», положения ползунков и вкладок, ответы самопроверки, отметки прогресса и просмотренных разделов, последний открытый раздел, признаки того, что Вы уже видели предисловие, окно «Что нового» и это уведомление. Эти данные остаются на Вашем устройстве, их можно удалить в настройках браузера. Сайт размещён на GitHub Pages: при обращении к странице хостинг может обрабатывать технические данные (например, IP-адрес) по своим правилам.</p>
+<p><b>Шрифт и сторонние компоненты.</b> Шрифты Unbounded, Cormorant Garamond, Golos Text и JetBrains Mono распространяются по лицензии <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Отображение формул – библиотека MathJax, лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Анимации интерфейса – библиотеки Motion (лицензия MIT) и GSAP с модулями ScrollTrigger и SplitText (стандартная бесплатная лицензия GreenSock). Трёхмерные сцены – библиотека three.js (лицензия MIT). Объёмные облака, графика истории «от парты до кабины», модель высотомера и остальные модели – собственный программный код и графика. Права на эти компоненты принадлежат их правообладателям; в тренажёре они используются на условиях указанных лицензий.</p>
+<p><b>Источники данных.</b> Карты поверхности в разделе 1.1: Земля, Марс, Луна, Церера и спутники планет – снимки NASA, JPL, USGS и NASA Earth Observatory (Blue Marble), общественное достояние; кольца Сатурна – NASA / JPL / Space Science Institute (Cassini), общественное достояние. Солнце, Сатурн и Нептун – Solar System Scope; Меркурий – Shady Tex и Solar System Scope; Юпитер и Уран – Nestaeric (Sketchfab); все по лицензии <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>. Карты подготовлены в пакете Wakusei Planets (J. Morris, MIT). Учебные тексты, примеры и задачи тренажёра – собственные материалы авторов.</p>
+<p><b>Версия.</b> ${FP.VERSION} – сборка от ${FP.VDATE}, ${FP.VTIME}.</p>
+<p><b>Статус тренажёра.</b> «Формула полёта» – инициативная разработка. Тренажёр не является официальным ресурсом какой-либо образовательной организации или метеорологической службы и не размещён ими.</p>
+<p><b>Контакты правообладателей.</b> Вопросы, замечания и обращения правообладателей: Назаркин М.&nbsp;Д., <a href="mailto:Milleinelium@yandex.ru">Milleinelium@yandex.ru</a>.</p>`;
+/* окно «Правовая информация» (главная, плашка о хранении данных): текст копируется из подвала, как в АиДП */
 FP.legal = (at)=>{let m=document.getElementById('fpLegal');
-  if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="legal" id="fpLegal" role="dialog" aria-modal="true" aria-labelledby="fpLegalT" hidden><div class="legal-box glass"><div class="legal-head"><h2 id="fpLegalT">Правовая информация</h2><button class="legal-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="legal-body">${FP.LEGAL}</div></div></div>`);
-    m=document.getElementById('fpLegal');const close=()=>{m.hidden=true;document.body.style.overflow=''};
-    /* пункты правовой информации раскрываются по одному: заголовок и его абзацы – в <details> */
-    const bd=m.querySelector('.legal-body');[...bd.querySelectorAll('h3')].forEach(h=>{const d=document.createElement('details');d.className='lg-item';d.id='lg'+h.querySelector('span').textContent;
-      const sm=document.createElement('summary');sm.innerHTML=h.innerHTML+'<i class="car" aria-hidden="true"></i>';d.appendChild(sm);let n=h.nextElementSibling;
-      while(n&&n.tagName==='P'){const x=n.nextElementSibling;d.appendChild(n);n=x}h.replaceWith(d)});
-    bd.insertAdjacentHTML('beforeend','<p class="lg-all"><button type="button" class="pill">Раскрыть всё</button></p>');
-    bd.querySelector('.lg-all button').onclick=e=>{const ds=[...bd.querySelectorAll('details')],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);e.target.textContent=o?'Свернуть всё':'Раскрыть всё'};
+  if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="legal" id="fpLegal" role="dialog" aria-modal="true" aria-labelledby="fpLegalT" hidden><div class="legal-box glass"><div class="legal-head"><h2 id="fpLegalT">Правовая информация</h2><button class="legal-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="legal-body">${FP.LEGAL.replace('id="fp-storage"','id="fp-storage-w"')}</div></div></div>`);
+    m=document.getElementById('fpLegal');const close=()=>{m.classList.remove('on');setTimeout(()=>{m.hidden=true},300);document.body.style.overflow=''};
     m.querySelector('.legal-x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()})}
-  if(typeof at==='string'){const d=m.querySelector('#lg'+at);if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),30)}}
-  m.hidden=false;document.body.style.overflow='hidden';m.querySelector('.legal-x').focus()};
+  m.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>m.classList.add('on'));m.querySelector('.legal-x').focus();
+  if(at==='storage'){const d=m.querySelector('#fp-storage-w');if(d)setTimeout(()=>d.scrollIntoView({block:'start'}),30)}};
 /* ---------- плашка о хранении данных в браузере (один раз, ключ fp-meteo-cookie-ok) ---------- */
 FP.cookie=()=>{const K='fp-meteo-cookie-ok';if(FP.store.get(K)==='1'||document.getElementById('fpCookie'))return;
   const busy=()=>root.classList.contains('lecture')||document.querySelector('#fpIntro:not([hidden]),.fp-news-ov,.fp-modal,.fp-dlg.on');
@@ -369,7 +352,7 @@ FP.cookie=()=>{const K='fp-meteo-cookie-ok';if(FP.store.get(K)==='1'||document.g
     document.body.insertAdjacentHTML('beforeend',`<div class="fp-cookie" id="fpCookie" role="region" aria-label="Хранение данных"><p><b>Файлы cookie не используются.</b> В браузере на Вашем устройстве хранятся только настройки, тема, ответы самопроверки и прогресс – на сервер они не передаются.</p><div class="ck-b"><button type="button" class="pill" data-more>Подробнее</button><button type="button" class="btn lime" data-ok>Понятно</button></div></div>`);
     const c=document.getElementById('fpCookie');requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('on')));
     const hide=()=>{FP.store.set(K,'1');c.classList.remove('on');setTimeout(()=>c.remove(),400)};
-    c.querySelector('[data-ok]').onclick=hide;c.querySelector('[data-more]').onclick=()=>{hide();FP.legal('05')}};
+    c.querySelector('[data-ok]').onclick=hide;c.querySelector('[data-more]').onclick=()=>{hide();FP.legal('storage')}};
   setTimeout(show,2500)};
 /* ---------- номер версии и окно «Что нового» ----------
    При каждом выпуске: поднять FP.VERSION и заменить пункты FP.NEWS (3–5 пунктов). Окно показывается один раз на версию. */
@@ -388,10 +371,9 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['nav','Низ раздела как в АиДП','крупные карточки «Предыдущий раздел – В начало – Следующий раздел», при наведении карточка приподнимается и подсвечивается.'],
-  ['text','Короче подвал','в подвале – логотип, «Правовая информация» и знак ©, без лишнего текста.'],
-  ['star','Семестры в шапке','на главной разделы разделены на 2 и 3 семестр, правовая информация – в подвале.'],
-  ['plan','Формула полёта – Направления','так теперь подписан логотип в шапке и в боковой панели.']];
+  ['nav','Правовая информация как в АиДП','в подвале раздела кнопка плавно раскрывает текст; на главной – небольшая ссылка внизу, она открывает окно.'],
+  ['text','Правообладатели','указаны двое: Назаркин М. Д. и Тимофеев В. И. – в тексте, в подвале и в боковой панели.'],
+  ['star','Что хранится в браузере','в тексте перечислено всё, что сайт запоминает на Вашем устройстве, и сторонние компоненты с лицензиями.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -402,11 +384,14 @@ FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return
   const show=()=>{if(root.classList.contains('lecture'))return;if(document.getElementById('fpIntro')){setTimeout(show,1500);return}
     document.body.appendChild(ov);document.addEventListener('keydown',onKey);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')))};
   setTimeout(show,2200)};
-FP.footer = ()=>`<footer class="foot"><div class="foot-row">
+FP.footer = (home)=>`<footer class="foot"><div class="foot-row">
   <a class="foot-brand" href="index.html">${FP.logo()}<span>Формула полёта</span></a>
-  <button class="foot-legal" type="button" onclick="FP.legal()">Правовая информация<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  ${home?'<button class="home-legal" type="button" onclick="FP.legal()">Правовая информация</button>':'<button class="foot-legal" type="button" aria-expanded="false" aria-controls="footMore" onclick="FP.footMore(this)">Правовая информация<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'}
   <span class="foot-alpha">АЛЬФА версия ${FP.VERSION}</span>
-  <span class="foot-c">© 2026 М.&nbsp;Д.&nbsp;Назаркин. Все права защищены</span></div></footer>`;
+  <span class="foot-c">${FP.CR}</span></div>
+  ${home?'':`<div class="foot-more" id="footMore"><div><div class="foot-body">${FP.LEGAL}</div></div></div>`}</footer>`;
+FP.footMore=b=>{const m=document.getElementById('footMore'),o=!m.classList.contains('open');m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.classList.toggle('open',o);
+  if(o)setTimeout(()=>m.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'}),350)};
 
 /* ---------- графики ---------- */
 FP.plot = (svg,o)=>{

@@ -356,7 +356,7 @@ const {f,ISA}=FP;
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 FP.chrome({lecture:false,side:false});
 FP.head();
-document.getElementById('foot').innerHTML=FP.footer();
+document.getElementById('foot').innerHTML=FP.footer(true);
 /* «Продолжить» – последний открытый раздел */
 {const l=FP.store.json('fp-meteo-last',null),b=document.getElementById('ctaGo');if(l&&l.href&&b){b.href=l.href;b.removeAttribute('data-intro');b.innerHTML=`<span class="cg-k">Продолжить</span><span class="cg-t">${l.n} ${l.title}</span>`;b.classList.add('cta-go');b.title='Последний открытый раздел';
   b.insertAdjacentHTML('afterend','<a class="btn" href="t1.html" data-intro>Раздел 1</a>')}}
