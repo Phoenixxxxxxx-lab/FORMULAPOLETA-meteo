@@ -925,3 +925,8 @@ html:not(.tt-show) .topbar .to-top{width:0!important;min-width:0;padding:0!impor
 .pane{container-type:inline-size}
 @container (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
 .pane table{max-width:100%}
+
+/* ===== 3.8: бегунки вкладок и режимов – прозрачный «мыльный пузырь», как капля в меню ===== */
+html[data-glass="on"] .sl:not(.theme-sw)>.sl-ind,html[data-glass="on"] .sl.drag:not(.theme-sw)>.sl-ind{background:var(--lg-ov,none) 0 0/100% 100% no-repeat rgba(255,255,255,.02);
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.2)}
+:root[data-theme="light"][data-glass="on"] .sl:not(.theme-sw)>.sl-ind,:root[data-theme="light"][data-glass="on"] .sl.drag:not(.theme-sw)>.sl-ind{background-color:rgba(255,255,255,.12);box-shadow:0 10px 24px -10px rgba(20,25,40,.3),0 1px 2px rgba(20,25,40,.12)}
