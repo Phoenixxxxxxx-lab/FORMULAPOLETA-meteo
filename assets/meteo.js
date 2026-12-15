@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.16';FP.VDATE='15.12.2026';FP.VTIME='17:50'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.17';FP.VDATE='15.12.2026';FP.VTIME='19:30'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -379,10 +379,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['doc','Окно материала как в АиДП','размеры шрифта, отступы, заголовки и окно сделаны по образцу «Аэродинамики».'],
-  ['star','Модели на графите','модели в тексте – в тёмных рамках, как в АиДП, в светлой и тёмной теме.'],
-  ['tag','Курсив «Направления»','в «Настройках» – переключатель курсива для подписи под логотипом.'],
-  ['nav','Кнопки-кружки','кнопки вверху раскрываются при наведении и сворачиваются через 2 секунды.']];
+  ['star','1.3 в 3D','подраздел «Строение атмосферы» переписан по шагам, с объёмными моделями.'],
+  ['nav','Лифт в стратосферу','поднимитесь от земли до 100 км мимо самолётов, зонда, стратостата и метеоров.'],
+  ['doc','Бытовые примеры','плита и кастрюля, дым под потолком, стопка подушек – чтобы понять слои атмосферы.'],
+  ['tag','Нарисуйте профиль','мини-игра: нарисуйте температуру по высоте и сравните с моделью.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;

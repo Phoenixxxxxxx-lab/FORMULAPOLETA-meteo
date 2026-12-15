@@ -15,6 +15,7 @@
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{if(window.FP)FP.typeset(document.body)})}}};</script>
 <script src="assets/tex-svg.js" async></script>
 <script src="assets/three.min.js"></script>
+<script src="assets/meteo-3d.js"></script>
 <script src="assets/meteo.js"></script>
 <style>
 .col{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -323,6 +324,24 @@ table.var svg.mi{width:22px;height:22px;margin-right:6px}
 .breath .box{fill:color-mix(in srgb,var(--ink) 3%,transparent);stroke:var(--line);stroke-width:1.5}
 .breath .d{transition:opacity .3s}.breath .d.n2{opacity:.6}
 .h4{font-size:1.05rem;margin:0 0 10px}
+/* 3D-модели (1.3 и далее) */
+.f3{position:relative;height:min(60vh,440px);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 15%,#171b21,#08090A)}
+.m3.tall{height:min(74vh,580px)}
+.f3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}.f3-cv.drag{cursor:grabbing}
+.f3-lab{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.f3-t{position:absolute;left:0;top:0;font-size:.64rem;font-weight:600;line-height:1.25;color:#fff;background:rgba(11,11,12,.66);padding:3px 7px;border-radius:7px;white-space:nowrap;transition:opacity .25s;will-change:transform}
+.f3-t.f3-sm{background:none;color:#B9C7DC;font-weight:500;text-shadow:0 1px 3px #000}.f3-t.f3-l{color:#0B0B0C;background:#C6F432}
+.f3-hint{position:absolute;right:10px;bottom:8px;font-size:.64rem;color:#8D99AE;pointer-events:none}
+.f3-no{display:grid;place-items:center;padding:20px;color:#8D99AE;text-align:center}
+.m3w .m-body{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.m3w .m-col{display:grid;gap:12px;align-content:start}.m3w .m-btns{margin-top:0}
+.m3stops .btn{min-height:32px!important;padding:5px 11px!important;font-size:.72rem!important}
+.m3seg{flex-wrap:wrap}.m3seg button{color:#B9C7DC}.m3seg button[aria-pressed="true"]{background:#C6F432;color:#0B0B0C}
+.m-state .m3h{display:block;margin-top:8px}.m-state .m3h b{display:inline;font-size:.84rem}.m-state span+span{display:block;margin-top:6px}
+.m3p .gl,.m3d .gl{stroke:rgba(255,255,255,.08)}.m3p text,.m3d text{fill:#8D99AE;font-size:9px}.m3d text{font-size:11px}
+.m3p path.a{fill:none;stroke:#C6F432;stroke-width:2.2}.m3p path.b{fill:none;stroke:#8D99AE;stroke-width:1.5;stroke-dasharray:4 3}.m3p .dot{fill:#C6F432;stroke:#08090A;stroke-width:2}
+.m3d{touch-action:none;cursor:crosshair;max-height:440px}.m3d .bg{fill:rgba(255,255,255,.03)}.m3d .me{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.m3d .ok{fill:none;stroke:#C6F432;stroke-width:2.5}.m3d .ly{fill:#C6F432;font-size:10px}
+@media (max-width:900px){.m3w .m-body{grid-template-columns:1fr}.f3{height:360px}.m3.tall{height:460px}}
 </style>
 </head>
 <body>
@@ -1100,37 +1119,346 @@ const LAY=[[0,11,'Тропосфера','Нижний основной слой.
  [12,50,'Стратосфера','До 20–25 км температура почти постоянна (−56,5 °C в СА), выше растёт почти до 0 °C из-за поглощения ультрафиолета озоном. Ничтожное содержание водяного пара, малая турбулентность, облака редки: перламутровые облака на высотах 20–30 км. Озоносфера с максимумом на 20–25 км.'],
  [50,85,'Мезосфера','Над стратопаузой (≈ 50–55 км, максимум температуры около 0 °C) температура падает со средним градиентом 0,25–0,3 °C на 100 м. Основной процесс – лучистый теплообмен; фотохимические реакции вызывают свечение атмосферы. У верхней границы – мезопауза, самые низкие температуры в атмосфере, около −90 °C, и серебристые облака.'],
  [85,100,'Термосфера','Температура растёт с высотой и на 200–300 км достигает порядка 1500 К. Под действием ультрафиолетового и рентгеновского излучения Солнца газы ионизированы – здесь лежат основные области ионосферы. На высоте 100 км проходит линия Кармана – условная граница атмосферы и космоса. Выше 800 км – экзосфера.']];
+/* ---------- 1.3 (по шагам, 3D-модели) ---------- */
+/* давление по высоте: гидростатика с профилем температуры TP (шаг 100 м) */
+const PT13=(()=>{const a=[1013.25];let p=1013.25;for(let i=1;i<=1300;i++){const h=(i-.5)*.1;p*=Math.exp(-9.80665*100/(287.05*(tAt(h)+273.15)));a.push(p)}return a})();
+const pAt=h=>{const x=Math.max(0,Math.min(129.9,h))*10,i=Math.floor(x),k=x-i;return PT13[i]*(1-k)+PT13[i+1]*k};
+/* высота тропопаузы по широте и сезону (средние значения по лекции: 16–18 / 10–12 / 8–10 км) */
+const HT13=(lat,sea)=>{const l=Math.abs(lat);let h=l<=20?17:l<=40?17-(l-20)/20*5.5:l<=60?11.5-(l-40)/20*1.5:Math.max(8.5,10-(l-60)/30*1.5);return h+(sea==='s'?(l<25?.3:.7):sea==='w'?(l<25?-.3:-.7):0)};
+const SM13=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const M3=(key,title,try_,side,cls='')=>`<div class="m12 glass pad m3w" data-m3="${key}">${MHEAD(title,try_)}<div class="m-body"><div class="m3 ${cls}" data-v></div><div class="m-col">${side}</div></div></div>`;
+const SEG13=(name,opts,cur)=>`<div class="seg m3seg" data-seg="${name}" role="group">${opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')}</div>`;
+const segOn=(m,name,fn)=>{const g=m.querySelector(`[data-seg="${name}"]`);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)})};
+/* маленький график профиля температуры */
+const PROF13=o=>{const W=230,Hh=250,ml=30,mr=8,mt=8,mb=26,pw=W-ml-mr,ph=Hh-mt-mb,hm=o.hmax||100,t0=o.t0??-100,t1=o.t1??20,X=t=>ml+(t-t0)/(t1-t0)*pw,Y=h=>mt+ph-h/hm*ph;
+ let s=`<svg class="m-svg m3p" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${o.aria||'Профиль температуры по высоте'}">`;
+ (o.hticks||[0,20,40,60,80,100]).forEach(h=>{s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(h)}" y2="${Y(h)}" class="gl"/><text x="${ml-5}" y="${Y(h)+3}" text-anchor="end">${h}</text>`});
+ (o.tticks||[-80,-40,0]).forEach(t=>{s+=`<text x="${X(t)}" y="${Hh-12}" text-anchor="middle">${f(t)}</text>`});
+ s+=`<text x="${ml+pw/2}" y="${Hh-1}" text-anchor="middle">t, °C</text><text x="9" y="${mt+ph/2}" text-anchor="middle" transform="rotate(-90 9 ${mt+ph/2})">H, км</text>`;
+ o.lines.forEach(l=>{s+=`<path class="${l.c}" d="${l.pts.map((p,i)=>(i?'L':'M')+X(p[1]).toFixed(1)+' '+Y(Math.min(hm,p[0])).toFixed(1)).join('')}"/>`});
+ if(o.dot)s+=`<circle cx="${X(o.dot[1])}" cy="${Y(o.dot[0])}" r="5" class="dot"/>`;return s+'</svg>'};
+const TPL=hm=>{const a=[];for(let h=0;h<=hm;h+=.5)a.push([h,tAt(h)]);return a};
+
+/* ---------- 3D: лифт в стратосферу ---------- */
+const HER13=[['da40',1.6,1.15,'DA 40 NG','Учебные полёты – в нижней тропосфере, в самой «погоде»: облака, ветер, болтанка, обледенение.'],
+ ['ssj',11,1.7,'SSJ 100','Крейсерский эшелон около 10–12 км – у самой тропопаузы.'],
+ ['wide',12.6,2.3,'Дальнемагистральный лайнер','Большие лайнеры к концу полёта, когда топливо выработано, поднимаются до 12–13 км.'],
+ ['sst',18,2.1,'Сверхзвуковой лайнер','Пассажирский сверхзвуковой лайнер летал на высотах до 18 км – уже в стратосфере, выше погоды.'],
+ ['mig',20,1.6,'Высотный перехватчик','Высотные перехватчики способны работать на высотах около 20 км.'],
+ ['recon',21.5,2.1,'Высотный разведчик','Самолёты с очень длинным крылом летают на 20–21 км: воздух там примерно в 14 раз реже, чем у земли.'],
+ ['sonde',32,1.7,'Радиозонд','Шар-зонд поднимает датчики температуры, давления и влажности. С высотой шар раздувается и на 30–35 км лопается.'],
+ ['strato',39,2.8,'Стратостат','Из капсулы стратостата в 2012 году был совершён прыжок с парашютом с высоты около 39 км, в 2014 году – около 41 км.']];
+function lift13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]'),pr=m.querySelector('[data-prof]'),rg=m.querySelector('#l13');let H=0,play=0,last=-1;
+ const upd=()=>{out(m,'l13',`${f(H,1)} км`);const k=Math.round(H*10);if(k===last)return;last=k;
+  const l=LAY.find(x=>H<x[1])||LAY[LAY.length-1],p=pAt(H),hero=HER13.find(x=>Math.abs(x[1]-H)<1.6)||(H>=78&&H<=88?[0,0,0,'Серебристые облака','На 80–85 км, у мезопаузы, летом бывают видны светящиеся серебристые облака – самые высокие облака Земли.']:H>=88&&H<99?[0,0,0,'Метеоры','Метеорные тела врезаются в разрежённый воздух и сгорают на высотах 80–110 км.']:H>=99?[0,0,0,'Линия Кармана','Условная граница атмосферы и космоса – 100 км. Выше – полярные сияния, а ещё выше, около 400 км, летает МКС.']:H<9&&H>6?[0,0,0,'Эверест','Высочайшая гора Земли – 8,8 км. Её вершина лежит в средней тропосфере.']:null);
+  st.innerHTML=`<b>${l[2]} – ${f(H,1)} км</b><span>t ≈ ${f(tAt(H),0)} °C, p ≈ ${p>=10?f(p,0):f(p,p>=1?1:3)} гПа. Ниже Вас – ${f(Math.min(99.99,(1-p/1013.25)*100),H>30?2:0)} % всей массы воздуха.</span>${hero?`<span class="m3h"><b>${hero[3]}.</b> ${hero[4]}</span>`:''}`;
+  pr.innerHTML=PROF13({lines:[{c:'a',pts:TPL(100)}],dot:[H,tAt(H)]})};
+ bind(m,()=>{H=vals(m,['l13'])[0];play=0;m.querySelector('[data-go]').setAttribute('aria-pressed','false');upd()});
+ m.querySelector('[data-go]').addEventListener('click',e=>{play=play?0:1;if(play&&H>99.5)H=0;e.currentTarget.setAttribute('aria-pressed',!!play);F3D.kick&&F3D.kick()});
+ m.querySelector('[data-stops]').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;play=0;H=+b.dataset.h;rg.value=H;upd()});
+ F3D.lazy(host,h=>{const T=F3D.T,v=F3D.view(h,{fov:44,dist:9,yaw:.9,pitch:.16,minP:-.4,maxP:.95}),S=v.S;
+  const gr=new T.Mesh(new T.CircleGeometry(70,72),new T.MeshStandardMaterial({color:0x31523A,roughness:1}));gr.rotation.x=-Math.PI/2;S.add(gr);
+  const sea=new T.Mesh(new T.CircleGeometry(26,48,0,2.2),new T.MeshStandardMaterial({color:0x1F4E79,roughness:.9}));sea.rotation.x=-Math.PI/2;sea.position.set(6,.01,8);S.add(sea);
+  const tube=new T.Mesh(new T.CylinderGeometry(.05,.05,104,8),new T.MeshBasicMaterial({color:0xC6F432,transparent:true,opacity:.35}));tube.position.y=52;S.add(tube);
+  const cab=new T.Group(),cbm=new T.Mesh(new T.BoxGeometry(.5,.6,.5),new T.MeshStandardMaterial({color:0xC6F432,transparent:true,opacity:.2,roughness:.1}));cab.add(cbm,new T.LineSegments(new T.EdgesGeometry(cbm.geometry),new T.LineBasicMaterial({color:0xC6F432})));S.add(cab);
+  v.label('Вы здесь',cab,[0,.55,0],'f3-l');
+  [[11,'Тропопауза ≈ 11 км'],[50,'Стратопауза ≈ 50 км'],[85,'Мезопауза ≈ 85 км'],[100,'Линия Кармана – 100 км']].forEach(([hh,t])=>{const d=new T.Mesh(new T.RingGeometry(.9,6.5,72),new T.MeshBasicMaterial({color:hh===100?0xC6F432:0x9FB4D8,transparent:true,opacity:hh===100?.2:.09,side:T.DoubleSide,depthWrite:false}));d.rotation.x=-Math.PI/2;d.position.y=hh;S.add(d);v.label(t,[-5.2,hh,-3.2],null,'f3-sm')});
+  const oz=new T.Mesh(new T.CylinderGeometry(6,6,15,48,1,true),new T.MeshBasicMaterial({color:0xA78BFA,transparent:true,opacity:.07,side:T.DoubleSide,depthWrite:false}));oz.position.y=27.5;S.add(oz);v.label('Озоновый слой',[4.4,27,4.4],null,'f3-sm');
+  const ev=F3D.B.everest();ev.scale.set(5.5,8.85,5.5);ev.position.set(-13,0,-11);S.add(ev);v.label('Эверест 8,8 км',[-13,9.2,-11],null,'f3-sm');
+  const R=RNG(13);for(let i=0;i<9;i++){const c=F3D.hero('cloud',2+R()*1.6,14,1+i*7),a=R()*6.28,r=3.2+R()*7;c.position.set(Math.cos(a)*r,1.2+R()*5.5,Math.sin(a)*r);S.add(c)}
+  const hs=HER13.map((x,i)=>{const g=F3D.hero(x[0],x[2]),a=i*2.35+.6;g.userData.a=a;g.userData.h=x[1];g.userData.k=x[0];S.add(g);v.label(`${x[3]}, ${f(x[1],x[1]%1?1:0)} км`,g,[0,x[2]*.45,0]);return g});
+  const sonde=hs[6];
+  const iss=F3D.hero('iss',2.6);iss.position.set(2,106,-2);S.add(iss);v.label('МКС – на самом деле около 400 км',iss,[0,1.2,0]);
+  {const n=1600,g=new T.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++){const u=R()*2-1,t=R()*6.283,q=Math.sqrt(1-u*u);a.set([q*Math.cos(t)*500,Math.abs(u)*500+40,q*Math.sin(t)*500],i*3)}
+   g.setAttribute('position',new T.BufferAttribute(a,3));var stars=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:1.6,sizeAttenuation:false,transparent:true,opacity:0,depthWrite:false}));S.add(stars)}
+  {const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.strokeStyle='rgba(190,225,255,.5)';for(let i=0;i<70;i++){g.lineWidth=1+R()*2.5;g.beginPath();const y0=R()*512;for(let x=0;x<=512;x+=16)g.lineTo(x,y0+Math.sin(x/40+i)*10+R()*3);g.stroke()}
+   const tx=new T.CanvasTexture(c);const nl=new T.Mesh(new T.RingGeometry(1.2,9,64),new T.MeshBasicMaterial({map:tx,transparent:true,opacity:.7,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));nl.rotation.x=-Math.PI/2;nl.position.y=83;S.add(nl);v.label('Серебристые облака',[5.5,83.5,-5],null,'f3-sm')}
+  const aur=[];{const c=document.createElement('canvas');c.width=8;c.height=256;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'rgba(170,80,255,0)');gr.addColorStop(.5,'rgba(120,255,160,.55)');gr.addColorStop(1,'rgba(60,255,120,0)');g.fillStyle=gr;g.fillRect(0,0,8,256);const tx=new T.CanvasTexture(c);
+   for(let i=0;i<3;i++){const p=new T.Mesh(new T.PlaneGeometry(22,16,40,1),new T.MeshBasicMaterial({map:tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));p.position.set(-6+i*3,111,-9-i*2);p.rotation.y=.3*i;S.add(p);aur.push(p)}}
+  const met=[];const glow=F3D.dot('rgba(255,236,190,1)','rgba(255,150,60,0)');for(let i=0;i<6;i++){const s=new T.Sprite(new T.SpriteMaterial({map:glow,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));s.scale.setScalar(1.4);S.add(s);
+   const tr=new T.Mesh(new T.CylinderGeometry(.06,.005,5,6,1,true),new T.MeshBasicMaterial({color:0xFFC46B,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}));S.add(tr);met.push({s,tr,on:0})}
+  const D=new T.Vector3(-.35,-1,.2).normalize(),UP=new T.Vector3(0,1,0);let tm=0;
+  const sky=[[0,0x7FB2E5],[8,0x4A7FC4],[16,0x24457E],[30,0x0F1D3D],[50,0x070B18],[80,0x040509]].map(x=>[x[0],new T.Color(x[1])]);S.background=new T.Color();
+  v.tick=(t,dt)=>{if(play&&!F3D.rm()){H=Math.min(100,H+dt*(H<25?2.2:4.5));rg.value=H;upd();if(H>=100){play=0;m.querySelector('[data-go]').setAttribute('aria-pressed','false')}}
+   cab.position.y=H;v.orb.gt.set(0,H+.6,0);
+   let i=0;while(i<sky.length-1&&H>sky[i+1][0])i++;const a=sky[i],b=sky[Math.min(i+1,sky.length-1)];S.background.copy(a[1]).lerp(b[1],b===a?0:Math.min(1,(H-a[0])/(b[0]-a[0])));
+   stars.material.opacity=SM13(18,55,H);
+   hs.forEach((g,j)=>{const k=g.userData.k,air=!/sonde|strato/.test(k),a=g.userData.a+(air&&!F3D.rm()?t*.06:0),r=2.6+j%3*.5;g.position.set(Math.cos(a)*r,g.userData.h+Math.sin(t*.8+j)*.08,Math.sin(a)*r);if(air)g.rotation.y=-a;F3D.spin(g,dt)});
+   const bl=sonde.userData.inner.userData.ball;bl.visible=H<33.5;
+   aur.forEach((p,j)=>{const ps=p.geometry.attributes.position;for(let q=0;q<ps.count;q++){const x=ps.getX(q);ps.setZ(q,Math.sin(x*.35+t*.6+j)*1.2)}ps.needsUpdate=true;p.material.opacity=SM13(70,95,H)*.9});
+   tm-=dt;if(H>55&&tm<=0&&!F3D.rm()){tm=.8+Math.random()*1.4;const q=met.find(x=>!x.on);if(q){q.on=1;q.p=new T.Vector3((Math.random()-.5)*10+3,118,(Math.random()-.5)*8)}}
+   met.forEach(q=>{if(!q.on)return;q.p.addScaledVector(D,dt*26);const y=q.p.y,b=SM13(112,104,y)*SM13(78,86,y);q.s.position.copy(q.p);q.s.material.opacity=b;q.tr.material.opacity=b*.8;
+    q.tr.position.copy(q.p).addScaledVector(D,-2.5);q.tr.quaternion.setFromUnitVectors(UP,D.clone().negate());if(y<76){q.on=0;q.s.material.opacity=q.tr.material.opacity=0}})};
+  upd()});
+ upd()}
+
+/* ---------- 3D: плита и кастрюля ---------- */
+function stove13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]'),pr=m.querySelector('[data-prof]');let mode='b';
+ const txt=()=>{st.innerHTML=mode==='b'?`<b>Греем снизу – как в жизни</b><span>Солнце нагревает землю, земля – нижний воздух. Тёплые «пузыри» всплывают, остывая, а сверху опускается холодный воздух. Поэтому в тропосфере чем выше, тем холоднее.</span>`:`<b>Если бы грело сверху</b><span>Тёплый слой лежит наверху и не перемешивается: тёплому воздуху незачем подниматься. Профиль температуры перевернулся бы – наверху тепло, внизу холодно. В тропосфере так не бывает надолго, а вот в стратосфере похожее есть: её греет озон сверху (шаг 4).</span>`;
+  pr.innerHTML=PROF13({hmax:10,t0:-60,t1:30,hticks:[0,2,4,6,8,10],tticks:[-40,-20,0,20],lines:[{c:mode==='b'?'a':'b',pts:[[0,15],[10,-50]]},{c:mode==='t'?'a':'b',pts:[[0,-30],[10,20]]}],aria:'Профиль температуры при нагреве снизу и сверху'})};
+ segOn(m,'heat',x=>{mode=x;txt()});txt();
+ F3D.lazy(host,h=>{const T=F3D.T,v=F3D.view(h,{dist:10.5,yaw:.12,pitch:.3,target:[0,1.6,0]}),S=v.S,M=F3D.M;
+  const sb=new T.Mesh(new T.BoxGeometry(2.8,.5,2.4),M.dark);sb.position.set(-2.6,.25,0);S.add(sb);
+  const burn=new T.Mesh(new T.TorusGeometry(.72,.07,10,40),new T.MeshStandardMaterial({color:0x331100,emissive:0xFF5A1F,emissiveIntensity:1.4}));burn.rotation.x=Math.PI/2;burn.position.set(-2.6,.53,0);burn.scale.setScalar(1.6);S.add(burn);
+  const pot=new T.Mesh(new T.CylinderGeometry(1,1,2,40,1,true),new T.MeshStandardMaterial({color:0x9AA2AA,metalness:.8,roughness:.3,side:T.DoubleSide,transparent:true,opacity:.35,depthWrite:false}));pot.position.set(-2.6,1.6,0);S.add(pot);
+  const pb=new T.Mesh(new T.CircleGeometry(1,40),M.metal);pb.rotation.x=-Math.PI/2;pb.position.set(-2.6,.6,0);S.add(pb);
+  const lamp=new T.Mesh(new T.SphereGeometry(.35,20,14),new T.MeshStandardMaterial({color:0x332200,emissive:0xFFB347,emissiveIntensity:2}));lamp.position.set(-2.6,3.4,0);S.add(lamp);
+  const soil=new T.Mesh(new T.BoxGeometry(3.4,.35,2.4),new T.MeshStandardMaterial({color:0x5C4A2E,roughness:1}));soil.position.set(2.5,.17,0);S.add(soil);
+  const grass=new T.Mesh(new T.BoxGeometry(3.4,.04,2.4),new T.MeshStandardMaterial({color:0x3E6B3A,roughness:1,emissive:0xFF4A10,emissiveIntensity:0}));grass.position.set(2.5,.37,0);S.add(grass);
+  const air=new T.Mesh(new T.BoxGeometry(3.4,3.1,2.4),new T.MeshBasicMaterial({color:0x9FC3FF,transparent:true,opacity:.05,depthWrite:false}));air.position.set(2.5,1.95,0);S.add(air);
+  S.add(new T.LineSegments(new T.EdgesGeometry(air.geometry),new T.LineBasicMaterial({color:0x5E6F86})).translateX(2.5).translateY(1.95));
+  const sun=new T.Sprite(new T.SpriteMaterial({map:F3D.dot('rgba(255,248,220,1)','rgba(255,200,80,0)'),blending:T.AdditiveBlending,depthWrite:false}));sun.scale.setScalar(2.2);sun.position.set(5.2,5.6,-2);S.add(sun);
+  const rays=new T.Group();for(let i=0;i<5;i++){const tx=1.3+i*.55,g=new T.BufferGeometry().setFromPoints([sun.position.clone(),new T.Vector3(tx,.4,(i%2-.5)*1.2)]);rays.add(new T.Line(g,new T.LineDashedMaterial({color:0xFFE08A,dashSize:.18,gapSize:.12,transparent:true,opacity:.7})).computeLineDistances())}S.add(rays);
+  v.label('Кастрюля на плите',[-2.6,2.95,1],null,'f3-sm');v.label('Воздух над землёй',[2.5,3.85,1],null,'f3-sm');v.label('Солнце',sun,[0,1.1,0],'f3-sm');
+  const mk=(n,cx,y0,y1,w,d,cyl)=>{const g=new T.BufferGeometry(),a=new Float32Array(n*3),c=new Float32Array(n*3);g.setAttribute('position',new T.BufferAttribute(a,3));g.setAttribute('color',new T.BufferAttribute(c,3));
+   const pts=new T.Points(g,new T.PointsMaterial({size:.16,vertexColors:true,map:F3D.dot(),transparent:true,depthWrite:false,alphaTest:.05}));S.add(pts);
+   const P=[];for(let i=0;i<n;i++)P.push({u:Math.random(),w:Math.random(),z:Math.random(),T:.5});return {g,a,c,P,cx,y0,y1,w,d,cyl}};
+  const sys=[mk(420,-2.6,.68,2.5,1.9,1.9,1),mk(520,2.5,.45,3.45,3.3,2.3,0)];
+  const C1=new T.Color(0x4D8DFF),C2=new T.Color(0xFF6A2A),cc=new T.Color();
+  v.tick=(t,dt)=>{const b=mode==='b';burn.material.emissiveIntensity=b?1.4:0;lamp.visible=!b;rays.visible=b;grass.material.emissiveIntensity=b?.35+Math.sin(t*2)*.05:0;
+   const sp=F3D.rm()?.25:1;
+   sys.forEach(s=>{s.P.forEach((p,i)=>{let du=0,dw=0;if(b){du=Math.PI*Math.sin(2*Math.PI*p.u)*Math.cos(Math.PI*p.w)*.045;dw=-2*Math.PI*Math.cos(2*Math.PI*p.u)*Math.sin(Math.PI*p.w)*.045}
+     p.u=Math.min(.999,Math.max(.001,p.u+(du*sp+(Math.random()-.5)*.02)*dt*3));p.w=Math.min(.999,Math.max(.001,p.w+(dw*sp+(Math.random()-.5)*.02)*dt*3));
+     const tf=b?1-p.w:p.w;p.T+=(tf-p.T)*Math.min(1,dt*(b?.9:3));if(b&&p.w<.06)p.T=1;
+     let x=s.cx+(p.u-.5)*s.w,z=(p.z-.5)*s.d;if(s.cyl){const ox=(p.u-.5)*2,zz=Math.sqrt(Math.max(0,1-ox*ox));z*=zz}
+     s.a[i*3]=x;s.a[i*3+1]=s.y0+p.w*(s.y1-s.y0);s.a[i*3+2]=z;cc.copy(C1).lerp(C2,Math.max(0,Math.min(1,p.T)));s.c[i*3]=cc.r;s.c[i*3+1]=cc.g;s.c[i*3+2]=cc.b});
+    s.g.attributes.position.needsUpdate=s.g.attributes.color.needsUpdate=true})}})}
+
+/* ---------- 3D: наковальня у тропопаузы ---------- */
+function anvil13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]');let lat=60,sea='s',ht=HT13(60,'s'),grow=0,tpL=null;
+ const PL={0:'экватор',44:'Сочи',60:'Санкт-Петербург',69:'Мурманск'};
+ const upd=()=>{[lat]=vals(m,['a13']);ht=HT13(lat,sea);out(m,'a13',`${f(lat)}° с. ш.`);const fl=10.67,above=fl>ht+.2,near=Math.abs(fl-ht)<=.2;
+  st.innerHTML=`<b>Тропопауза ≈ ${f(ht,1)} км</b><span>${sea==='s'?'Летом':'Зимой'} на широте ${f(lat)}°. Вершина грозового облака упирается в тропопаузу и растекается «наковальней».</span><span>SSJ 100 на эшелоне 350 (10,7 км) ${near?'идёт почти по тропопаузе':above?'летит над тропопаузой, в нижней стратосфере: облака и болтанка – ниже':'летит под тропопаузой: облака могут подниматься выше самолёта, грозы приходится обходить'}.</span>`;
+  if(tpL)tpL.el.innerHTML=`Тропопауза ${f(ht,1)} км`};
+ bind(m,upd);segOn(m,'sea',x=>{sea=x;upd()});
+ m.querySelector('[data-pl]').addEventListener('click',e=>{const b=e.target.closest('[data-lat]');if(!b)return;m.querySelector('#a13').value=b.dataset.lat;upd()});
+ m.querySelector('[data-grow]').addEventListener('click',()=>{grow=0});
+ F3D.lazy(host,h=>{const T=F3D.T,K=.42,v=F3D.view(h,{dist:18,yaw:.55,pitch:.28,target:[1,3.6,0]}),S=v.S;S.background=new T.Color(0x4F7FBF);
+  const gr=new T.Mesh(new T.CircleGeometry(40,64),new T.MeshStandardMaterial({color:0x2E4A30,roughness:1}));gr.rotation.x=-Math.PI/2;S.add(gr);
+  const rl=new T.Group();for(let k=0;k<=20;k+=5){const tk=new T.Mesh(new T.BoxGeometry(.3,.03,.03),new T.MeshBasicMaterial({color:0xffffff}));tk.position.set(-7,k*K,-2);rl.add(tk);v.label(`${k} км`,[-7.4,k*K,-2],null,'f3-sm')}
+  const pole=new T.Mesh(new T.CylinderGeometry(.02,.02,20*K,6),new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.6}));pole.position.set(-7,10*K,-2);rl.add(pole);S.add(rl);
+  const tp=new T.Mesh(new T.PlaneGeometry(18,10),new T.MeshBasicMaterial({color:0xDDE8FF,transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false}));tp.rotation.x=-Math.PI/2;S.add(tp);
+  const tpe=new T.LineSegments(new T.EdgesGeometry(new T.PlaneGeometry(18,10)),new T.LineBasicMaterial({color:0xC6F432,transparent:true,opacity:.7}));tpe.rotation.x=-Math.PI/2;S.add(tpe);
+  tpL=v.label('',[6,0,-5],null,'f3-l');
+  const N=300,inst=new T.InstancedMesh(new T.SphereGeometry(1,14,10),F3D.M.cloud,N),R=RNG(7),D=[];for(let i=0;i<N;i++)D.push([i/N,R(),R(),R(),R()]);S.add(inst);
+  const ssj=F3D.hero('ssj',2.2);S.add(ssj);v.label('SSJ 100, 10,7 км',ssj,[0,.7,0]);
+  const q=new T.Object3D();
+  v.tick=(t,dt)=>{grow=Math.min(1,grow+dt/(F3D.rm()?1:9));const ty=ht*K;tp.position.y=tpe.position.y=ty;tpL.pos.set(6,ty+.1,-5);
+   D.forEach(([u,a,b,c,d],i)=>{let x,y,z,s;if(u<.6){const k=u/.6;y=K*(1.2+(ht-1.6)*k);const r=K*(1.2+b*1.6)*(.7+.5*k),an=a*6.283;x=Math.cos(an)*r*.8;z=Math.sin(an)*r*.8;s=K*(2+c*1.3)*(1-.25*k)}
+    else{const k=(u-.6)/.4;y=K*(ht-.35-c*1.3);x=K*(-3+k*(11+ht*.25)+(a-.5)*3);z=K*(b-.5)*(7+k*4);s=K*(1.5+d*1.3)}
+    const vis=SM13(u,u+.05,grow*1.05);q.position.set(x,y,z);q.scale.setScalar(Math.max(.001,s*vis));q.updateMatrix();inst.setMatrixAt(i,q.matrix)});inst.instanceMatrix.needsUpdate=true;
+   const sx=((t*1.6)%26)-13;ssj.position.set(sx,10.67*K,3.4);ssj.rotation.y=0};
+  upd()})}
+
+/* ---------- 3D: озоновый слой ---------- */
+function ozone13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]'),pr=m.querySelector('[data-prof]');let on=true,hits=[],cnt=0;
+ const NOZ=(()=>{const a=[];for(let h=0;h<=60;h+=.5)a.push([h,h<=11?tAt(h):h<=50?-56.5:-56.5-(h-50)*1.2]);return a})();
+ const txt=()=>{const g=hits.length?Math.round(hits.reduce((s,x)=>s+x,0)/hits.length*100):0;
+  st.innerHTML=on?`<b>Озон на месте</b><span>Ультрафиолет поглощается в слое 20–50 км, и этот слой нагревается: температура в стратосфере растёт до ≈0 °C у стратопаузы. До земли доходит ${f(g)} % лучей модели.</span>`:`<b>Озон убран (мысленный опыт)</b><span>Ультрафиолету не за что «зацепиться»: лучи доходят до земли (${f(g)} %), а стратосферу больше нечему греть – рост температуры исчезает (пунктир на графике – условный профиль).</span>`;
+  pr.innerHTML=PROF13({hmax:60,t0:-80,t1:20,hticks:[0,10,20,30,40,50,60],tticks:[-60,-30,0],lines:[{c:on?'a':'b',pts:TPL(60)},{c:on?'b':'a',pts:NOZ}],aria:'Профиль температуры с озоном и без'})};
+ segOn(m,'oz',x=>{on=x==='on';hits=[];txt()});txt();
+ F3D.lazy(host,h=>{const T=F3D.T,K=.12,v=F3D.view(h,{dist:12,yaw:.5,pitch:.16,target:[0,3.6,0]}),S=v.S;S.background=new T.Color(0x0B1630);
+  const gr=new T.Mesh(new T.CircleGeometry(30,48),new T.MeshStandardMaterial({color:0x35563C,roughness:1}));gr.rotation.x=-Math.PI/2;S.add(gr);
+  const man=F3D.hero('person',.75);man.position.set(0,.38,1);S.add(man);v.label('Человек на земле',man,[0,.55,0],'f3-sm');
+  const skin=new T.MeshStandardMaterial({color:0xD9DDE2,emissive:0x8B5CF6,emissiveIntensity:0});man.traverse(o=>{if(o.isMesh&&o.material!==F3D.M.white&&o.material!==F3D.M.gold)o.material=skin});
+  for(let k=0;k<=60;k+=10)v.label(`${k} км`,[-3.6,k*K,-1.6],null,'f3-sm');
+  const n=1400,g=new T.BufferGeometry(),a=new Float32Array(n*3),R=RNG(5);for(let i=0;i<n;i++){let hh;do{hh=25+(R()+R()+R()-1.5)*14}while(hh<12||hh>50);a.set([(R()-.5)*6,hh*K,(R()-.5)*3.4],i*3)}
+  g.setAttribute('position',new T.BufferAttribute(a,3));const ozp=new T.Points(g,new T.PointsMaterial({color:0xB79CFF,size:.05,transparent:true,opacity:.8,depthWrite:false}));S.add(ozp);
+  const warm=new T.Mesh(new T.BoxGeometry(6.2,30*K,3.6),new T.MeshBasicMaterial({color:0xFF7A2A,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));warm.position.y=35*K;S.add(warm);
+  v.label('Озоновый слой',[3.4,26*K,1.7],null,'f3-sm');
+  const dt0=F3D.dot('rgba(220,190,255,1)','rgba(140,90,255,0)'),fl=F3D.dot('rgba(255,200,120,1)','rgba(255,110,40,0)');
+  const ph=[];for(let i=0;i<70;i++){const s=new T.Sprite(new T.SpriteMaterial({map:dt0,blending:T.AdditiveBlending,depthWrite:false,transparent:true}));s.scale.setScalar(.2);s.visible=false;S.add(s);ph.push({s,on:0,f:0})}
+  const fx=[];for(let i=0;i<30;i++){const s=new T.Sprite(new T.SpriteMaterial({map:fl,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));s.scale.setScalar(.5);S.add(s);fx.push({s,l:0})}
+  const dens=y=>{const hh=y/K;return Math.exp(-Math.pow((hh-25)/8,2))};let sp=0,heat=0,glowMan=0;
+  v.tick=(t,dt)=>{sp-=dt;if(sp<=0){sp=.07;const p=ph.find(x=>!x.on);if(p){p.on=1;p.s.visible=true;p.s.position.set((Math.random()-.5)*5,7.8,(Math.random()-.5)*2.6)}}
+   ph.forEach(p=>{if(!p.on)return;p.s.position.y-=dt*3.2;const y=p.s.position.y;if(on&&Math.random()<dens(y)*dt*2.6){p.on=0;p.s.visible=false;heat=Math.min(1,heat+.04);const q=fx.find(x=>x.l<=0);if(q){q.l=1;q.s.position.copy(p.s.position)}hits.push(0)}
+    else if(y<.4){p.on=0;p.s.visible=false;hits.push(1);if(Math.abs(p.s.position.x)<.9)glowMan=1}});
+   if(hits.length>100)hits.splice(0,hits.length-100);cnt+=dt;if(cnt>1){cnt=0;txt()}
+   fx.forEach(q=>{if(q.l<=0)return;q.l-=dt*1.6;q.s.material.opacity=Math.max(0,q.l)});
+   heat*=Math.pow(.6,dt);warm.material.opacity=on?.04+heat*.12:0;ozp.visible=on;glowMan*=Math.pow(.1,dt);skin.emissiveIntensity=glowMan*1.5}})}
+
+/* ---------- 3D: подушки давления ---------- */
+function pillow13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]');let Hs=0;
+ const HK=[0];for(let k=1;k<10;k++){const tg=1013.25*(1-k/10);let lo=0,hi=40;for(let j=0;j<40;j++){const mi=(lo+hi)/2;pAt(mi)>tg?lo=mi:hi=mi}HK.push(lo)}HK.push(HK[9]+5);
+ const upd=()=>{[Hs]=vals(m,['p13']);out(m,'p13',`${f(Hs,1)} км`);const p=pAt(Hs),up=p/1013.25*100;
+  st.innerHTML=`<b>Над Вами ${f(up,0)} % воздуха</b><span>Давление ≈ ${f(p,0)} гПа – это вес всех «подушек» воздуха над Вами. Каждая подушка в модели – десятая часть всей массы атмосферы. Нижние придавлены верхними и поэтому тонкие (меньше 1 км), верхние – пышные и толстые.</span>${Hs>=5.4&&Hs<=5.8?'<span>На высоте около 5,5 км над Вами ровно половина воздуха – давление вдвое меньше, чем у земли.</span>':''}`};
+ bind(m,upd);
+ F3D.lazy(host,h=>{const T=F3D.T,K=.42,v=F3D.view(h,{dist:17,yaw:.65,pitch:.15,target:[0,4.3,0]}),S=v.S;
+  const gr=new T.Mesh(new T.CircleGeometry(30,48),new T.MeshStandardMaterial({color:0x2C3A2E,roughness:1}));gr.rotation.x=-Math.PI/2;S.add(gr);
+  const geo=(()=>{const g=new T.SphereGeometry(1,40,20),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),sg=q=>Math.sign(q)*Math.pow(Math.abs(q),.32);p.setXYZ(i,sg(x),y,sg(z)*(1-.15*Math.abs(y)))}g.computeVertexNormals();return g})();
+  const mats=[new T.MeshStandardMaterial({color:0xF2F3EE,roughness:.85}),new T.MeshStandardMaterial({color:0xDDEBB0,roughness:.85})];
+  const pl=[];for(let k=0;k<10;k++){const a=HK[k],b=HK[k+1],th=(b-a)*K,mm=mats[k%2].clone();const pm=new T.Mesh(geo,mm);pm.scale.set(1.9,th/2*.94,1.3);pm.position.y=(a+b)/2*K;if(k===9){mm.transparent=true;mm.opacity=.7}S.add(pm);pl.push(pm);
+   v.label(k===9?'последние 10 % – до самого верха':'10 %',[2.05,(a+b)/2*K,1.3],null,'f3-sm')}
+  for(const k of[0,5,10,15])v.label(`${k} км`,[-2.8,k*K,-1.6],null,'f3-sm');
+  const line=new T.Mesh(new T.PlaneGeometry(5.2,3.4),new T.MeshBasicMaterial({color:0xC6F432,transparent:true,opacity:.18,side:T.DoubleSide,depthWrite:false}));line.rotation.x=-Math.PI/2;S.add(line);
+  const da=F3D.hero('da40',1.5),sj=F3D.hero('ssj',2.2);S.add(da,sj);const lb=v.label('Вы',da,[0,.6,0],'f3-l');
+  v.tick=(t,dt)=>{line.position.y=Hs*K;const pl_=Hs<6?da:sj;da.visible=pl_===da;sj.visible=pl_===sj;pl_.position.set(3.4,Hs*K+.3,0);pl_.rotation.y=-.6;F3D.spin(pl_,dt);lb.obj=pl_;
+   pl.forEach((p,k)=>{const above=HK[k+1]>Hs;p.material.emissive.setHex(above?0x2A3A08:0x000000);p.material.emissiveIntensity=above?.6:0;p.scale.x=1.9+Math.sin(t*1.2+k)*.015})};
+  upd()})}
+
+/* ---------- 3D: метеоры и серебристые облака ---------- */
+function meteor13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]');let fire=0,shown=0;
+ st.innerHTML='<b>Ночь, вид сбоку на высоты 60–120 км</b><span>Метеорное тело летит со скоростью десятков километров в секунду. Выше 110 км воздуха почти нет, и оно не светится. Ниже воздух плотнее: трение и сжатие раскаляют его, и на 80–110 км оно сгорает яркой вспышкой.</span>';
+ m.querySelector('[data-fire]').addEventListener('click',()=>{fire+=1});m.querySelector('[data-rain]').addEventListener('click',()=>{fire+=7});
+ F3D.lazy(host,h=>{const T=F3D.T,K=.1,v=F3D.view(h,{dist:17,yaw:.2,pitch:.08,target:[0,9,0],fov:48}),S=v.S;S.background=new T.Color(0x05070D);
+    {const n=1200,g=new T.BufferGeometry(),a=new Float32Array(n*3),R=RNG(3);for(let i=0;i<n;i++)a.set([(R()-.5)*120,6+R()*50,-30-R()*20],i*3);g.setAttribute('position',new T.BufferAttribute(a,3));S.add(new T.Points(g,new T.PointsMaterial({color:0xffffff,size:1.4,sizeAttenuation:false,transparent:true,opacity:.75})))}
+  for(const k of[60,70,80,90,100,110,120])v.label(`${k} км`,[-6,k*K,0],null,'f3-sm');
+  const km=new T.Mesh(new T.PlaneGeometry(20,8),new T.MeshBasicMaterial({color:0xC6F432,transparent:true,opacity:.08,side:T.DoubleSide,depthWrite:false}));km.rotation.x=-Math.PI/2;km.position.y=10;S.add(km);v.label('Линия Кармана, 100 км',[6,10.1,-2],null,'f3-l');
+  const c=document.createElement('canvas');c.width=c.height=512;const g2=c.getContext('2d'),R=RNG(9);for(let i=0;i<90;i++){g2.strokeStyle=`rgba(${170+R()*40|0},${215+R()*30|0},255,${.15+R()*.35})`;g2.lineWidth=1+R()*3;g2.beginPath();const y0=R()*512;for(let x=-20;x<=532;x+=12)g2.lineTo(x,y0+Math.sin(x/37+i*.7)*14);g2.stroke()}
+  const tx=new T.CanvasTexture(c);tx.wrapS=tx.wrapT=T.RepeatWrapping;const nl=new T.Mesh(new T.PlaneGeometry(22,8,1,1),new T.MeshBasicMaterial({map:tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,opacity:.9}));nl.rotation.x=-Math.PI/2;nl.position.y=8.3;S.add(nl);
+  v.label('Серебристые облака, 80–85 км',[-5,8.45,2.5],null,'f3-sm');
+  const glow=F3D.dot('rgba(255,245,210,1)','rgba(255,140,50,0)'),D=new T.Vector3(-.55,-.8,.12).normalize(),UP=new T.Vector3(0,1,0),ms=[];
+  for(let i=0;i<10;i++){const s=new T.Sprite(new T.SpriteMaterial({map:glow,blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));s.scale.setScalar(.9);S.add(s);
+   const tr=new T.Mesh(new T.CylinderGeometry(.05,.003,3.2,6,1,true),new T.MeshBasicMaterial({color:0xFFC879,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}));S.add(tr);ms.push({s,tr,on:0})}
+  let auto=1.2;
+  v.tick=(t,dt)=>{tx.offset.x=(t*.01)%1;auto-=dt;if(auto<=0&&!F3D.rm()){auto=2+Math.random()*2;fire++}
+   while(fire>0){const q=ms.find(x=>!x.on);fire--;if(!q)break;q.on=1;q.p=new T.Vector3(4+Math.random()*8,12.6+Math.random()*.8,(Math.random()-.5)*6);q.v=10+Math.random()*4;shown++}
+   ms.forEach(q=>{if(!q.on)return;q.p.addScaledVector(D,dt*q.v);const y=q.p.y/K,b=SM13(112,104,y)*SM13(77,86,y);q.s.position.copy(q.p);q.s.material.opacity=b;q.s.scale.setScalar(.5+b*.9);q.tr.material.opacity=b*.85;
+    q.tr.position.copy(q.p).addScaledVector(D,-1.6);q.tr.quaternion.setFromUnitVectors(UP,D.clone().negate());if(y<74){q.on=0;q.s.material.opacity=q.tr.material.opacity=0}})}})}
+
+/* ---------- 3D: ионосфера днём и ночью ---------- */
+function radio13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]');let day=true,setP=null;
+ const txt=()=>{st.innerHTML=day?'<b>День</b><span>Солнце ионизирует нижний слой D (60–90 км). Он поглощает короткие волны: сигнал наземной станции «вязнет» и до самолёта над океаном, за 3000 км, не доходит. Днём для дальней связи выбирают более высокие частоты.</span>':'<b>Ночь</b><span>Без Солнца слой D быстро исчезает. Короткие волны поднимаются до слоя F (200–400 км), отражаются от него, как от зеркала, и возвращаются к земле далеко за горизонтом – связь с самолётом над океаном есть.</span>';if(setP)setP()};
+ segOn(m,'dn',x=>{day=x==='d';txt()});txt();
+ F3D.lazy(host,h=>{const T=F3D.T,Rr=40,KM=Rr/6371,v=F3D.view(h,{dist:30,yaw:0,pitch:.22,target:[0,1.5,0],fov:40}),S=v.S;
+  const eg=new T.SphereGeometry(Rr,128,64,0,Math.PI*2,0,.7),col=[],ps=eg.attributes.position;for(let i=0;i<ps.count;i++){const land=ps.getX(i)<-4.5;col.push(...(land?[.16,.3,.16]:[.06,.16,.34]))}
+  eg.setAttribute('color',new T.Float32BufferAttribute(col,3));const earth=new T.Mesh(eg,new T.MeshStandardMaterial({vertexColors:true,roughness:.8}));earth.position.y=-Rr;S.add(earth);
+  const shell=(h0,h1,c,o)=>{const m_=new T.Mesh(new T.SphereGeometry(Rr+(h0+h1)/2*KM,96,24,0,Math.PI*2,0,.6),new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending}));m_.position.y=-Rr;S.add(m_);return m_};
+  const Dl=shell(60,90,0xFF8A3D,.16),El=shell(100,120,0x7FB3FF,.09),Fl=shell(250,350,0x9F7BFF,.11);
+  const pt=(a,hk)=>new T.Vector3(Math.sin(a)*(Rr+hk*KM),Math.cos(a)*(Rr+hk*KM)-Rr,0);
+  v.label('Слой D, 60–90 км',pt(-.42,75).add(new T.Vector3(0,0,1)),null,'f3-sm');const lD=v.labels[v.labels.length-1];v.label('Слой E, 100–120 км',pt(-.47,125),null,'f3-sm');v.label('Слой F, 200–400 км',pt(-.36,320),null,'f3-sm');
+  const tw=new T.Group(),mast=new T.Mesh(new T.CylinderGeometry(.03,.09,1.2,6),F3D.M.metal);mast.position.y=.6;tw.add(mast);tw.position.copy(pt(-.24,0));tw.rotation.z=.24;S.add(tw);v.label('Радиостанция',tw,[0,1.4,0]);
+  const pl=F3D.hero('ssj',1.4);pl.position.copy(pt(.24,0)).add(new T.Vector3(0,.5,0));pl.rotation.set(0,Math.PI,-.24);S.add(pl);v.label('SSJ 100 над океаном',pl,[0,.7,0]);
+  const lm=new T.LineDashedMaterial({color:0xC6F432,dashSize:.3,gapSize:.18}),path=new T.Line(new T.BufferGeometry(),lm);S.add(path);
+  const dot=new T.Sprite(new T.SpriteMaterial({map:F3D.dot('rgba(230,255,150,1)','rgba(198,244,50,0)'),blending:T.AdditiveBlending,depthWrite:false,transparent:true}));dot.scale.setScalar(.9);S.add(dot);
+  const sunL=v.sun;let P=[];const stars=(()=>{const n=600,g=new T.BufferGeometry(),a=new Float32Array(n*3),R=RNG(2);for(let i=0;i<n;i++)a.set([(R()-.5)*200,R()*80+5,-60-R()*30],i*3);g.setAttribute('position',new T.BufferAttribute(a,3));const p=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:1.3,sizeAttenuation:false}));S.add(p);return p})();
+  setP=()=>{const a0=-.24,a1=.24;P=day?[pt(a0,1),pt(-.17,40),pt(-.11,75)]:[pt(a0,1),pt(0,300),pt(a1,12)];
+   const pts=[];for(let i=0;i<P.length-1;i++)for(let k=0;k<=20;k++)pts.push(P[i].clone().lerp(P[i+1],k/20));path.geometry.dispose();path.geometry=new T.BufferGeometry().setFromPoints(pts);path.computeLineDistances();path.userData.pts=pts;
+   lm.color.setHex(day?0xFF8A3D:0xC6F432);Dl.visible=day;lD.hide=!day;S.background=new T.Color(day?0x3C6FB5:0x05070D);stars.visible=!day;sunL.intensity=day?1.35:.25};setP();
+  v.tick=(t)=>{const pts=path.userData.pts;if(!pts)return;const k=(t*.45)%1,i=Math.min(pts.length-1,Math.floor(k*pts.length));dot.position.copy(pts[i]);dot.material.opacity=day?Math.max(0,1-k*1.1):1}})}
+
+/* ---------- игра: нарисуй профиль ---------- */
+function draw13(m){const svg=m.querySelector('[data-draw]'),st=m.querySelector('[data-state]');const W=420,Hh=360,ml=40,mr=12,mt=12,mb=34,pw=W-ml-mr,ph=Hh-mt-mb,X=t=>ml+(t+110)/140*pw,Y=h=>mt+ph-h/100*ph,iX=x=>(x-ml)/pw*140-110,iY=y=>(mt+ph-y)/ph*100;
+ let U=new Array(101).fill(null),chk=false,dn=false;
+ const ren=()=>{let s=`<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" class="bg"/>`;[0,20,40,60,80,100].forEach(h=>{s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(h)}" y2="${Y(h)}" class="gl"/><text x="${ml-6}" y="${Y(h)+4}" text-anchor="end">${h}</text>`});
+  [-100,-80,-60,-40,-20,0,20].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${mt+ph}" class="gl"/><text x="${X(t)}" y="${Hh-16}" text-anchor="middle">${f(t)}</text>`});
+  s+=`<text x="${ml+pw/2}" y="${Hh-2}" text-anchor="middle">t, °C</text><text x="12" y="${mt+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${mt+ph/2})">H, км</text>`;
+  if(chk){s+=`<path class="ok" d="${TPL(100).map((p,i)=>(i?'L':'M')+X(p[1]).toFixed(1)+' '+Y(p[0]).toFixed(1)).join('')}"/>`;LAY.forEach(l=>{s+=`<text x="${ml+pw-6}" y="${(Y(l[0])+Y(Math.min(100,l[1])))/2+4}" text-anchor="end" class="ly">${l[2]}</text>`})}
+  let d='';U.forEach((t,h)=>{if(t===null)return;d+=(d&&U[h-1]!==null?'L':'M')+X(t).toFixed(1)+' '+Y(h).toFixed(1)});s+=`<path class="me" d="${d}"/>`;svg.innerHTML=s};
+ const put=e=>{const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*Hh,h=Math.round(iY(y));if(h<0||h>100)return;const t=Math.max(-110,Math.min(30,iX(x)));
+  if(put.lh!=null&&Math.abs(put.lh-h)>1){const a=Math.min(h,put.lh),b=Math.max(h,put.lh);for(let k=a;k<=b;k++)U[k]=put.lt+(t-put.lt)*(k-put.lh)/(h-put.lh)}U[h]=t;put.lh=h;put.lt=t;ren()};
+ svg.addEventListener('pointerdown',e=>{dn=true;put.lh=null;svg.setPointerCapture(e.pointerId);put(e)});svg.addEventListener('pointermove',e=>{if(dn)put(e)});svg.addEventListener('pointerup',()=>{dn=false});
+ m.querySelector('[data-check]').addEventListener('click',()=>{const n=U.filter(x=>x!==null).length;if(n<30){st.innerHTML='<b>Нарисуйте линию повыше</b><span>Проведите её хотя бы через треть высоты: от земли и как можно выше.</span>';return}
+  chk=true;let s=0,c=0;U.forEach((t,h)=>{if(t!==null){s+=Math.abs(t-tAt(h));c++}});const e=s/c;
+  st.innerHTML=`<b>${e<8?'Отлично!':e<16?'Хорошо, но есть неточности':'Есть над чем подумать'}</b><span>Средняя ошибка ≈ ${f(e,0)} °C. Лаймовая линия – профиль по стандартной и расширенной модели атмосферы: падение в тропосфере, рост в стратосфере, падение в мезосфере и снова рост в термосфере.</span>`;ren()});
+ m.querySelector('[data-clear]').addEventListener('click',()=>{U.fill(null);chk=false;st.innerHTML='<b>Нарисуйте профиль</b><span>Ведите линию снизу вверх: какой, по-Вашему, будет температура на каждой высоте?</span>';ren()});
+ st.innerHTML='<b>Нарисуйте профиль</b><span>Ведите линию снизу вверх: какой, по-Вашему, будет температура на каждой высоте?</span>';ren()}
+
+/* ---------- 3D (вкладка «Модель»): рейс Санкт-Петербург – Сочи ---------- */
+function route13(m){const host=m.querySelector('[data-v]'),st=m.querySelector('[data-state]');let q=0,sea='w';
+ const latAt=x=>59.9+(43.6-59.9)*x;
+ const upd=()=>{[q]=vals(m,['r13']);out(m,'r13',`${f(q)} %`);const la=latAt(q/100),ht=HT13(la,sea),fl=11.28;
+  st.innerHTML=`<b>Широта ${f(la,1)}°, тропопауза ≈ ${f(ht,1)} км</b><span>SSJ 100 на эшелоне 370 (11,3 км) ${fl>ht+.15?'летит в нижней стратосфере – над тропопаузой':Math.abs(fl-ht)<=.15?'идёт почти по тропопаузе – здесь возможны струйные течения и болтанка ясного неба':'летит в верхней тропосфере – под тропопаузой'}. ${sea==='w'?'Зимой':'Летом'} к югу тропопауза поднимается, и на постоянном эшелоне самолёт может перейти из стратосферы в тропосферу.</span>`};
+ bind(m,upd);segOn(m,'rsea',x=>{sea=x;upd()});
+ F3D.lazy(host,h=>{const T=F3D.T,VK=.4,LX=20,v=F3D.view(h,{dist:25,yaw:.4,pitch:.32,target:[0,2.4,0]}),S=v.S;S.background=new T.Color(0x3F6FA8);
+  const c=document.createElement('canvas');c.width=512;c.height=64;const g=c.getContext('2d'),gr=g.createLinearGradient(0,0,512,0);gr.addColorStop(0,'#3D5B3E');gr.addColorStop(.6,'#5E7444');gr.addColorStop(.88,'#7C7A47');gr.addColorStop(.93,'#2E5F8F');gr.addColorStop(1,'#245580');g.fillStyle=gr;g.fillRect(0,0,512,64);
+  const map=new T.Mesh(new T.PlaneGeometry(LX,6),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:1}));map.rotation.x=-Math.PI/2;S.add(map);
+  v.label('Санкт-Петербург',[-LX/2,.2,0],null,'f3-l');v.label('Сочи',[LX/2,.2,0],null,'f3-l');v.label('Москва',[-LX/2+LX*.33,.2,1],null,'f3-sm');
+  for(const k of[0,4,8,12,16])v.label(`${k} км`,[-LX/2-1,k*VK,-3],null,'f3-sm');
+  const N=60,tg=new T.PlaneGeometry(LX,6,N,1);const tp=new T.Mesh(tg,new T.MeshBasicMaterial({color:0xDDE8FF,transparent:true,opacity:.16,side:T.DoubleSide,depthWrite:false}));tp.rotation.x=-Math.PI/2;S.add(tp);
+  const edge=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xC6F432}));S.add(edge);const tl=v.label('Тропопауза',[0,0,-3],null,'f3-sm');
+  const fl=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(-LX/2,11.28*VK,0),new T.Vector3(LX/2,11.28*VK,0)]),new T.LineDashedMaterial({color:0xffffff,dashSize:.3,gapSize:.2}));fl.computeLineDistances();S.add(fl);
+  const ssj=F3D.hero('ssj',1.8);S.add(ssj);v.label('SSJ 100, FL 370',ssj,[0,.6,0]);let ls='';
+  v.tick=(t,dt)=>{const key=sea;if(key!==ls){ls=key;const p=tg.attributes.position,pts=[];for(let i=0;i<p.count;i++){const x=p.getX(i),la=latAt((x+LX/2)/LX);p.setZ(i,HT13(la,sea)*VK)}p.needsUpdate=true;
+     for(let i=0;i<=N;i++){const x=-LX/2+i/N*LX;pts.push(new T.Vector3(x,HT13(latAt(i/N),sea)*VK,-3))}edge.geometry.dispose();edge.geometry=new T.BufferGeometry().setFromPoints(pts);tl.pos.set(-LX/2+2,HT13(latAt(.1),sea)*VK+.3,-3)}
+   ssj.position.set(-LX/2+q/100*LX,11.28*VK,0);ssj.rotation.y=0};
+  upd()})}
+
 const s13={id:'s13',n:'1.3',title:'Строение атмосферы и характеристики слоёв',short:'Строение атмосферы',h1:'Слои <em class="acc">атмосферы</em> по вертикали',
  rpd:'Раздел 1 «Введение. Состав и строение атмосферы»',f:String.raw`\(\gamma = -\dfrac{dT}{dH}\)`,
- tabs:{theory:`<p class="lead">Из подраздела 1.2 Вы знаете, что состав воздуха почти не меняется до 90–100 км. Зато с высотой сильно меняется его состояние: температура, давление и плотность. Атмосферу делят на слои по характеру вертикального распределения температуры, то есть по знаку и величине вертикального градиента \\(\\gamma\\). В тропосфере он положительный (температура падает), в изотермическом слое равен нулю, в слоях инверсии отрицательный. Давление и плотность во всех слоях с высотой убывают.</p>
+ tabs:{theory:`<p class="lead">Из подраздела 1.2 Вы знаете, что состав воздуха почти не меняется до высоты 90–100 км. Тогда почему на высоте 10 км за бортом −50 °C, а у земли +15 °C? Значит, с высотой меняется не состав, а <b>состояние</b> воздуха: температура, давление, плотность. По тому, как меняется температура, атмосферу и делят на слои. Поднимемся вверх шаг за шагом.</p>
+ <div class="route glass pad"><div class="kick">Маршрут подраздела</div><ol>${['Лифт в стратосферу','Тропосфера: почему наверху холодно','Тропопауза – «крышка»','Стратосфера: почему снова теплеет','Мезосфера, термосфера и граница космоса','Ионосфера и радиосвязь','Нарисуйте профиль сами'].map((t,i)=>`<li><button type="button" data-go="${i+1}"><span>${i+1}</span>${t}</button></li>`).join('')}<li><button type="button" data-go="8"><span>${FP.AR}</span>Итог и что дальше</button></li></ol></div>
+
+ ${STEP(1,'Лифт в стратосферу')}
+ <div class="prose"><p>Атмосферу делят на слои по характеру вертикального распределения температуры, то есть по знаку и величине <b>вертикального градиента температуры</b> \\(\\gamma = -\\dfrac{dT}{dH}\\). Если температура с высотой падает, \\(\\gamma > 0\\); если не меняется (изотермия), \\(\\gamma = 0\\); если растёт (инверсия), \\(\\gamma < 0\\).</p>
+ <p>Основные слои снизу вверх: <b>тропосфера</b>, <b>стратосфера</b>, <b>мезосфера</b>, <b>термосфера</b> и <b>экзосфера</b>. Между ними лежат тонкие переходные слои – <b>тропопауза</b>, <b>стратопауза</b> и <b>мезопауза</b>. Давление и плотность во всех слоях с высотой только убывают.</p></div>
+ ${PLAIN(`<p>Представьте прозрачный лифт, который везёт Вас от земли до 100 км. За окном меняются «этажи», а термометр ведёт себя странно: сначала холодает, потом теплеет, потом снова холодает. Именно по этим поворотам термометра учёные и провели границы этажей.</p><p>Уши в лифте, в самолёте или в машине на перевале закладывает по той же причине: давление снаружи падает быстрее, чем выравнивается давление внутри уха.</p>`)}
+ ${M3('lift','Лифт в стратосферу','Нажмите «Поехали» или двигайте ползунок. По дороге встретятся самолёты, радиозонд, стратостат, метеоры. Кнопки ниже сразу привезут к нужному «этажу».',
+  `<div class="m-state" data-state></div>${FP.slider('l13','Высота',0,100,0.1,0)}<div class="m-btns"><button type="button" class="btn lime" data-go aria-pressed="false">Поехали</button></div>
+  <div class="m-btns m3stops" data-stops>${[['DA 40 NG',1.6],['Эверест',8.8],['SSJ 100',11],['Сверхзвуковой',18],['Зонд',32],['Стратостат',39],['Мезопауза',85],['Космос',100]].map(x=>`<button type="button" class="btn" data-h="${x[1]}">${x[0]}</button>`).join('')}</div><div data-prof></div>`,'tall')}
+ ${NEXTQ('Почему у земли тепло, а выше холодно, хотя наверху мы ближе к Солнцу?')}
+
+ ${STEP(2,'Тропосфера: почему наверху холодно')}
+ <div class="prose"><p><b>Тропосфера</b> – нижний основной слой атмосферы. Солнечные лучи проходят воздух почти насквозь и нагревают <b>земную поверхность</b>, а уже от неё нагревается прилегающий воздух: теплопроводностью, турбулентным и конвективным перемешиванием, излучением. Поэтому источник тепла для тропосферы находится внизу, и температура с высотой понижается в среднем на 0,65 °C на каждые 100 м.</p>
+ <p>В тропосфере сосредоточено более 80 % массы атмосферы и около 90 % водяного пара. Здесь развиты турбулентность и конвекция, образуются облака и осадки, туманы, грозы, циклоны и антициклоны. Тропосферу условно делят на нижнюю (до 2,5 км), среднюю (2,5–6 км) и верхнюю (от 6 км до тропопаузы).</p></div>
+ ${PLAIN(`<p>Вспомните кастрюлю с водой на плите. Плита греет снизу: у дна вода горячая, тёплые струи поднимаются, остывают и опускаются у стенок. Для воздуха «плита» – это земля, нагретая Солнцем. Солнце – не огонь сверху, а лампа, которая сначала греет пол.</p>`)}
+ ${M3('stove','Плита, кастрюля и воздух','Сравните, как перемешиваются вода и воздух, когда греют снизу, и что было бы, если бы грели сверху. Цвет частиц – их температура: синий холодный, оранжевый тёплый.',
+  `${SEG13('heat',[['b','Греем снизу'],['t','Греем сверху']],'b')}<div class="m-state" data-state></div><div data-prof></div>`)}
+ ${NEXTQ('Где кончается этот «холодный этаж» и почему облака не растут бесконечно вверх?')}
+
+ ${STEP(3,'Тропопауза – «крышка» над погодой')}
+ <div class="prose"><p><b>Тропопауза</b> – переходный слой толщиной от нескольких сотен метров до 1–2 км, в котором понижение температуры с высотой прекращается. Её высота зависит от широты и сезона: над полюсами 8–10 км, в умеренных широтах 10–12 км, над экватором 16–18 км; летом выше, зимой ниже. Температура в тропопаузе над полюсами −45…−65 °C, над экватором около −70 °C и ниже: там тропопауза выше, и воздух успевает сильнее остыть.</p>
+ <p>Над тропопаузой температура уже не падает, поэтому поднимающийся тёплый воздух теряет «подъёмную силу». Вершины кучево-дождевых облаков упираются в тропопаузу и растекаются в стороны – так образуется <b>наковальня</b>.</p></div>
+ ${PLAIN(`<p>Зажгите свечу в комнате: дым поднимается и растекается под потолком. Тропопауза – такой «потолок» для погоды. Чем ближе к экватору, тем потолок выше.</p>`)}
+ ${M3('anvil','Наковальня под потолком','Меняйте широту и сезон и смотрите, где окажется «потолок» и как с ним соотносится эшелон SSJ 100.',
+  `${FP.slider('a13','Широта',0,80,1,60)}<div class="m-btns" data-pl>${[[0,'Экватор'],[44,'Сочи'],[60,'Санкт-Петербург'],[69,'Мурманск']].map(x=>`<button type="button" class="btn" data-lat="${x[0]}">${x[1]}</button>`).join('')}</div>
+  ${SEG13('sea',[['s','Лето'],['w','Зима']],'s')}<div class="m-state" data-state></div><div class="m-btns"><button type="button" class="btn" data-grow>Вырастить облако заново</button></div>`)}
+ ${NEXTQ('Если над тропопаузой температура перестаёт падать, что происходит ещё выше?')}
+
+ ${STEP(4,'Стратосфера: почему снова теплеет')}
+ <div class="prose"><p><b>Стратосфера</b> простирается от тропопаузы до 50–55 км. В её нижней части, примерно до 20–25 км, температура почти постоянна (изотермия), выше она растёт и у <b>стратопаузы</b> достигает около 0 °C. Причина – <b>озон</b>: он поглощает ультрафиолетовое излучение Солнца, и эта энергия идёт на нагревание воздуха. Наибольшая концентрация озона – на высотах около 20–25 км.</p>
+ <p>Водяного пара в стратосфере очень мало, облака бывают редко, видимость хорошая, ветры сильные и устойчивые. Опасность для полётов – турбулентность ясного неба у струйных течений вблизи тропопаузы.</p></div>
+ ${PLAIN(`<p>Тёмная футболка на солнце нагревается сильнее светлой: она поглощает лучи. Озоновый слой – «тёмная футболка» для ультрафиолета. Он забирает его энергию себе, греется сам и заодно защищает всё живое внизу.</p>`)}
+ ${M3('ozone','Озоновый слой','Посмотрите, где «гаснут» лучи ультрафиолета. Затем мысленно уберите озон.',
+  `${SEG13('oz',[['on','Озон есть'],['off','Убрать озон']],'on')}<div class="m-state" data-state></div><div data-prof></div>`)}
+ ${NEXTQ('Над стратопаузой озона уже мало. Что тогда происходит с температурой?')}
+
+ ${STEP(5,'Мезосфера, термосфера и граница космоса')}
+ <div class="prose"><p>В <b>мезосфере</b> (от стратопаузы до 80–85 км) температура снова понижается – в среднем на 0,25–0,3 °C на 100 м – и у <b>мезопаузы</b> опускается до −90 °C и ниже. Это самая холодная часть атмосферы. Здесь сгорает большинство метеоров, а летом у мезопаузы бывают видны <b>серебристые облака</b>.</p>
+ <p>В <b>термосфере</b> температура растёт и на высотах 200–300 км достигает около 1500 К: молекулы поглощают коротковолновое солнечное излучение. Но воздух там так разрежён, что «горячий» газ не может нагреть тело. Условной границей атмосферы и космоса считают <b>линию Кармана</b> – 100 км. Выше 800–1000 км начинается <b>экзосфера</b>, из которой частицы улетают в космос.</p>
+ <p>Давление с высотой падает примерно вдвое через каждые 5,5 км: около 500 гПа на 5,5 км, около 250 гПа на 10 км. Ниже 30 км сосредоточено около 99 % массы атмосферы.</p></div>
+ ${PLAIN(`<p>Почему воздух внизу самый плотный? Представьте стопку подушек: нижнюю придавливают все верхние, и она становится тонкой. Давление – это и есть вес «подушек» воздуха над Вами.</p><p>А «горячая, но не греющая» термосфера похожа на искры бенгальского огня: каждая искра раскалена, но их так мало, что рука почти ничего не чувствует.</p>`)}
+ ${M3('pillow','Подушки давления','Каждая подушка – десятая часть всего воздуха. Поднимайтесь и смотрите, сколько воздуха остаётся над Вами.',
+  `${FP.slider('p13','Ваша высота',0,16,0.1,0)}<div class="m-state" data-state></div>`)}
+ ${M3('meteor','Метеоры и серебристые облака','Запускайте метеоры и смотрите, на какой высоте они вспыхивают и гаснут.',
+  `<div class="m-btns"><button type="button" class="btn lime" data-fire>Запустить метеор</button><button type="button" class="btn" data-rain>Звездопад</button></div><div class="m-state" data-state></div>`)}
+ ${NEXTQ('В мезосфере и термосфере воздух не только разрежён, но и ионизирован. Как это влияет на авиацию?')}
+
+ ${STEP(6,'Ионосфера и радиосвязь')}
+ <div class="prose"><p><b>Ионосфера</b> – область атмосферы примерно от 60 км и выше, где воздух под действием солнечного излучения частично ионизирован и хорошо проводит электричество. В ней выделяют слои D (60–90 км), E (100–120 км) и F (200–400 км). Ионосфера отражает, преломляет и поглощает радиоволны, особенно КВ-диапазона. Днём слой D поглощает короткие волны, ночью он исчезает, и дальняя КВ-связь улучшается.</p>
+ <p>С ионосферой связаны полярные сияния и магнитные бури. Её возмущения ухудшают дальнюю КВ-связь с самолётами над океаном и снижают точность спутниковой навигации.</p></div>
+ ${PLAIN(`<p>Ионосфера – это «зеркало» для коротких радиоволн: сигнал отражается от него и попадает далеко за горизонт. Днём под зеркалом висит «губка» – слой D, которая гасит сигнал. Ночью губка исчезает.</p>`)}
+ ${M3('radio','Связь днём и ночью','Переключайте день и ночь и следите за сигналом от наземной станции к самолёту.',
+  `${SEG13('dn',[['d','День'],['n','Ночь']],'d')}<div class="m-state" data-state></div>`)}
+ ${NEXTQ('Теперь Вы знаете все этажи. Сможете нарисовать, как меняется температура от 0 до 100 км?')}
+
+ ${STEP(7,'Нарисуйте профиль сами')}
+ <div class="m12 glass pad" data-m="draw">${MHEAD('Нарисуйте профиль температуры','Проведите линию мышью или пальцем снизу вверх, затем нажмите «Проверить».')}
+  <div class="m-body"><svg class="m-svg m3d" data-draw viewBox="0 0 420 360" role="img" aria-label="Поле для рисования профиля температуры"></svg>
+  <div class="m-col"><div class="m-state" data-state></div><div class="m-btns"><button type="button" class="btn lime" data-check>Проверить</button><button type="button" class="btn" data-clear>Стереть</button></div></div></div></div>
+
+ <div class="st-h" data-st="8"><span class="st-n">${FP.AR}</span><h3 class="h">Итог и что дальше</h3></div>
  <div class="layers glass">${LAY.map(l=>`<div class="layer"><b>${l[2]}</b><span>${l[3]}</span></div>`).join('')}</div>
- <div class="cols"><div class="glass pad"><h3 class="h">Метеоусловия в тропосфере и нижней стратосфере</h3><div class="prose"><p>Тропосферу условно делят на нижнюю (до 2,5 км), среднюю (2,5–6 км) и верхнюю (от 6 км до тропопаузы). Особенно изменчива нижняя тропосфера: большой суточный ход температуры, влажности и ветра, облака, осадки, туманы, обледенение, болтанка.</p><p>В нижней стратосфере облаков почти нет, видимость хорошая, ветры сильные и устойчивые по направлению. Опасность представляют турбулентность ясного неба у струйных течений и участки с большим наклоном тропопаузы. Ось струйного течения обычно лежит на 1–1,5 км ниже тропопаузы.</p></div></div>
- <div class="glass pad"><h3 class="h">Озоносфера и ионосфера</h3><div class="prose"><p><b>Озоносфера</b> – слой повышенной концентрации озона в стратосфере. Озон поглощает ультрафиолетовое излучение Солнца и служит источником тепла для стратосферы. При полётах у тропопаузы в высоких широтах концентрация озона в наружном воздухе бывает повышенной, поэтому на магистральных ВС воздух для кабины проходит через нейтрализаторы озона.</p><p><b>Ионосфера</b> – область ионизированного воздуха в мезосфере и термосфере с высокой электропроводностью. Она отражает, преломляет и поглощает радиоволны, особенно КВ-диапазона; с ней связаны полярные сияния и магнитные бури. Возмущения ионосферы ухудшают дальнюю КВ-связь и точность спутниковой навигации.</p></div></div></div>
- ${PLAIN(`<p>Слои атмосферы различаются тем, что делает температура при подъёме. В тропосфере – «чем выше, тем холоднее»: воздух греется от земли, как от плиты. В стратосфере холод останавливается, а выше даже теплеет: там озон поглощает ультрафиолет, как тёмная ткань на солнце.</p><p>Почти вся «погода» живёт в тропосфере. Над ней обычно ясно и спокойно, но у струйных течений бывает сильная болтанка при чистом небе.</p>`)}`,
- model:`<div class="col"><div class="glass pad"><h3 class="h">Разрез атмосферы 0–100 км</h3><svg class="chart" id="ch13" viewBox="0 0 360 420" role="img" aria-label="Разрез атмосферы"></svg></div>
-  <div style="display:grid;gap:16px"><div class="glass pad">${slider('m13H','Высота',0,100,0.5,11)}</div><div class="glass pad" id="colInfo"></div></div></div>`,
- flight:`<div class="cols"><div class="glass pad case"><h3 class="h">DA 40 NG</h3><div class="prose"><p>Учебные полёты проходят в нижней части тропосферы, в пределах нескольких километров. Здесь главные метеофакторы: облачность и её нижняя граница, видимость, ветер у земли, турбулентность в пограничном слое и обледенение в облаках.</p></div></div>
- <div class="glass pad case jet"><h3 class="h">SSJ 100</h3><div class="prose"><p>Крейсерские эшелоны – верхняя тропосфера и район тропопаузы, 10–12 км. Экипаж учитывает высоту тропопаузы, струйные течения (попутный или встречный ветер до 200–300 км/ч и выше), турбулентность ясного неба и вершины кучево-дождевых облаков, которые в тропиках могут подниматься выше 15 км.</p></div></div></div>`,
+ ${PLAIN(`<p>Атмосфера – многоэтажный дом. На первом этаже (тропосфера) живёт вся погода, и чем выше, тем холоднее, потому что «батарея» – это земля. Потолок первого этажа – тропопауза. На втором этаже (стратосфера) свой «обогреватель» – озон, поэтому там снова теплеет. Дальше холодный чердак (мезосфера) и почти пустая крыша (термосфера), где уже начинается космос.</p>`)}
+ ${NEXTQ('Настоящая атмосфера каждый день разная: тропопауза то выше, то ниже, у земли то +30, то −30. Но приборы, таблицы и лётные характеристики самолёта нужно к чему-то привязать. К чему? Ответ – в подразделе 1.4 «Стандартная атмосфера».')}`,
+ model:`<div class="m12 glass pad" data-m3="route">${MHEAD('Рейс Санкт-Петербург – Сочи','SSJ 100 летит на постоянном эшелоне 370, а тропопауза к югу поднимается. Двигайте самолёт по маршруту и меняйте сезон. Вертикальный масштаб сильно увеличен.')}
+  <div class="m-body"><div class="m3" data-v></div><div class="m-col">${FP.slider('r13','Пройдено пути',0,100,1,0)}${SEG13('rsea',[['w','Зима'],['s','Лето']],'w')}<div class="m-state" data-state></div><p class="note">Высота тропопаузы здесь – средняя по широте, по данным лекции. В реальном полёте её берут с карт особых явлений и прогнозов по маршруту.</p></div></div></div>`,
+ flight:`<div class="cols"><div class="glass pad case"><h3 class="h">DA 40 NG</h3><div class="prose"><p>Учебные полёты проходят в нижней тропосфере, в пределах нескольких километров – в самой «погоде». Здесь главные метеофакторы: облачность и её нижняя граница, видимость, ветер у земли, турбулентность в пограничном слое и обледенение в облаках. С набором высоты температура падает примерно на 6,5 °C на каждый километр: так оценивают высоту нулевой изотермы и зону возможного обледенения.</p></div></div>
+ <div class="glass pad case jet"><h3 class="h">SSJ 100</h3><div class="prose"><p>Крейсерские эшелоны – верхняя тропосфера и район тропопаузы, 10–12 км. Над Санкт-Петербургом зимой самолёт на эшелоне 370 нередко уже в нижней стратосфере: облаков нет, воздух спокойнее. Летом и на юге тропопауза выше, и тот же эшелон лежит в тропосфере. Экипаж учитывает высоту тропопаузы по картам особых явлений, струйные течения (ось обычно на 1–1,5 км ниже тропопаузы), турбулентность ясного неба и вершины кучево-дождевых облаков, которые в тропиках поднимаются выше 15 км. На магистральных ВС воздух для кабины проходит через нейтрализаторы озона.</p></div></div></div>`,
  quiz:'<div class="quiz quiz-host"></div>'},
- mount:{model(el){const svg=el.querySelector('#ch13');
-  bind(el,()=>{const [H]=vals(el,['m13H']);out(el,'m13H',`${f(H,1)} км`);
-   const W=360,Hh=420,ml=40,mr=150,mt=10,mb=30,pw=W-ml-mr,ph=Hh-mt-mb,X=t=>ml+(t+100)/130*pw,Y=h=>mt+ph-h/100*ph;let s='';
-   LAY.forEach((l,i)=>{s+=`<rect x="${ml}" width="${pw}" y="${Y(l[1])}" height="${Y(l[0])-Y(l[1])}" fill="var(--lime)" fill-opacity="${[.16,.28,.08,.04,.12][i]}"/><text x="${ml+pw+8}" y="${(Y(l[0])+Y(l[1]))/2+3}">${l[2]}</text>`});
-   [0,20,40,60,80,100].forEach(h=>{s+=`<text x="${ml-6}" y="${Y(h)+3}" text-anchor="end">${h}</text>`});
-   [-80,-40,0].forEach(t=>{s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${mt}" y2="${mt+ph}" stroke="var(--line)" stroke-dasharray="2 3"/><text x="${X(t)}" y="${mt+ph+14}" text-anchor="middle">${f(t)}</text>`});
-   s+=`<rect x="${ml}" width="${pw}" y="${Y(25)}" height="${Y(20)-Y(25)}" fill="none" stroke="var(--lime-line)" stroke-dasharray="3 3"/><text x="${ml+4}" y="${Y(25)-3}">максимум озона</text>`;
-   s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--ink-2)" stroke-dasharray="4 3"/><text x="${ml+4}" y="${Y(100)+11}">линия Кармана</text>`;
-   s+=`<path d="${TP.map((p,i)=>(i?'L':'M')+X(p[1]).toFixed(1)+' '+Y(p[0]).toFixed(1)).join('')}" fill="none" stroke="var(--chart-2)" stroke-width="2"/>`;
-   s+=`<line x1="${ml}" x2="${ml+pw}" y1="${Y(H)}" y2="${Y(H)}" stroke="var(--lime-line)" stroke-width="1.5"/><circle cx="${X(tAt(H))}" cy="${Y(H)}" r="5" fill="var(--lime-line)" stroke="var(--bg)" stroke-width="2"/>`;
-   s+=`<text x="${ml+pw/2}" y="${Hh-4}" text-anchor="middle">t, °C</text><text x="12" y="${mt+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${mt+ph/2})">H, км</text>`;
-   svg.innerHTML=s;
-   const l=LAY.find(x=>H<x[1])||LAY[LAY.length-1];
-   el.querySelector('#colInfo').innerHTML=`<div class="kick">Слой</div><h4>${l[2]}</h4><p class="mono" style="margin:0 0 8px">t ≈ ${f(tAt(H),1)} °C на высоте ${f(H,1)} км</p><p style="margin:0">${l[3]}</p><p class="note" style="margin-top:10px">Профиль температуры – по стандартной атмосфере, выше 20 км по расширенной модели. Высоты границ слоёв даны для средних широт.</p>`})}},
- quiz:[['Средняя высота тропопаузы в умеренных широтах:',['10–12 км','16–18 км','5–6 км','50 км'],'Над экватором она выше (16–18 км), над полюсами ниже (8–10 км).'],
-  ['В каком слое температура растёт с высотой из-за поглощения ультрафиолета озоном?',['в стратосфере выше 20–25 км','в тропосфере','в мезосфере','в пограничном слое'],'Нагрев за счёт озона создаёт рост температуры в верхней стратосфере.'],
-  ['Где наблюдаются самые низкие температуры в атмосфере, около −90 °C?',['у мезопаузы, на высоте около 85 км','у тропопаузы','у стратопаузы','в термосфере'],'Выше мезопаузы температура снова растёт.'],
-  ['Турбулентность ясного неба и струйные течения чаще всего связаны с районом:',['тропопаузы','приземного слоя','мезосферы','ионосферы'],'Ось струйного течения обычно на 1–1,5 км ниже тропопаузы, на эшелонах магистральных ВС.'],
-  ['Ионосфера важна для авиации прежде всего тем, что:',['влияет на дальнюю КВ-радиосвязь и спутниковую навигацию','создаёт облака','определяет погоду у земли','поглощает весь ультрафиолет'],'Ионизированные слои отражают КВ-радиоволны.']]};
+ mount:{theory(el){el.querySelector('.route').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const h=el.querySelector(`.st-h[data-st="${b.dataset.go}"]`);if(h)h.scrollIntoView({behavior:RM12()?'auto':'smooth',block:'start'})});
+  const B={lift:lift13,stove:stove13,anvil:anvil13,ozone:ozone13,pillow:pillow13,meteor:meteor13,radio:radio13};
+  el.querySelectorAll('[data-m3]').forEach(m=>{try{B[m.dataset.m3](m)}catch(e){console.error(e)}});draw13(el.querySelector('[data-m="draw"]'))},
+  model(el){route13(el.querySelector('[data-m3="route"]'))}},
+ quiz:[['По какому признаку атмосферу делят на слои?',['по характеру изменения температуры с высотой','по составу воздуха','по количеству облаков','по скорости ветра'],'Состав почти одинаков до 90–100 км, а температура с высотой то падает, то растёт.'],
+  ['Почему в тропосфере температура с высотой понижается?',['воздух нагревается в основном от земной поверхности','наверху меньше солнечного света','наверху больше озона','воздух нагревается от тропопаузы'],'Солнечные лучи проходят воздух почти насквозь и нагревают землю, а уже от неё – воздух.'],
+  ['Средняя высота тропопаузы в умеренных широтах:',['10–12 км','16–18 км','5–6 км','50 км'],'Над экватором она выше (16–18 км), над полюсами ниже (8–10 км); летом выше, чем зимой.'],
+  ['Почему вершина кучево-дождевого облака растекается «наковальней»?',['над тропопаузой температура перестаёт падать, и подъём воздуха прекращается','там очень сильный дождь','облако притягивается к озоновому слою','там всегда штиль'],'Тропопауза работает как потолок: тёплый воздух упирается в неё и растекается в стороны.'],
+  ['В каком слое температура растёт с высотой из-за поглощения ультрафиолета озоном?',['в стратосфере выше 20–25 км','в тропосфере','в мезосфере','в пограничном слое'],'Нагрев за счёт озона создаёт рост температуры до ≈0 °C у стратопаузы.'],
+  ['Где наблюдаются самые низкие температуры в атмосфере, около −90 °C?',['у мезопаузы, на высоте около 80–85 км','у тропопаузы','у стратопаузы','в термосфере'],'Выше мезопаузы, в термосфере, температура снова растёт.'],
+  ['Почему спутник в термосфере не «сгорает» при температуре около 1500 К?',['воздух там очень разрежён и почти не передаёт тепло','там на самом деле холодно','спутник летит слишком быстро','термосфера находится в тени Земли'],'Высокая температура там – это энергия отдельных редких молекул; их слишком мало, чтобы нагреть тело.'],
+  ['SSJ 100 зимой на эшелоне 370 (11,3 км) над Мурманском, где тропопауза около 9 км. В каком слое он летит?',['в нижней стратосфере','в средней тропосфере','в мезосфере','в ионосфере'],'Тропопауза ниже эшелона, значит самолёт над ней – в стратосфере.'],
+  ['Ионосфера важна для авиации прежде всего тем, что:',['влияет на дальнюю КВ-радиосвязь и спутниковую навигацию','создаёт облака','определяет погоду у земли','поглощает весь ультрафиолет'],'Ионизированные слои отражают и поглощают КВ-радиоволны; ночью слой D исчезает, и дальняя КВ-связь улучшается.']]};
 
 /* ---------- 1.4 ---------- */
 const s14={id:'s14',n:'1.4',title:'Стандартная атмосфера',h1:'Стандартная <em class="acc">атмосфера</em>',
