@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.14';FP.VDATE='15.12.2026';FP.VTIME='16:40'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.15';FP.VDATE='15.12.2026';FP.VTIME='17:30'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -18,8 +18,9 @@ FP.store = {
 /* ---------- вид боковой панели (светлая тема) и узор фона ---------- */
 FP.SIDE_LOOKS=[['graphite','Графит'],['lime','Лайм'],['fog','Туман'],['light','Светлая']];
 FP.BGS=[['planes','Самолёты'],['clouds','Облака'],['isobars','Изобары'],['diagram','Диаграмма'],['none','Без узора']];
+FP.DIRF=[['tektur','Tektur'],['russo','Russo One'],['exo','Exo 2'],['jura','Jura'],['unb','Unbounded']];
 FP.looks=()=>{const sl=FP.store.get('fp-meteo-side'),bg=FP.store.get('fp-meteo-bg');
-  root.dataset.sideLook=FP.SIDE_LOOKS.some(x=>x[0]===sl)?sl:'graphite';root.dataset.bg=FP.BGS.some(x=>x[0]===bg)?bg:'planes'};
+  root.dataset.sideLook=FP.SIDE_LOOKS.some(x=>x[0]===sl)?sl:'graphite';root.dataset.bg=FP.BGS.some(x=>x[0]===bg)?bg:'planes';const df=FP.store.get('fp-meteo-dirfont');root.dataset.dirf=FP.DIRF.some(x=>x[0]===df)?df:'tektur'};
 FP.looks();
 /* масштаб поля раздела под большой экран, как в АиДП: z = min(ширина/1700, высота/950), не больше 1,45 */
 FP.fit=()=>{let z=Math.min(innerWidth/1700,innerHeight/950);z=z<1.03?1:Math.min(z,1.45);FP.mz=Math.round(z*100)/100;root.style.setProperty('--mz',String(FP.mz))};
@@ -252,14 +253,21 @@ FP.chrome = (opts={})=>{FP.metaTheme();
   FP.slide(tsw,{active:b=>b.getAttribute('aria-checked')==='true',pick:b=>setTh(b.dataset.th)});
   if(lecture){let t; const lb=FP.$('#lecBtn');
     lb.onclick=()=>{const on=root.classList.toggle('lecture');lb.setAttribute('aria-pressed',on);lb.querySelector('span').textContent=on?'Выйти из режима':'Режим лекции';lb.dataset.w='';measure();fold()};}
-  /* подписи кнопок плавно сворачиваются в круглые значки после начала прокрутки */
-  const lgs=[...document.querySelectorAll('.topbar .pill.lg')];
+  /* кнопки панели – кружки со значком; при наведении раскрываются с подписью.
+     Вокруг раскрытой кнопки запас 28 px: курсор может чуть выйти за кнопку, и она не сворачивается.
+     Если курсор ушёл дальше – кнопка сворачивается через 2 с. */
+  const lgs=[...document.querySelectorAll('.topbar .pill.lg')],ZONE=28,WAIT=2000,TB=new Map(lgs.map(b=>[b,{open:false,t:0}]));
   const measure=()=>lgs.forEach(b=>{b.classList.add('nm');b.style.width='';b.dataset.w=b.offsetWidth;b.classList.remove('nm');b.style.width=(b.classList.contains('is-c')?42:b.dataset.w)+'px'});
-  const fold=()=>{const c=scrollY>40;lgs.forEach(b=>{if(b.classList.contains('is-c')!==c){b.classList.toggle('is-c',c);b.style.width=(c?42:b.dataset.w)+'px'}})};
-  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{measure();fold()});
-  addEventListener('scroll',fold,{passive:true});addEventListener('resize',measure);
-  lgs.forEach(b=>{b.addEventListener('mouseenter',()=>{if(b.classList.contains('is-c')){b.classList.add('peek');b.style.width=b.dataset.w+'px'}});
-    b.addEventListener('mouseleave',()=>{if(b.classList.contains('peek')){b.classList.remove('peek');b.style.width=(b.classList.contains('is-c')?42:b.dataset.w)+'px'}})});
+  const setOpen=(b,o)=>{const s=TB.get(b);clearTimeout(s.t);s.t=0;s.open=o;b.classList.toggle('is-c',!o);b.style.width=(o?b.dataset.w:42)+'px'};
+  const fold=()=>lgs.forEach(b=>setOpen(b,TB.get(b).open));
+  lgs.forEach(b=>{b.classList.add('is-c');
+    b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')setOpen(b,true)});
+    b.addEventListener('focus',()=>setOpen(b,true));b.addEventListener('blur',()=>{const s=TB.get(b);clearTimeout(s.t);s.t=setTimeout(()=>setOpen(b,false),WAIT)})});
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;lgs.forEach(b=>{const s=TB.get(b);if(!s.open||b===document.activeElement)return;const r=b.getBoundingClientRect();
+    const near=e.clientX>r.left-ZONE&&e.clientX<r.right+ZONE&&e.clientY>r.top-ZONE&&e.clientY<r.bottom+ZONE;
+    if(near){clearTimeout(s.t);s.t=0}else if(!s.t)s.t=setTimeout(()=>setOpen(b,false),WAIT)})},{passive:true});
+  document.documentElement.addEventListener('pointerleave',()=>lgs.forEach(b=>{const s=TB.get(b);if(s.open&&!s.t)s.t=setTimeout(()=>setOpen(b,false),WAIT)}));
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{measure();fold()});addEventListener('resize',measure);
   /* телефон: нижнее меню прячется при прокрутке вниз и возвращается при прокрутке вверх */
   {let ly=scrollY,acc=0;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;ly=y;if(Math.sign(d)!==Math.sign(acc))acc=0;acc+=d;
     if(y<60||acc<-24)root.classList.remove('dock-hide');else if(acc>40)root.classList.add('dock-hide')},{passive:true})}
@@ -333,7 +341,7 @@ FP.LEGAL = `
 <p><b>Правовая информация.</b> ${FP.CR.replace(' Все права защищены','')} Правообладатели – Назаркин Максим Дмитриевич и Тимофеев Вадим Иванович. Тексты, интерактивные модели, программный код и оформление тренажёра являются объектами авторских прав (ст.&nbsp;1259 Гражданского кодекса Российской Федерации); программа для ЭВМ охраняется как литературное произведение (ст.&nbsp;1261 ГК&nbsp;РФ). Авторские права возникают в силу создания произведения и не требуют регистрации (п.&nbsp;4 ст.&nbsp;1259 ГК&nbsp;РФ); исключительное право принадлежит М.&nbsp;Д.&nbsp;Назаркину и В.&nbsp;И.&nbsp;Тимофееву (ст.&nbsp;1229, 1270 ГК&nbsp;РФ), знак охраны авторского права проставлен в соответствии со ст.&nbsp;1271 ГК&nbsp;РФ. Все права защищены. Доступ к тренажёру предоставляется правообладателями для самостоятельного обучения. Цитирование допускается в порядке ст.&nbsp;1274 ГК&nbsp;РФ с указанием правообладателя и источника. Копирование, переработка, распространение и иное использование тренажёра, его программного кода, моделей, текстов и оформления, в том числе частично, возможны только с письменного согласия правообладателей.</p>
 <p><b>Ответственность.</b> Незаконное использование результатов интеллектуальной деятельности влечёт ответственность, установленную законодательством Российской Федерации: гражданско-правовую, включая взыскание компенсации в размере от 10&nbsp;тыс. до 5&nbsp;млн&nbsp;руб. за каждый случай нарушения (ст.&nbsp;1301 ГК&nbsp;РФ), административную (ст.&nbsp;7.12 КоАП&nbsp;РФ) и уголовную (ст.&nbsp;146 УК&nbsp;РФ). Правообладатели фиксируют факты неправомерного использования и защищают свои права в установленном законом порядке.</p>
 <p id="fp-storage"><b>Cookie и данные в браузере.</b> Тренажёр не использует рекламные и аналитические cookie, счётчики посещений и не передаёт сведения о Ваших посещениях третьим лицам. В локальном хранилище Вашего браузера сохраняется только то, без чего сайт не работает: тема оформления, вид боковой панели и фона, уровень эффекта «жидкое стекло», положения ползунков и вкладок, ответы самопроверки, отметки прогресса и просмотренных разделов, последний открытый раздел, признаки того, что Вы уже видели предисловие, окно «Что нового» и это уведомление. Эти данные остаются на Вашем устройстве, их можно удалить в настройках браузера. Сайт размещён на GitHub Pages: при обращении к странице хостинг может обрабатывать технические данные (например, IP-адрес) по своим правилам.</p>
-<p><b>Шрифт и сторонние компоненты.</b> Шрифты Unbounded, Cormorant Garamond, Golos Text и JetBrains Mono распространяются по лицензии <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Отображение формул – библиотека MathJax, лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Анимации интерфейса – библиотеки Motion (лицензия MIT) и GSAP с модулями ScrollTrigger и SplitText (стандартная бесплатная лицензия GreenSock). Трёхмерные сцены – библиотека three.js (лицензия MIT). Объёмные облака, графика истории «от парты до кабины», модель высотомера и остальные модели – собственный программный код и графика. Права на эти компоненты принадлежат их правообладателям; в тренажёре они используются на условиях указанных лицензий.</p>
+<p><b>Шрифт и сторонние компоненты.</b> Шрифты Unbounded, Cormorant Garamond, Golos Text, JetBrains Mono, Tektur, Russo One, Exo 2 и Jura распространяются по лицензии <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a>. Отображение формул – библиотека MathJax, лицензия <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Анимации интерфейса – библиотеки Motion (лицензия MIT) и GSAP с модулями ScrollTrigger и SplitText (стандартная бесплатная лицензия GreenSock). Трёхмерные сцены – библиотека three.js (лицензия MIT). Объёмные облака, графика истории «от парты до кабины», модель высотомера и остальные модели – собственный программный код и графика. Права на эти компоненты принадлежат их правообладателям; в тренажёре они используются на условиях указанных лицензий.</p>
 <p><b>Источники данных.</b> Модель Земли в разделе 1.1 – карта NASA Blue Marble (NASA / Goddard Space Flight Center, Visible Earth), общественное достояние; облака и фронты – собственная процедурная графика. Карты поверхности в истории 1.1: Земля, Марс, Луна, Церера и спутники планет – снимки NASA, JPL, USGS и NASA Earth Observatory (Blue Marble), общественное достояние; кольца Сатурна – NASA / JPL / Space Science Institute (Cassini), общественное достояние. Солнце, Сатурн и Нептун – Solar System Scope; Меркурий – Shady Tex и Solar System Scope; Юпитер и Уран – Nestaeric (Sketchfab); все по лицензии <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>. Карты подготовлены в пакете Wakusei Planets (J. Morris, MIT). Учебные тексты, примеры и задачи тренажёра – собственные материалы авторов.</p>
 <p><b>Версия.</b> ${FP.VERSION} – сборка от ${FP.VDATE}, ${FP.VTIME}.</p>
 <p><b>Статус тренажёра.</b> «Формула полёта» – инициативная разработка. Тренажёр не является официальным ресурсом какой-либо образовательной организации или метеорологической службы и не размещён ими.</p>
@@ -371,10 +379,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['text','Подраздел 1.2 по шагам','газовый состав атмосферы разобран с нуля: от «из чего состоит воздух» до кислорода на высоте, с переходами из 1.1 и в 1.3.'],
-  ['star','Четыре новые модели','«Разбери воздух на части», «Сухой и влажный воздух», «Сто молекул воздуха», «Перемешивание против расслоения».'],
-  ['chart','Кислород на высоте','модель показывает «вдох» у земли и на высоте, готовые высоты кабины и эшелона SSJ 100.'],
-  ['doc','Проверь себя в 1.2','8 вопросов, в том числе про сухой воздух и доли по объёму и по массе.']];
+  ['nav','Кнопки-кружки','кнопки вверху – значки; при наведении раскрываются и сворачиваются через 2 секунды после того, как курсор ушёл.'],
+  ['doc','Единое окно материала','текст раздела – на светлом (в тёмной теме – графитовом) листе крупнее, модели – на чёрном графите.'],
+  ['tag','Шрифт «Направления»','в «Настройках» можно выбрать один из пяти шрифтов подписи под логотипом.'],
+  ['star','Следующий раздел','кнопка следующего раздела подсвечивается, когда Вы дочитали до конца.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -529,6 +537,7 @@ FP.topic = cfg=>{root.classList.add("fp-topic");
     const lnk=(x,dir)=>x?`<a class="sf-${dir}${x.soon?' soon':''}" href="${x.href.startsWith(here+'#')?x.href.slice(here.length):x.href}"><small>${dir==='prev'?FP.AL+' Предыдущий раздел':'Следующий раздел '+FP.AR}</small><b>${x.n} ${x.title}</b></a>`
       :`<a class="sf-${dir}" href="index.html"><small>${dir==='prev'?FP.AL+' На главную':'На главную '+FP.AR}</small><b>Формула полёта. Метеорология</b></a>`;
     FP.$('#pager').innerHTML=lnk(pr,'prev')+`<button class="sf-top" type="button">${FP.ico('up')}<span>В начало</span></button>`+lnk(nx,'next');
+    {const nx=FP.$('#pager .sf-next');if(nx&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){nx.classList.remove('call');void nx.offsetWidth;nx.classList.add('call');io.disconnect()}},{threshold:.7});io.observe(nx)}}
     FP.$('#pager .sf-top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     if(!o.keep)window.scrollTo(0,0);
   }
@@ -770,14 +779,15 @@ function tCalc(){dBody.onclick=null;const {ISA:I,f}=FP;
 FP.settings=()=>{const gl=FP.glassOn?FP.glassOn():FP.store.get('fp-meteo-glass')!=='0',tm=FP.store.get('fp-meteo-terms')!=='0';
   const sw=(k,on,t,s)=>`<div class="fp-set"><div><b>${t}</b><small>${s}</small></div><div class="seg" data-k="${k}"><button type="button" data-v="1" aria-pressed="${on}">Вкл</button><button type="button" data-v="0" aria-pressed="${!on}">Выкл</button></div></div>`;
   const ch=(k,cur,t,sub,opts)=>`<div class="fp-set wide"><div><b>${t}</b><small>${sub}</small></div><div class="seg" data-k="${k}">${opts.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('')}</div></div>`;
-  const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+ch('side',root.dataset.sideLook,'Боковая панель','вид панели в светлой теме.',FP.SIDE_LOOKS)+ch('bg',root.dataset.bg,'Фон страницы','еле заметный неподвижный узор под материалом разделов.',FP.BGS)+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
+  const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+ch('side',root.dataset.sideLook,'Боковая панель','вид панели в светлой теме.',FP.SIDE_LOOKS)+ch('bg',root.dataset.bg,'Фон страницы','еле заметный неподвижный узор под материалом разделов.',FP.BGS)+ch('dirf',root.dataset.dirf,'Шрифт слова «Направления»','подпись под логотипом «Формула полёта» – выберите, какой шрифт оставить.',FP.DIRF.map(x=>[x[0],`<span class="df-${x[0]}">${x[1]}</span>`]))+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
   m.el.querySelectorAll('.seg').forEach(g=>{FP.slide(g);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const k=g.dataset.k,on=b.dataset.v==='1';
     if(k==='glass'){if(on&&FP.glassWarn&&FP.glassWarn()&&!b.dataset.sure){b.dataset.sure=1;g.insertAdjacentHTML('afterend','<p class="fp-sure">Сейчас компьютер работает от батареи или это телефон – стекло расходует больше энергии. А Вы уверены? Нажмите «Вкл» ещё раз.</p>');g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));return}
       if(on&&FP.glassWarn&&FP.glassWarn())try{sessionStorage.setItem('fp-meteo-glass-sure','1')}catch(e){}FP.store.set('fp-meteo-glass',on?'1':'0');FP.store.set('fp-meteo-glass-user','1');document.dispatchEvent(new Event('fp-glass'))}
     if(k==='terms'){FP.store.set('fp-meteo-terms',on?'1':'0');root.classList.toggle('no-terms',!on)}
     if(k==='side'){FP.store.set('fp-meteo-side',b.dataset.v);FP.looks()}
-    if(k==='bg'){FP.store.set('fp-meteo-bg',b.dataset.v);FP.looks()}})})};
+    if(k==='bg'){FP.store.set('fp-meteo-bg',b.dataset.v);FP.looks()}
+    if(k==='dirf'){FP.store.set('fp-meteo-dirfont',b.dataset.v);FP.looks()}})})};
 if(FP.store.get('fp-meteo-terms')==='0')root.classList.add('no-terms');
 
 /* ---------- жидкое стекло: только бегунки переключателей (вкладки, оформление, режимы) ----------

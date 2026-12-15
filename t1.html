@@ -283,9 +283,9 @@ svg.mi{width:30px;height:30px;flex:none;vertical-align:middle}
 .m-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .m-btns .btn{height:auto;min-height:38px;padding:8px 16px;font-size:.8rem}
 .m-btns .btn[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--lime-line)}
-.lg{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink-2)}
-.lg li{display:flex;align-items:center;gap:6px}
-.lg svg.mi{width:22px;height:22px}
+.mlg{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink-2)}
+.mlg li{display:flex;align-items:center;gap:6px}
+.mlg svg.mi{width:22px;height:22px}
 i.dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;margin-right:6px;vertical-align:-1px}
 i.dot.n2{background:var(--n2)}i.dot.o2{background:var(--lime-line)}i.dot.ar{background:var(--ar);box-shadow:0 0 0 1px var(--line)}i.dot.co2{background:var(--bad)}i.dot.h2o{background:var(--water)}i.dot.he{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .dots .d{transition:fill .35s}
@@ -313,8 +313,8 @@ table.var svg.mi{width:22px;height:22px;margin-right:6px}
 .callout.go{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;max-width:none}
 .callout.go p{margin:0;max-width:60ch}
 .sum ul{margin:0;padding-left:1.2em}.sum li{margin:.35em 0}
-.bridge{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:20px;background:var(--lime-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lime-line) 40%,transparent)}
-.bridge>p{margin:0!important;max-width:66ch}
+.m-bridge{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:20px;background:var(--lime-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lime-line) 40%,transparent)}
+.m-bridge>p{margin:0!important;max-width:66ch}
 .bridge-11>p{margin:0!important}
 .btn svg.arr,.callout .btn svg.arr{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 .breath{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center}
@@ -530,7 +530,7 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
    <p><b>Масса атмосферы</b> – около \(5{,}15\times10^{18}\) кг, примерно в миллион раз меньше массы Земли. Давление на уровне равно весу столба воздуха над единицей площади, поэтому доля массы ниже высоты \(H\):</p>
    <p class="fm">\[\dfrac{m(H)}{m} = 1 - \dfrac{p(H)}{p_0}\]</p></div>
    <div class="mass">${[[5,50],[10,75],[20,95],[30,99]].map(m=>`<div class="mrow"><span>ниже ${m[0]} км</span><i><b style="--w:${m[1]}%"></b></i><em>≈ ${m[1]} %</em></div>`).join('')}<p class="note">Половина всего воздуха – ниже 5 км, примерно на высоте полёта учебного самолёта.</p></div></div>
-  <div class="bridge-11"><p>Мы увидели, сколько весит атмосфера и где сосредоточена её масса. Но из чего состоит эта «смесь газов»? Почему одни её части неизменны, а другие делают погоду? Об этом – подраздел 1.2.</p><a class="btn lime" href="#s12">Дальше: 1.2 Газовый состав атмосферы ${FP.AR}</a></div></section>`,
+  <div class="bridge-11"><p>Мы увидели, сколько весит атмосфера и где сосредоточена её масса. Но из чего состоит эта «смесь газов»? Почему одни её части неизменны, а другие делают погоду? Об этом – подраздел 1.2: кнопка «Следующий раздел» ниже.</p></div></section>`,
  mount:{story(el){
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a||1e-6));return t*t*(3-2*t)};
   const win=(p,w)=>ss(w[0],w[1],p)*(1-ss(w[2],w[3],p));
@@ -869,7 +869,7 @@ const GAS=[['Азот, N₂',78.084,75.5],['Кислород, O₂',20.948,23.15
 /* общие помощники моделей 1.2 */
 const RNG=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const SHUF=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const CV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const CV=(n,el)=>getComputedStyle(el||document.documentElement).getPropertyValue(n).trim();
 const RM12=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* модель крутится, только пока видна на экране и её вкладка открыта */
 const LIVE=(el,fn)=>{let on=false,id=0;const go=()=>{if(!on||!el.offsetParent)return void(id=0);fn();id=FP.raf(go)};
@@ -905,7 +905,7 @@ const s12={id:'s12',n:'1.2',title:'Газовый состав атмосфер�
   <div class="m-body"><svg class="m-svg" viewBox="0 0 600 280" role="img" aria-label="Кубик воздуха: молекулы газов, водяного пара и частицы аэрозолей"><rect class="box" x="4" y="4" width="592" height="272" rx="18"/><g data-pp></g></svg>
   <div class="m-side"><div class="m-state" data-state></div>
    <div class="m-btns"><button class="btn" type="button" data-rm="AER">Убрать аэрозоли</button><button class="btn" type="button" data-rm="H2O">Убрать водяной пар</button><button class="btn ghost" type="button" data-rm="all">Вернуть всё</button></div>
-   <ul class="lg">${[['N2','азот, N₂'],['O2','кислород, O₂'],['Ar','аргон, Ar'],['H2O','водяной пар, H₂O'],['AER','аэрозоли']].map(x=>`<li>${ICO12(x[0])}${x[1]}</li>`).join('')}</ul></div></div>
+   <ul class="mlg">${[['N2','азот, N₂'],['O2','кислород, O₂'],['Ar','аргон, Ar'],['H2O','водяной пар, H₂O'],['AER','аэрозоли']].map(x=>`<li>${ICO12(x[0])}${x[1]}</li>`).join('')}</ul></div></div>
   <p class="note">Молекулы показаны схематично. Водяного пара и аэрозолей на рисунке больше, чем в настоящем воздухе, иначе их было бы не видно.</p></div>
  ${NEXTQ('Водяного пара в воздухе то много, то мало. Какие же тогда проценты писать в таблице состава воздуха?')}
 
@@ -947,7 +947,7 @@ const s12={id:'s12',n:'1.2',title:'Газовый состав атмосфер�
  <div class="m12 glass pad" data-m="mix">${MHEAD('Перемешивание против расслоения','Выключите перемешивание и подождите несколько секунд: тяжёлые молекулы опустятся, лёгкие поднимутся. Включите снова – смесь выровняется.')}
   <div class="seg" data-mx><button type="button" data-v="1" aria-pressed="true">Перемешивание есть – ниже 100 км</button><button type="button" data-v="0" aria-pressed="false">Перемешивания нет – выше 100 км</button></div>
   <div class="m-body"><div class="m-col"><canvas class="m-cv mix" data-cv></canvas></div>
-  <div class="m-col"><div class="mixro" data-mro></div><ul class="lg">${[['n2','азот, N₂ (28)'],['o2','кислород, O₂ (32)'],['ar','аргон, Ar (40)'],['he','гелий, He (4)']].map(x=>`<li><i class="dot ${x[0]}"></i>${x[1]}</li>`).join('')}</ul><p class="note">В скобках – молярная масса, кг/кмоль. Аргона и гелия в модели больше, чем в настоящем воздухе, чтобы их было видно.</p></div></div></div>
+  <div class="m-col"><div class="mixro" data-mro></div><ul class="mlg">${[['n2','азот, N₂ (28)'],['o2','кислород, O₂ (32)'],['ar','аргон, Ar (40)'],['he','гелий, He (4)']].map(x=>`<li><i class="dot ${x[0]}"></i>${x[1]}</li>`).join('')}</ul><p class="note">В скобках – молярная масса, кг/кмоль. Аргона и гелия в модели больше, чем в настоящем воздухе, чтобы их было видно.</p></div></div></div>
  ${NEXTQ('Если азот, кислород и аргон всюду в одной пропорции, что же тогда меняется в воздухе и делает погоду?')}
 
  ${STEP(5,'Переменные составляющие')}
@@ -976,12 +976,12 @@ const s12={id:'s12',n:'1.2',title:'Газовый состав атмосфер�
   <li>Состав сухого воздуха постоянен до высоты 90–100 км (гомосфера): около 78 % азота, 21 % кислорода, 1 % аргона по объёму.</li>
   <li>Погоду делают переменные составляющие, прежде всего водяной пар.</li>
   <li>С высотой меняется не состав воздуха, а его состояние: давление, плотность, температура.</li></ul></div>
- <div class="bridge"><p>Состав воздуха в гомосфере почти постоянен, а вот его температура, давление и плотность с высотой меняются сильно и неравномерно. Именно по характеру изменения температуры атмосферу делят на слои – тропосферу, стратосферу, мезосферу и термосферу. Об этом – следующий подраздел.</p><a class="btn lime" href="#s13">Дальше: 1.3 Строение атмосферы ${FP.AR}</a></div>`,
+ <div class="m-bridge"><p>Состав воздуха в гомосфере почти постоянен, а вот его температура, давление и плотность с высотой меняются сильно и неравномерно. Именно по характеру изменения температуры атмосферу делят на слои – тропосферу, стратосферу, мезосферу и термосферу. Об этом – следующий подраздел, 1.3: кнопка «Следующий раздел» ниже.</p></div>`,
  model:`<div class="glass pad">${MHEAD('Кислород на высоте','Двигайте ползунок высоты или выберите готовую высоту. Доля кислорода остаётся прежней, а вот молекул во вдохе становится меньше.')}${slider('m12H','Высота (по МСА)',0,12000,100,3000)}
   <div class="m-btns">${O2H.map(x=>`<button class="btn" type="button" data-h="${x[0]}">${f(x[0])} м${x[1]?` – ${x[1]}`:''}</button>`).join('')}</div></div>
   <div class="ro-grid" data-ro></div>
   <div class="glass pad"><div class="breath"><figure><svg viewBox="0 0 220 220" data-b0 role="img" aria-label="Вдох у земли"></svg><figcaption>Вдох у уровня моря</figcaption></figure><figure><svg viewBox="0 0 220 220" data-b1 role="img" aria-label="Вдох на высоте"></svg><figcaption data-bc></figcaption></figure>
-   <ul class="lg"><li><i class="dot o2"></i>молекулы кислорода</li><li><i class="dot n2"></i>молекулы азота и других газов</li></ul></div>
+   <ul class="mlg"><li><i class="dot o2"></i>молекулы кислорода</li><li><i class="dot n2"></i>молекулы азота и других газов</li></ul></div>
    <p class="note">Число молекул в одинаковом объёме пропорционально плотности воздуха по МСА; 100 молекул – вдох у уровня моря.</p></div>
   <div class="callout" data-msg></div>`,
  flight:`<div class="cols"><div class="glass pad case"><h3 class="h">DA 40 NG</h3><div class="prose"><p>Кабина негерметичная: давление в ней равно наружному, поэтому парциальное давление кислорода падает вместе с высотой. На 3000 м оно составляет около 69 % от уровня моря, на 5000 м – около половины.</p><p>Учебные полёты выполняются в нижней части тропосферы, где этот эффект ещё невелик. Проверьте во вкладке «Модель», сколько кислорода остаётся на 3000 м и на 5000 м.</p></div></div>
@@ -1038,7 +1038,7 @@ const s12={id:'s12',n:'1.2',title:'Газовый состав атмосфер�
    const a10k=SHUF([...Array(10000)].map((_,i)=>i<7808?'n2':i<9903?'o2':i<9996?'ar':'co2'),RNG(9));
    let z=100,hl=null;
    const paint=()=>{if(z!==10000)return;const s=cv.clientWidth;if(!s)return;const d=devicePixelRatio||1;cv.width=cv.height=Math.round(s*d);const c=cv.getContext('2d'),q=cv.width/100;
-    const col={n2:CV('--n2'),o2:CV('--lime-line'),ar:CV('--ar'),co2:CV('--bad')};c.clearRect(0,0,cv.width,cv.height);
+    const col={n2:CV('--n2',m),o2:CV('--lime-line',m),ar:CV('--ar',m),co2:CV('--bad',m)};c.clearRect(0,0,cv.width,cv.height);
     a10k.forEach((k,i)=>{c.globalAlpha=hl&&hl!==k?.12:(k==='n2'?.55:1);c.fillStyle=col[k];const x=(i%100)*q,y=Math.floor(i/100)*q;if(k==='ar'||k==='co2'){c.globalAlpha=1;c.fillRect(x-q*.4,y-q*.4,q*1.8,q*1.8)}else c.fillRect(x+q*.1,y+q*.1,q*.8,q*.8)})};
    const info=()=>{const n=z;m.querySelector('[data-gl]').innerHTML=`<table class="gl-t"><thead><tr><th>Газ</th><th>по объёму</th><th>по массе</th></tr></thead><tbody>${G.filter(g=>n===10000||g[0]!=='co2').map(g=>`<tr data-g="${g[0]}"${hl===g[0]?' class="on"':''}><td><i class="dot ${g[0]}"></i>${g[1]}<small>${f(n===100?{n2:78,o2:21,ar:1}[g[0]]:{n2:7808,o2:2095,ar:93,co2:4}[g[0]])} из ${f(n)}</small></td><td>${f(g[2],g[2]<1?3:2)} %</td><td>${f(g[3],g[3]<1?3:2)} %</td></tr>`).join('')}</tbody></table>`;
     m.querySelector('[data-vm]').innerHTML=['объём','масса'].map((t,j)=>`<div class="sk"><span>по ${j?'массе':'объёму'}</span><div class="sb">${G.slice(0,3).map(g=>`<i class="${g[0]}" style="width:${g[2+j]}%"></i>`).join('')}</div></div>`).join('');
@@ -1052,7 +1052,7 @@ const s12={id:'s12',n:'1.2',title:'Газовый состав атмосфер�
   /* модель 4: перемешивание и расслоение */
   {const m=el.querySelector('[data-m="mix"]'),cv=m.querySelector('[data-cv]'),r=RNG(21);
    const SP=[['n2',28,300],['o2',32,110],['ar',40,80],['he',4,80]],P=[];SP.forEach(s=>{for(let i=0;i<s[2];i++)P.push({k:s[0],M:s[1],x:r(),y:r()})});
-   let mix=1,col={},w=0,h=0,fr=0;const theme=()=>{col={n2:CV('--n2'),o2:CV('--lime-line'),ar:CV('--ar'),he:CV('--ink'),ln:CV('--line'),ink2:CV('--ink-2')}};theme();
+   let mix=1,col={},w=0,h=0,fr=0;const theme=()=>{col={n2:CV('--n2',m),o2:CV('--lime-line',m),ar:CV('--ar',m),he:CV('--ink',m),ln:CV('--line',m),ink2:CV('--ink-2',m)}};theme();
    const size=()=>{const d=devicePixelRatio||1;w=cv.clientWidth;h=cv.clientHeight;cv.width=Math.round(w*d);cv.height=Math.round(h*d)};
    const gn=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
    const EM={};const ro_=(hard)=>{const zone=(a,b)=>{const c={};let n=0;P.forEach(p=>{if(p.y>=a&&p.y<b){c[p.k]=(c[p.k]||0)+1;n++}});return SP.map(s=>{const v=n?(c[s[0]]||0)/n*100:0,key=a+s[0];EM[key]=hard||EM[key]==null?v:EM[key]+(v-EM[key])*.25;return [s[0],EM[key]]})};
