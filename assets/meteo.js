@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.15';FP.VDATE='15.12.2026';FP.VTIME='17:30'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.16';FP.VDATE='15.12.2026';FP.VTIME='17:50'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -20,7 +20,7 @@ FP.SIDE_LOOKS=[['graphite','Графит'],['lime','Лайм'],['fog','Тума�
 FP.BGS=[['planes','Самолёты'],['clouds','Облака'],['isobars','Изобары'],['diagram','Диаграмма'],['none','Без узора']];
 FP.DIRF=[['tektur','Tektur'],['russo','Russo One'],['exo','Exo 2'],['jura','Jura'],['unb','Unbounded']];
 FP.looks=()=>{const sl=FP.store.get('fp-meteo-side'),bg=FP.store.get('fp-meteo-bg');
-  root.dataset.sideLook=FP.SIDE_LOOKS.some(x=>x[0]===sl)?sl:'graphite';root.dataset.bg=FP.BGS.some(x=>x[0]===bg)?bg:'planes';const df=FP.store.get('fp-meteo-dirfont');root.dataset.dirf=FP.DIRF.some(x=>x[0]===df)?df:'tektur'};
+  root.dataset.sideLook=FP.SIDE_LOOKS.some(x=>x[0]===sl)?sl:'graphite';root.dataset.bg=FP.BGS.some(x=>x[0]===bg)?bg:'planes';const df=FP.store.get('fp-meteo-dirfont');root.dataset.dirf=FP.DIRF.some(x=>x[0]===df)?df:'tektur';root.dataset.dirit=FP.store.get('fp-meteo-dirit')==='0'?'0':'1'};
 FP.looks();
 /* масштаб поля раздела под большой экран, как в АиДП: z = min(ширина/1700, высота/950), не больше 1,45 */
 FP.fit=()=>{let z=Math.min(innerWidth/1700,innerHeight/950);z=z<1.03?1:Math.min(z,1.45);FP.mz=Math.round(z*100)/100;root.style.setProperty('--mz',String(FP.mz))};
@@ -379,10 +379,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['nav','Кнопки-кружки','кнопки вверху – значки; при наведении раскрываются и сворачиваются через 2 секунды после того, как курсор ушёл.'],
-  ['doc','Единое окно материала','текст раздела – на светлом (в тёмной теме – графитовом) листе крупнее, модели – на чёрном графите.'],
-  ['tag','Шрифт «Направления»','в «Настройках» можно выбрать один из пяти шрифтов подписи под логотипом.'],
-  ['star','Следующий раздел','кнопка следующего раздела подсвечивается, когда Вы дочитали до конца.']];
+  ['doc','Окно материала как в АиДП','размеры шрифта, отступы, заголовки и окно сделаны по образцу «Аэродинамики».'],
+  ['star','Модели на графите','модели в тексте – в тёмных рамках, как в АиДП, в светлой и тёмной теме.'],
+  ['tag','Курсив «Направления»','в «Настройках» – переключатель курсива для подписи под логотипом.'],
+  ['nav','Кнопки-кружки','кнопки вверху раскрываются при наведении и сворачиваются через 2 секунды.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -779,7 +779,7 @@ function tCalc(){dBody.onclick=null;const {ISA:I,f}=FP;
 FP.settings=()=>{const gl=FP.glassOn?FP.glassOn():FP.store.get('fp-meteo-glass')!=='0',tm=FP.store.get('fp-meteo-terms')!=='0';
   const sw=(k,on,t,s)=>`<div class="fp-set"><div><b>${t}</b><small>${s}</small></div><div class="seg" data-k="${k}"><button type="button" data-v="1" aria-pressed="${on}">Вкл</button><button type="button" data-v="0" aria-pressed="${!on}">Выкл</button></div></div>`;
   const ch=(k,cur,t,sub,opts)=>`<div class="fp-set wide"><div><b>${t}</b><small>${sub}</small></div><div class="seg" data-k="${k}">${opts.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${o[0]===cur}">${o[1]}</button>`).join('')}</div></div>`;
-  const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+ch('side',root.dataset.sideLook,'Боковая панель','вид панели в светлой теме.',FP.SIDE_LOOKS)+ch('bg',root.dataset.bg,'Фон страницы','еле заметный неподвижный узор под материалом разделов.',FP.BGS)+ch('dirf',root.dataset.dirf,'Шрифт слова «Направления»','подпись под логотипом «Формула полёта» – выберите, какой шрифт оставить.',FP.DIRF.map(x=>[x[0],`<span class="df-${x[0]}">${x[1]}</span>`]))+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
+  const m=FP.modal('Настройки',sw('glass',gl,'Жидкое стекло','преломление и блики на бегунках вкладок и меню. Выключите, если компьютер или телефон греется.')+sw('terms',tm,'Подсказки терминов','подчёркивание терминов в тексте и определение при наведении.')+ch('side',root.dataset.sideLook,'Боковая панель','вид панели в светлой теме.',FP.SIDE_LOOKS)+ch('bg',root.dataset.bg,'Фон страницы','еле заметный неподвижный узор под материалом разделов.',FP.BGS)+ch('dirf',root.dataset.dirf,'Шрифт слова «Направления»','подпись под логотипом «Формула полёта» – выберите, какой шрифт оставить.',FP.DIRF.map(x=>[x[0],`<span class="df-${x[0]}${root.dataset.dirit==='1'?' df-it':''}">${x[1]}</span>`]))+sw('dirit',root.dataset.dirit==='1','Курсив для «Направления»','наклонное начертание выбранного шрифта.')+'<p class="fm-note">Настройки хранятся только в этом браузере.</p>',{cls:'fp-set-m'});
   m.el.querySelectorAll('.seg').forEach(g=>{FP.slide(g);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const k=g.dataset.k,on=b.dataset.v==='1';
     if(k==='glass'){if(on&&FP.glassWarn&&FP.glassWarn()&&!b.dataset.sure){b.dataset.sure=1;g.insertAdjacentHTML('afterend','<p class="fp-sure">Сейчас компьютер работает от батареи или это телефон – стекло расходует больше энергии. А Вы уверены? Нажмите «Вкл» ещё раз.</p>');g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='0'));return}
@@ -787,7 +787,8 @@ FP.settings=()=>{const gl=FP.glassOn?FP.glassOn():FP.store.get('fp-meteo-glass')
     if(k==='terms'){FP.store.set('fp-meteo-terms',on?'1':'0');root.classList.toggle('no-terms',!on)}
     if(k==='side'){FP.store.set('fp-meteo-side',b.dataset.v);FP.looks()}
     if(k==='bg'){FP.store.set('fp-meteo-bg',b.dataset.v);FP.looks()}
-    if(k==='dirf'){FP.store.set('fp-meteo-dirfont',b.dataset.v);FP.looks()}})})};
+    if(k==='dirf'){FP.store.set('fp-meteo-dirfont',b.dataset.v);FP.looks()}
+    if(k==='dirit'){FP.store.set('fp-meteo-dirit',on?'1':'0');FP.looks();m.el.querySelectorAll('[class^="df-"]').forEach(x=>x.classList.toggle('df-it',on))}})})};
 if(FP.store.get('fp-meteo-terms')==='0')root.classList.add('no-terms');
 
 /* ---------- жидкое стекло: только бегунки переключателей (вкладки, оформление, режимы) ----------
