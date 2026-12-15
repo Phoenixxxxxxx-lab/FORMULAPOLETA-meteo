@@ -245,6 +245,84 @@
 .uses b{font-size:1.6rem}.uses span{font-size:1.05rem}
 .fac{padding:24px}
 
+/* 1.2: шаги, модели */
+:root{--water:#5CC8FF;--aer:#C9A27A;--n2:#8E95A3;--ar:#FFFFFF}
+:root[data-theme="light"]{--water:#0A78BE;--aer:#8A6230;--n2:#7C828E;--ar:#0B0B0C}
+.bridge-11{margin:48px var(--wp) 0;padding:22px 24px;border-left:3px solid var(--lime-line);background:var(--lime-soft);border-radius:0 18px 18px 0;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.bridge-11 p{margin:0;max-width:70ch;line-height:1.7}
+[data-p] .route{margin:22px 0 8px}
+.route ol{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px 14px}
+.route button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:7px 8px;font:inherit;font-size:.86rem;color:var(--ink);cursor:pointer}
+.route button:hover{background:var(--lime-soft)}
+.route button span{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--lime-line);color:var(--lime-ink);font-size:.72rem;font-weight:600}
+.route button span svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
+.st-h{margin:64px 0 14px;scroll-margin-top:96px;padding-top:26px;border-top:1px solid var(--line)}
+.st-n{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-lime);background:var(--lime);border-radius:999px;padding:4px 12px;margin-bottom:10px}
+.st-h h3.h{margin:0}
+[data-p="theory"] .prose+.glass,[data-p="theory"] .glass+.prose,[data-p="theory"] .parts+.plain,[data-p="theory"] .tbl+.plain,[data-p="theory"] .prose+.plain,[data-p="theory"] .glass+.plain,[data-p="theory"] .plain+.m12,[data-p="theory"] .plain+.callout,[data-p="theory"] .prose+.tbl{margin-top:18px}
+[data-p="theory"] .plain{margin-top:18px}
+.next-q{display:flex;gap:12px;align-items:flex-start;margin:22px 0 0;padding:14px 18px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);max-width:80ch}
+.next-q svg{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--lime-ink);stroke-width:1.8}
+.next-q p{margin:0}.next-q b{color:var(--lime-ink)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:16px}
+.part h4{margin:8px 0 6px;font-size:1rem}.part p{margin:0 0 6px;font-size:.86rem}
+.pi{display:flex;gap:4px}
+svg.mi{width:30px;height:30px;flex:none;vertical-align:middle}
+.mo.n2 circle{fill:var(--n2)}.mo.o2 circle{fill:var(--lime-line)}.mo.ar circle{fill:var(--ar)}.mo.h2o circle{fill:var(--water)}.mo.h2o circle+circle{opacity:.75}
+.mo.aer path{fill:var(--aer);stroke:color-mix(in srgb,var(--aer) 60%,var(--ink));stroke-width:1}
+.m12{margin-top:20px}
+.m-head h4{font-size:1.15rem;margin:6px 0 4px}
+.m-head .try{margin:0 0 14px;font-size:.88rem;color:var(--ink-2);max-width:80ch}
+.m-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:14px}
+.m-body .m-col{display:grid;gap:14px;min-width:0}
+@media (max-width:900px){.m-body{grid-template-columns:1fr}}
+.m-svg{width:100%;height:auto;display:block}
+.m-svg .box{fill:color-mix(in srgb,var(--ink) 3%,transparent);stroke:var(--line);stroke-width:1.5}
+.m-state{padding:12px 14px;border-radius:14px;background:var(--lime-soft);box-shadow:inset 3px 0 0 var(--lime-line)}
+.m-state b{display:block;color:var(--lime-ink);font-size:1rem}.m-state span{font-size:.84rem}
+.m-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.m-btns .btn{height:auto;min-height:38px;padding:8px 16px;font-size:.8rem}
+.m-btns .btn[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--lime-line)}
+.lg{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--ink-2)}
+.lg li{display:flex;align-items:center;gap:6px}
+.lg svg.mi{width:22px;height:22px}
+i.dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none;margin-right:6px;vertical-align:-1px}
+i.dot.n2{background:var(--n2)}i.dot.o2{background:var(--lime-line)}i.dot.ar{background:var(--ar);box-shadow:0 0 0 1px var(--line)}i.dot.co2{background:var(--bad)}i.dot.h2o{background:var(--water)}i.dot.he{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.dots .d{transition:fill .35s}
+.d.n2,.hm.n2 circle{fill:var(--n2)}.d.o2,.hm.o2 circle{fill:var(--lime-line)}.d.ar,.hm.ar circle{fill:var(--ar)}.d.h2o{fill:var(--water)}
+.dots .d.n2{opacity:.35}.dots .d.o2{opacity:.5}.dots .d.h2o{opacity:1;r:4.4px}
+.hm{transition:opacity .25s;cursor:pointer}.hm.dim{opacity:.12}
+.stk{display:grid;gap:10px}
+.sk span{display:block;font-size:.72rem;color:var(--ink-2);margin-bottom:4px}
+.sk em{display:block;font-style:normal;font-size:.74rem;color:var(--ink-2);margin-top:4px}
+.sb{display:flex;height:14px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.sb i{display:block;height:100%;transition:width .35s}
+.sb .n2{background:var(--n2)}.sb .o2{background:var(--lime-line)}.sb .ar{background:var(--ar)}.sb .h2o{background:var(--water)}.sb .he{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 5px)}.sb .co2{background:var(--bad)}
+.m-col.sq{max-width:420px;width:100%;justify-self:center}
+.m-cv{width:100%;display:block;border-radius:14px}
+.m-col.sq .m-cv{aspect-ratio:1}
+.m-cv.mix{height:340px;box-shadow:inset 0 0 0 1px var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.gl{overflow-x:auto}.gl-t{width:100%;font-size:.74rem}.gl-t td,.gl-t th{padding:6px 4px;white-space:nowrap}.gl-t th{font-size:.58rem}.gl-t small{display:block;margin-left:17px;font-size:.66rem;color:var(--ink-2)}
+.gl-t tr[data-g]{cursor:pointer;transition:background .2s}.gl-t tr[data-g].on,.gl-t tr[data-g]:hover{background:var(--lime-soft)}
+.vm{display:grid;gap:8px}
+.mixro{display:grid;gap:10px}
+.m-msg{margin:4px 0 0;font-size:.84rem}.m-msg b{color:var(--lime-ink)}
+.tbl.narrow{max-width:640px}
+table.var td{white-space:normal;text-align:left;vertical-align:top}table.var th{text-align:left}table.var td:first-child{white-space:nowrap}
+table.var svg.mi{width:22px;height:22px;margin-right:6px}
+.callout.go{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:18px;max-width:none}
+.callout.go p{margin:0;max-width:60ch}
+.sum ul{margin:0;padding-left:1.2em}.sum li{margin:.35em 0}
+.bridge{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:space-between;padding:20px 22px;border-radius:20px;background:var(--lime-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lime-line) 40%,transparent)}
+.bridge>p{margin:0!important;max-width:66ch}
+.bridge-11>p{margin:0!important}
+.btn svg.arr,.callout .btn svg.arr{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.breath{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center}
+.breath figure{margin:0;width:min(220px,40vw)}.breath figure svg{width:100%;height:auto}
+.breath figcaption{text-align:center;font-size:.78rem;color:var(--ink-2);margin-top:6px}
+.breath .box{fill:color-mix(in srgb,var(--ink) 3%,transparent);stroke:var(--line);stroke-width:1.5}
+.breath .d{transition:opacity .3s}.breath .d.n2{opacity:.6}
+.h4{font-size:1.05rem;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -449,9 +527,10 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
    <div class="drag-hint"><i></i>потяните, чтобы повернуть</div></div>
   <div class="atm-def"><div><h3 class="h">Атмосфера и её масса</h3>
    <p><b>Атмосфера</b> – газовая оболочка Земли, механическая смесь газов (воздух) и взвешенных в ней аэрозолей: пыли, капель воды, кристаллов льда, морских солей, продуктов горения. Резкой верхней границы нет: переход к межпланетному пространству постепенный.</p>
-   <p><b>Масса атмосферы</b> – около \(5{,}15\cdot10^{18}\) кг, примерно в миллион раз меньше массы Земли. Давление на уровне равно весу столба воздуха над единицей площади, поэтому доля массы ниже высоты \(H\):</p>
+   <p><b>Масса атмосферы</b> – около \(5{,}15\times10^{18}\) кг, примерно в миллион раз меньше массы Земли. Давление на уровне равно весу столба воздуха над единицей площади, поэтому доля массы ниже высоты \(H\):</p>
    <p class="fm">\[\dfrac{m(H)}{m} = 1 - \dfrac{p(H)}{p_0}\]</p></div>
-   <div class="mass">${[[5,50],[10,75],[20,95],[30,99]].map(m=>`<div class="mrow"><span>ниже ${m[0]} км</span><i><b style="--w:${m[1]}%"></b></i><em>≈ ${m[1]} %</em></div>`).join('')}<p class="note">Половина всего воздуха – ниже 5 км, примерно на высоте полёта учебного самолёта.</p></div></div></section>`,
+   <div class="mass">${[[5,50],[10,75],[20,95],[30,99]].map(m=>`<div class="mrow"><span>ниже ${m[0]} км</span><i><b style="--w:${m[1]}%"></b></i><em>≈ ${m[1]} %</em></div>`).join('')}<p class="note">Половина всего воздуха – ниже 5 км, примерно на высоте полёта учебного самолёта.</p></div></div>
+  <div class="bridge-11"><p>Мы увидели, сколько весит атмосфера и где сосредоточена её масса. Но из чего состоит эта «смесь газов»? Почему одни её части неизменны, а другие делают погоду? Об этом – подраздел 1.2.</p><a class="btn lime" href="#s12">Дальше: 1.2 Газовый состав атмосферы ${FP.AR}</a></div></section>`,
  mount:{story(el){
   const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a||1e-6));return t*t*(3-2*t)};
   const win=(p,w)=>ss(w[0],w[1],p)*(1-ss(w[2],w[3],p));
@@ -787,28 +866,227 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
 
 /* ---------- 1.2 ---------- */
 const GAS=[['Азот, N₂',78.084,75.5],['Кислород, O₂',20.948,23.15],['Аргон, Ar',0.934,1.292],['Углекислый газ, CO₂',0.04,0.06],['Неон, гелий и другие',0.003,0.005]];
+/* общие помощники моделей 1.2 */
+const RNG=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const SHUF=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CV=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const RM12=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* модель крутится, только пока видна на экране и её вкладка открыта */
+const LIVE=(el,fn)=>{let on=false,id=0;const go=()=>{if(!on||!el.offsetParent)return void(id=0);fn();id=FP.raf(go)};
+ new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on&&!id)id=FP.raf(go)}).observe(el);
+ document.addEventListener('fp-tab',()=>{if(on&&!id)id=FP.raf(go)})};
+const STEP=(n,t)=>`<div class="st-h" data-st="${n}"><span class="st-n">Шаг ${n}</span><h3 class="h">${t}</h3></div>`;
+const NEXTQ=t=>`<div class="next-q">${FP.AR}<p><b>Возникает вопрос.</b> ${t}</p></div>`;
+const MHEAD=(t,try_)=>`<div class="m-head"><span class="kick">Модель</span><h4>${t}</h4><p class="try">${try_}</p></div>`;
+/* значки молекул (SVG) */
+const MOL={
+ N2:`<g class="mo n2"><circle cx="-4" r="5"/><circle cx="4" r="5"/></g>`,
+ O2:`<g class="mo o2"><circle cx="-4" r="5"/><circle cx="4" r="5"/></g>`,
+ Ar:`<g class="mo ar"><circle r="6"/></g>`,
+ H2O:`<g class="mo h2o"><circle r="5.5"/><circle cx="-5.5" cy="4.5" r="3"/><circle cx="5.5" cy="4.5" r="3"/></g>`,
+ AER:`<g class="mo aer"><path d="M-8 -3 L-3 -9 L6 -7 L9 1 L4 8 L-5 7 Z"/></g>`};
+const ICO12=k=>`<svg class="mi" viewBox="-12 -12 24 24" aria-hidden="true">${MOL[k]}</svg>`;
+const PART=[['Постоянные газы',['N2','O2','Ar'],'азот, кислород, аргон, неон, гелий, криптон, водород, ксенон','доли практически одинаковы у поверхности Земли и до высоты около 90–100 км'],
+ ['Переменные газы',['H2O'],'водяной пар, углекислый газ, озон','содержание меняется от места к месту и от часа к часу'],
+ ['Аэрозоли',['AER'],'пыль, дым, кристаллы морских солей, капли воды, кристаллы льда, вулканический пепел','от почти чистого воздуха до дымки, мглы и тумана']];
+const E12=t=>6.112*Math.exp(17.62*t/(243.12+t)); // давление насыщения над водой, гПа (формула Магнуса, как в 2.1)
+const O2H=[[0,'уровень моря'],[2400,'кабина SSJ 100'],[3000,''],[5000,''],[11000,'эшелон SSJ 100']];
 const s12={id:'s12',n:'1.2',title:'Газовый состав атмосферы',h1:'Газовый <em class="acc">состав</em> атмосферы',
  rpd:'Раздел 1 «Введение. Состав и строение атмосферы»',f:String.raw`\(p_{O_2} = 0{,}2095\,p\)`,
- tabs:{theory:`<p class="lead">Сухой воздух в пределах гомосферы – механическая смесь газов практически постоянного состава. Постоянство обеспечивается турбулентным перемешиванием. Концентрация переменных составляющих – водяного пара, углекислого газа и озона – меняется в пространстве и во времени.</p>
- <div class="cols"><div class="glass pad"><h3 class="h">Сухой воздух у поверхности, % по объёму</h3><div class="gas">${GAS.map(g=>`<div class="r"><span>${g[0]}</span><span class="bar"><i style="width:${Math.max(g[1],0.6)}%"></i></span><span class="v">${f(g[1],g[1]<0.1?(g[1]<0.01?3:2):2)}</span></div>`).join('')}</div>
-  <div class="tbl" style="margin-top:14px"><table><thead><tr><th>Газ</th><th>по объёму, %</th><th>по массе, %</th></tr></thead><tbody>${GAS.map(g=>`<tr><td>${g[0]}</td><td>${f(g[1],g[1]<0.1?3:3)}</td><td>${f(g[2],g[2]<0.1?3:2)}</td></tr>`).join('')}</tbody></table></div>
+ tabs:{theory:`<p class="lead">В подразделе 1.1 мы выяснили, что атмосфера – газовая оболочка Земли, механическая смесь газов и взвешенных в ней аэрозолей, и что половина её массы лежит ниже 5 км. Но из чего именно состоит эта «смесь»? Какие её части неизменны, а какие всё время меняются и делают погоду? Разберёмся постепенно, шаг за шагом.</p>
+ <div class="route glass pad"><div class="kick">Маршрут подраздела</div><ol>${['Из чего состоит воздух','Сухой и влажный воздух','Состав сухого воздуха','Почему состав не меняется до 90–100 км','Переменные составляющие','Сколько кислорода на высоте'].map((t,i)=>`<li><button type="button" data-go="${i+1}"><span>${i+1}</span>${t}</button></li>`).join('')}<li><button type="button" data-go="7"><span>${FP.AR}</span>Итог и что дальше</button></li></ol></div>
+
+ ${STEP(1,'Из чего состоит воздух')}
+ <div class="prose"><p><b>Атмосферный воздух</b> – механическая смесь газов и различных примесей. «Механическая» означает, что газы не вступают друг с другом в химические соединения: каждый газ ведёт себя так, как если бы он один занимал весь объём. Взвешенные в воздухе мельчайшие твёрдые и жидкие частицы – пыль, дым, капли воды, кристаллы льда, морские соли, продукты горения – называют <b>аэрозолями</b>.</p>
+ <p>По тому, как меняется их содержание, составляющие воздуха удобно разделить на три группы.</p></div>
+ <div class="parts">${PART.map(p=>`<div class="glass pad part"><div class="pi">${p[1].map(ICO12).join('')}</div><h4>${p[0]}</h4><p>${p[2]}</p><p class="note">${p[3]}</p></div>`).join('')}</div>
+ ${PLAIN(`<p>Воздух – это не один газ, а смесь. Основа смеси всегда одна и та же: азот, кислород и немного аргона. А в этой основе «плавает» то, чего бывает то много, то мало: невидимый водяной пар и мельчайшие частицы – пыль, соль, дым.</p>`)}
+ <div class="m12 glass pad" data-m="parts">${MHEAD('Разбери воздух на части','Перед Вами сильно увеличенный кубик воздуха. Уберите из него сначала аэрозоли, потом водяной пар – и посмотрите, что останется.')}
+  <div class="m-body"><svg class="m-svg" viewBox="0 0 600 280" role="img" aria-label="Кубик воздуха: молекулы газов, водяного пара и частицы аэрозолей"><rect class="box" x="4" y="4" width="592" height="272" rx="18"/><g data-pp></g></svg>
+  <div class="m-side"><div class="m-state" data-state></div>
+   <div class="m-btns"><button class="btn" type="button" data-rm="AER">Убрать аэрозоли</button><button class="btn" type="button" data-rm="H2O">Убрать водяной пар</button><button class="btn ghost" type="button" data-rm="all">Вернуть всё</button></div>
+   <ul class="lg">${[['N2','азот, N₂'],['O2','кислород, O₂'],['Ar','аргон, Ar'],['H2O','водяной пар, H₂O'],['AER','аэрозоли']].map(x=>`<li>${ICO12(x[0])}${x[1]}</li>`).join('')}</ul></div></div>
+  <p class="note">Молекулы показаны схематично. Водяного пара и аэрозолей на рисунке больше, чем в настоящем воздухе, иначе их было бы не видно.</p></div>
+ ${NEXTQ('Водяного пара в воздухе то много, то мало. Какие же тогда проценты писать в таблице состава воздуха?')}
+
+ ${STEP(2,'Сухой и влажный воздух')}
+ <div class="prose"><p><b>Сухой воздух</b> – атмосферный воздух, из которого мысленно удалены водяной пар и аэрозоли. <b>Влажный воздух</b> – смесь сухого воздуха и водяного пара. В природе мы всегда имеем дело с влажным воздухом: даже в сильный мороз в нём есть немного пара. Именно влажный воздух окружает самолёт в полёте.</p>
+ <p>Зачем же тогда понятие «сухой воздух»? Доля водяного пара меняется от сотых долей процента в морозном воздухе до 3–4 % у поверхности в тропиках. Если считать проценты вместе с паром, доли азота и кислорода «плавали» бы изо дня в день. А без пара состав практически постоянен, и его можно записать одной таблицей. Поэтому <b>состав атмосферы дают для сухого воздуха</b>, а водяной пар описывают отдельно – характеристиками влажности (подраздел 2.1).</p>
+ <p>Сколько пара может быть в воздухе, зависит прежде всего от температуры. Наибольшее возможное давление пара при данной температуре – давление насыщения \\(E\\) – находят по формуле Магнуса:</p>
+ <p class="fm">\\[E = 6{,}112\\,\\exp\\dfrac{17{,}62\\,t}{243{,}12 + t}\\ \\text{гПа}\\]</p>
+ <p>Фактическое давление пара \\(e = f\\,E\\), где \\(f\\) – относительная влажность. Доля пара по объёму равна отношению \\(\\dfrac{e}{p}\\), где \\(p\\) – давление воздуха. Например, при относительной влажности 80 % и давлении 1013 гПа:</p></div>
+ <div class="tbl glass pad narrow"><table><thead><tr><th>Условия</th><th>Давление пара, гПа</th><th>Доля пара по объёму</th></tr></thead><tbody>${[[-10,'Пулково зимой'],[30,'тропики']].map(x=>{const e=0.8*E12(x[0]);return `<tr><td>${x[1]}, ${sg(x[0])} °C</td><td>${f(e,1)}</td><td>около ${f(e/1013.25*100,1)} %</td></tr>`}).join('')}</tbody></table></div>
+ ${PLAIN(`<p>Сухой воздух – это воздух, из которого «вынули» всю воду. В природе такого не бывает, но так удобно: состав сухого воздуха везде один и тот же. А воду считают отдельно, потому что её количество всё время меняется – и именно от неё зависят облака, туманы и осадки.</p><p>Тёплый воздух может удержать намного больше пара, чем холодный: летом в тропиках пара в воздухе примерно в 15 раз больше, чем зимой в Петербурге.</p>`)}
+ <div class="m12 glass pad" data-m="moist">${MHEAD('Сухой и влажный воздух','Меняйте температуру и влажность и смотрите, сколько молекул воды оказывается среди 1000 молекул воздуха. Кнопка «Высушить» превращает влажный воздух в сухой.')}
+  <div class="m-body"><div class="m-col"><div class="ctls">${slider('m12t','Температура воздуха',-30,35,1,15)}${slider('m12f','Относительная влажность',0,100,5,80)}</div>
+   <div class="m-btns"><button class="btn" type="button" data-pre="-10,80">Пулково зимой</button><button class="btn" type="button" data-pre="30,80">Тропики</button><button class="btn lime" type="button" data-pre="dry">Высушить</button></div>
+   <div class="ro-grid" data-ro></div></div>
+  <div class="m-col"><svg class="m-svg dots" viewBox="0 0 500 200" role="img" aria-label="1000 молекул воздуха, голубые – молекулы воды" data-dots></svg>
+   <div class="stk" data-stk></div></div></div></div>
+ ${NEXTQ('Итак, состав сухого воздуха постоянен. Каков же этот постоянный «рецепт»?')}
+
+ ${STEP(3,'Состав сухого воздуха')}
+ <div class="prose"><p>Состав сухого атмосферного воздуха у поверхности Земли дают в процентах двумя способами: <b>по объёму</b> и <b>по массе</b>.</p></div>
+ <div class="glass pad"><h4 class="h4">Сухой воздух у поверхности, % по объёму</h4><div class="gas">${GAS.map(g=>`<div class="r"><span>${g[0]}</span><span class="bar"><i style="width:${Math.max(g[1],0.6)}%"></i></span><span class="v">${f(g[1],g[1]<0.1?(g[1]<0.01?3:2):2)}</span></div>`).join('')}</div>
+  <div class="tbl" style="margin-top:14px"><table><thead><tr><th>Газ</th><th>по объёму, %</th><th>по массе, %</th></tr></thead><tbody>${GAS.map(g=>`<tr><td>${g[0]}</td><td>${f(g[1],3)}</td><td>${f(g[2],g[2]<0.1?3:2)}</td></tr>`).join('')}</tbody></table></div>
   <p class="note" style="margin-top:12px">Полоска у малых газов показана с минимальной шириной, чтобы её было видно. Молярная масса сухого воздуха – 28,96 кг/кмоль.</p></div>
- <div class="glass pad"><h3 class="h">Переменные составляющие</h3><div class="prose">
-  <p><b>Водяной пар</b> – от долей процента в холодном воздухе до 3–4 % у поверхности в тропиках. Около 90 % всего водяного пара сосредоточено в тропосфере, где он находится в непрерывном круговороте: испарение – конденсация и сублимация – облака – осадки.</p>
-  <p>Фазовые переходы воды сопровождаются выделением и поглощением теплоты. На 1 г воды при конденсации выделяется около 600 кал, при замерзании – около 80 кал, при сублимации – около 680 кал. Поэтому водяной пар – главный переносчик скрытой теплоты в атмосфере.</p>
-  <p><b>Озон</b> – наибольшая концентрация на высотах около 20–25 км. Поглощает ультрафиолетовое излучение Солнца и нагревает стратосферу.</p>
-  <p><b>Аэрозоли</b> – пыль, дым, кристаллы морских солей, вулканический пепел. Ухудшают видимость и служат ядрами конденсации.</p></div></div></div>
- ${PLAIN(`<p>Воздух – это почти 4/5 азота и 1/5 кислорода, остальное – «щепотка» аргона и других газов. Этот рецепт одинаков от земли до высоты около 100 км.</p><p>Меняется в воздухе главным образом количество водяного пара – и именно оно делает погоду: облака, туманы, осадки, обледенение. Когда пар превращается в капли, он отдаёт воздуху тепло. Этот «невидимый обогреватель» питает грозы.</p>`)}`,
- model:`<div class="glass pad">${slider('m12H','Высота (по МСА)',0,12000,100,3000)}</div><div class="ro-grid" data-ro></div>
+ <div class="prose"><p><b>Почему две колонки.</b> Доля по объёму – это, по сути, доля молекул: из каждых 100 молекул воздуха 78 – молекулы азота. Доля по массе учитывает, что молекулы разные по весу. Молекула кислорода (32 кг/кмоль) тяжелее «средней» молекулы воздуха (28,96 кг/кмоль), поэтому по массе кислорода больше, чем по объёму: 23,15 % против 20,95 %. Связь между долями:</p>
+ <p class="fm">\\[m_i = V_i\\,\\dfrac{M_i}{M}\\]</p>
+ <p>где \\(V_i\\) и \\(m_i\\) – доли газа по объёму и по массе, \\(M_i\\) – молярная масса газа, \\(M\\) = 28,96 кг/кмоль – молярная масса сухого воздуха. Проверим для аргона: \\(0{,}934 \\times \\dfrac{39{,}95}{28{,}96} \\approx 1{,}29\\) %.</p></div>
+ ${PLAIN(`<p>Возьмите 100 молекул воздуха: 78 из них окажутся азотом, 21 – кислородом и одна – аргоном. Все остальные газы вместе – это меньше одной молекулы из ста.</p>`)}
+ <div class="m12 glass pad" data-m="hund">${MHEAD('Сто молекул воздуха','Наведите курсор или нажмите на строку газа – подсветятся его молекулы. Затем увеличьте кубик в 100 раз: станут видны редкие газы.')}
+  <div class="seg" data-z><button type="button" data-v="100" aria-pressed="true">100 молекул</button><button type="button" data-v="10000" aria-pressed="false">10 000 молекул</button></div>
+  <div class="m-body"><div class="m-col sq"><svg class="m-svg" viewBox="0 0 300 300" data-h100 role="img" aria-label="100 молекул сухого воздуха"></svg><canvas class="m-cv" data-h10k hidden></canvas></div>
+  <div class="m-col"><div class="gl" data-gl></div><div class="vm" data-vm></div><p class="note" data-rare></p></div></div></div>
+ ${NEXTQ('Эти проценты измерены у поверхности Земли. А на эшелоне SSJ 100 или на высоте 50 км они такие же?')}
+
+ ${STEP(4,'Почему состав не меняется до 90–100 км')}
+ <div class="prose"><p>Измерения показывают: до высоты около 90–100 км доли азота, кислорода и аргона в сухом воздухе практически те же, что у земли. Причина – <b>непрерывное турбулентное перемешивание</b>. Вихри, ветры и вертикальные движения воздуха перемешивают газы быстрее, чем тяжёлые молекулы успевают опуститься, а лёгкие – подняться. Слой постоянного состава называют <b>гомосферой</b>.</p>
+ <p>Выше 90–100 км воздух очень разрежен, перемешивание ослабевает, и газы начинают расслаиваться по молекулярной массе: внизу остаются более тяжёлые, вверху преобладают лёгкие – атомарный кислород, а ещё выше гелий и водород. Этот верхний слой называют <b>гетеросферой</b>.</p></div>
+ ${PLAIN(`<p>Представьте банку с песком, водой и маслом. Пока её трясут, всё перемешано. Перестали – песок оседает, масло всплывает. Нижние 100 км атмосферы «трясёт» всё время: ветры и вихри не дают газам разделиться. Выше трясти почти некому, и газы расслаиваются.</p>`)}
+ <div class="m12 glass pad" data-m="mix">${MHEAD('Перемешивание против расслоения','Выключите перемешивание и подождите несколько секунд: тяжёлые молекулы опустятся, лёгкие поднимутся. Включите снова – смесь выровняется.')}
+  <div class="seg" data-mx><button type="button" data-v="1" aria-pressed="true">Перемешивание есть – ниже 100 км</button><button type="button" data-v="0" aria-pressed="false">Перемешивания нет – выше 100 км</button></div>
+  <div class="m-body"><div class="m-col"><canvas class="m-cv mix" data-cv></canvas></div>
+  <div class="m-col"><div class="mixro" data-mro></div><ul class="lg">${[['n2','азот, N₂ (28)'],['o2','кислород, O₂ (32)'],['ar','аргон, Ar (40)'],['he','гелий, He (4)']].map(x=>`<li><i class="dot ${x[0]}"></i>${x[1]}</li>`).join('')}</ul><p class="note">В скобках – молярная масса, кг/кмоль. Аргона и гелия в модели больше, чем в настоящем воздухе, чтобы их было видно.</p></div></div></div>
+ ${NEXTQ('Если азот, кислород и аргон всюду в одной пропорции, что же тогда меняется в воздухе и делает погоду?')}
+
+ ${STEP(5,'Переменные составляющие')}
+ <div class="prose"><p>Погоду делает то, что в воздухе меняется. Таких составляющих четыре; для каждой важно знать, где она находится, сколько её и чем она важна в полёте.</p></div>
+ <div class="tbl glass pad"><table class="var"><thead><tr><th>Составляющая</th><th>Где и сколько</th><th>Чем важна в полёте</th></tr></thead><tbody>
+  <tr><td>${ICO12('H2O')}<b>Водяной пар</b></td><td>около 90 % всего пара – в тропосфере; от сотых долей процента до 3–4 % по объёму</td><td>облака, туманы, осадки, обледенение; при конденсации выделяет теплоту, которая питает конвекцию и грозы</td></tr>
+  <tr><td><b>Углекислый газ</b></td><td>около 0,04 % по объёму, у земли больше над городами и промышленными районами</td><td>поглощает длинноволновое излучение Земли и влияет на тепловой режим атмосферы</td></tr>
+  <tr><td><b>Озон</b></td><td>наибольшая концентрация на высотах около 20–25 км</td><td>поглощает ультрафиолетовое излучение Солнца и нагревает стратосферу</td></tr>
+  <tr><td>${ICO12('AER')}<b>Аэрозоли</b></td><td>больше всего у земли: над городами, пустынями, морем, после извержений вулканов</td><td>ухудшают видимость (дымка, мгла); служат ядрами конденсации, без которых не образуются облака и туманы</td></tr></tbody></table>
+  <p class="note">В лекции доля углекислого газа приведена по измерениям середины XX века – 0,0314 %. С тех пор она выросла, сейчас около 0,04 %.</p></div>
+ <div class="prose"><p><b>Скрытая теплота.</b> Фазовые переходы воды сопровождаются выделением и поглощением теплоты. На 1 г воды при конденсации выделяется около 600 кал, при замерзании – около 80 кал, при сублимации (переходе пара сразу в лёд) – около 680 кал. При испарении, таянии и возгонке столько же теплоты поглощается. Поэтому водяной пар – главный переносчик скрытой теплоты в атмосфере: испаряясь у поверхности, вода «забирает» тепло, а конденсируясь в облаке, отдаёт его воздуху на высоте.</p></div>
+ ${PLAIN(`<p>Почти вся «погода» – это вода в воздухе. Когда пар превращается в капли облака, он отдаёт воздуху тепло, как невидимый обогреватель. Этим теплом питаются грозовые облака.</p>`)}
+ ${NEXTQ('Доля кислорода всюду около 21 %. Почему же на высоте человеку не хватает кислорода?')}
+
+ ${STEP(6,'Сколько кислорода на высоте')}
+ <div class="prose"><p>Доля кислорода по объёму с высотой не меняется – это мы уже знаем из шага 4. Но с высотой падает общее давление воздуха. Для дыхания важна не доля кислорода, а его <b>парциальное давление</b> – та часть общего давления, которую создаёт кислород:</p>
+ <p class="fm">\\[p_{O_2} = 0{,}2095\\,p\\]</p>
+ <p>Чем меньше \\(p_{O_2}\\), тем хуже кислород переходит из лёгких в кровь. По стандартной атмосфере (подраздел 1.4):</p></div>
+ <div class="tbl glass pad narrow"><table><thead><tr><th>Высота</th><th>p, гПа</th><th>p<sub>O₂</sub>, гПа</th><th>от уровня моря</th></tr></thead><tbody>${O2H.map(x=>{const p=ISA.P(x[0])/100;return `<tr><td>${f(x[0])} м${x[1]?` <span class="note">(${x[1]})</span>`:''}</td><td>${f(p)}</td><td>${f(0.2095*p)}</td><td>${f(p/1013.25*100)} %</td></tr>`}).join('')}</tbody></table></div>
+ ${PLAIN(`<p>На высоте воздух тот же, но его меньше – он разрежен. В каждом вдохе по-прежнему пятая часть – кислород, только самих молекул во вдохе меньше. На 5000 м давление кислорода примерно вдвое меньше, чем у земли.</p>`)}
+ <div class="callout go"><p><b>Проверьте сами.</b> Во вкладке «Модель» – высота от 0 до 12 000 м, давление кислорода и сравнение «вдоха» у земли и на высоте.</p><button class="btn lime" type="button" data-tab="model">Открыть модель ${FP.AR}</button></div>
+
+ ${STEP(7,'Итог и что дальше')}
+ <div class="glass pad sum"><ul>
+  <li>Воздух = сухой воздух + водяной пар + аэрозоли.</li>
+  <li>Состав сухого воздуха постоянен до высоты 90–100 км (гомосфера): около 78 % азота, 21 % кислорода, 1 % аргона по объёму.</li>
+  <li>Погоду делают переменные составляющие, прежде всего водяной пар.</li>
+  <li>С высотой меняется не состав воздуха, а его состояние: давление, плотность, температура.</li></ul></div>
+ <div class="bridge"><p>Состав воздуха в гомосфере почти постоянен, а вот его температура, давление и плотность с высотой меняются сильно и неравномерно. Именно по характеру изменения температуры атмосферу делят на слои – тропосферу, стратосферу, мезосферу и термосферу. Об этом – следующий подраздел.</p><a class="btn lime" href="#s13">Дальше: 1.3 Строение атмосферы ${FP.AR}</a></div>`,
+ model:`<div class="glass pad">${MHEAD('Кислород на высоте','Двигайте ползунок высоты или выберите готовую высоту. Доля кислорода остаётся прежней, а вот молекул во вдохе становится меньше.')}${slider('m12H','Высота (по МСА)',0,12000,100,3000)}
+  <div class="m-btns">${O2H.map(x=>`<button class="btn" type="button" data-h="${x[0]}">${f(x[0])} м${x[1]?` – ${x[1]}`:''}</button>`).join('')}</div></div>
+  <div class="ro-grid" data-ro></div>
+  <div class="glass pad"><div class="breath"><figure><svg viewBox="0 0 220 220" data-b0 role="img" aria-label="Вдох у земли"></svg><figcaption>Вдох у уровня моря</figcaption></figure><figure><svg viewBox="0 0 220 220" data-b1 role="img" aria-label="Вдох на высоте"></svg><figcaption data-bc></figcaption></figure>
+   <ul class="lg"><li><i class="dot o2"></i>молекулы кислорода</li><li><i class="dot n2"></i>молекулы азота и других газов</li></ul></div>
+   <p class="note">Число молекул в одинаковом объёме пропорционально плотности воздуха по МСА; 100 молекул – вдох у уровня моря.</p></div>
   <div class="callout" data-msg></div>`,
- flight:`<div class="cols"><div class="glass pad case"><h3 class="h">DA 40 NG</h3><div class="prose"><p>Кабина негерметичная. Давление в ней равно наружному, поэтому парциальное давление кислорода падает вместе с высотой. Учебные полёты выполняются в нижней части тропосферы, где этот эффект ещё невелик.</p><p>Проверьте в модели раздела «Теория», сколько кислорода остаётся на 3000 м и на 5000 м.</p></div></div>
-  <div class="glass pad case jet"><h3 class="h">SSJ 100</h3><div class="prose"><p>Кабина герметичная. Система наддува поддерживает в ней давление, соответствующее высоте не более 2400 м (8000 ft), даже при полёте на эшелоне около 11–12 км.</p><p>При разгерметизации на эшелоне парциальное давление кислорода падает в несколько раз, и экипаж немедленно надевает кислородные маски и выполняет экстренное снижение.</p></div></div></div>`,
+ flight:`<div class="cols"><div class="glass pad case"><h3 class="h">DA 40 NG</h3><div class="prose"><p>Кабина негерметичная: давление в ней равно наружному, поэтому парциальное давление кислорода падает вместе с высотой. На 3000 м оно составляет около 69 % от уровня моря, на 5000 м – около половины.</p><p>Учебные полёты выполняются в нижней части тропосферы, где этот эффект ещё невелик. Проверьте во вкладке «Модель», сколько кислорода остаётся на 3000 м и на 5000 м.</p></div></div>
+  <div class="glass pad case jet"><h3 class="h">SSJ 100</h3><div class="prose"><p>Кабина герметичная. Система наддува поддерживает в ней давление, соответствующее высоте не более 2400 м (8000 ft), даже при полёте на эшелоне около 11–12 км. Это около 75 % давления кислорода у уровня моря.</p><p>При разгерметизации на 11 000 м парциальное давление кислорода падает примерно до 22 % от уровня моря. Экипаж немедленно надевает кислородные маски и выполняет экстренное снижение.</p></div></div></div>`,
  quiz:'<div class="quiz quiz-host"></div>'},
- mount:{model(el){bind(el,()=>{const [H]=vals(el,['m12H']),p=ISA.P(H)/100,po=0.2095*p,po0=0.2095*1013.25;out(el,'m12H',`${f(H)} м / ${f(H/FT)} ft`);
-  el.querySelector('[data-ro]').innerHTML=ro('','Давление воздуха',`${f(p)} гПа`,'по МСА')+ro('hl','Парциальное давление O₂',`${f(po,1)} гПа`,`${f(po/po0*100)} % от уровня моря`)+ro('','Доля O₂ в воздухе',`${f(20.95,2)} %`,'не меняется с высотой');
-  const m=el.querySelector('[data-msg]');m.className='callout'+(po<0.7*po0?' warn':'');
-  m.innerHTML=po<0.7*po0?`<b>Кислорода меньше 70 % от уровня моря.</b> Доля кислорода та же, но воздух разрежен, и в каждом вдохе меньше молекул O₂.`:`<b>Доля кислорода всегда около 21 %.</b> С высотой падает общее давление, а с ним и парциальное давление кислорода.`})}},
- quiz:[['Доля кислорода в сухом воздухе на высоте 5000 м по сравнению с уровнем моря:',['практически та же, около 21 %','около 10 %','около 30 %','кислорода на этой высоте нет'],'До 100 км газы перемешаны. Меньше становится не доля, а парциальное давление кислорода.'],
+ mount:{theory(el){
+  /* маршрут: прокрутка к шагу, кнопка «Открыть модель» */
+  el.querySelector('.route').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const h=el.querySelector(`.st-h[data-st="${b.dataset.go}"]`);if(h)h.scrollIntoView({behavior:RM12()?'auto':'smooth',block:'start'})});
+  el.querySelector('[data-tab="model"]').onclick=()=>{const v=el.closest('.sec-view');if(v&&v.__pick){v.__pick('model');scrollTo({top:0,behavior:'auto'});v.querySelector('.sec-bar').scrollIntoView({block:'start'})}};
+  /* модель 1: разбери воздух на части */
+  {const m=el.querySelector('[data-m="parts"]'),svg=m.querySelector('svg'),g=svg.querySelector('[data-pp]'),r=RNG(12),W=600,H=280;
+   const kinds=[['N2',46],['O2',12],['Ar',1],['H2O',7],['AER',6]],P=[];
+   kinds.forEach(([k,n])=>{for(let i=0;i<n;i++)P.push({k,x:30+r()*(W-60),y:30+r()*(H-60),vx:(r()-.5)*30,vy:(r()-.5)*30,a:r()*6.28,va:(r()-.5)*2,o:1,gone:0})});
+   g.innerHTML=P.map(p=>`<g>${MOL[p.k]}</g>`).join('');P.forEach((p,i)=>p.n=g.children[i]);
+   const rm={AER:0,H2O:0},st=m.querySelector('[data-state]');
+   const state=()=>{const t=rm.AER&&rm.H2O?['Сухой воздух','Остались только газы постоянного состава: азот, кислород и аргон. Именно для такого воздуха дают таблицу состава атмосферы.']:rm.AER?['Влажный воздух','Сухой воздух + водяной пар. Такой воздух окружает самолёт в полёте.']:rm.H2O?['Сухой воздух с аэрозолями','Пар убран, но в воздухе ещё взвешены частицы.']:['Атмосферный воздух','Газы постоянного состава + водяной пар + аэрозоли.'];
+    st.innerHTML=`<b>${t[0]}</b><span>${t[1]}</span>`;m.querySelector('[data-rm="AER"]').disabled=!!rm.AER;m.querySelector('[data-rm="H2O"]').disabled=!!rm.H2O};
+   const draw=()=>P.forEach(p=>{p.n.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(p.a*57.3).toFixed(0)})`);p.n.style.opacity=p.o.toFixed(2)});
+   let last=performance.now();
+   const step=()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;
+    P.forEach(p=>{if(p.gone===2)return;const out=p.gone===1;
+     if(out&&p.k==='AER'){p.vy+=260*dt;p.vx*=.96;if(p.y>H-14){p.y=H-14;p.vy=0;p.o-=dt*1.2}}
+     else if(out){p.o-=dt*1.6;p.vy-=40*dt}
+     else{p.vx+=(r()-.5)*90*dt;p.vy+=(r()-.5)*90*dt;const s=Math.hypot(p.vx,p.vy),mx=p.k==='AER'?14:38;if(s>mx){p.vx*=mx/s;p.vy*=mx/s}}
+     p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;
+     if(p.x<18||p.x>W-18){p.vx*=-1;p.x=Math.min(W-18,Math.max(18,p.x))}if(!out&&(p.y<18||p.y>H-18)){p.vy*=-1;p.y=Math.min(H-18,Math.max(18,p.y))}
+     if(p.o<=0){p.o=0;p.gone=2}});draw()};
+   m.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const k=b.dataset.rm;
+    if(k==='all'){rm.AER=rm.H2O=0;P.forEach(p=>{p.gone=0;p.o=1;p.y=30+r()*(H-60);p.vy=(r()-.5)*30})}
+    else{rm[k]=1;P.forEach(p=>{if(p.k===k&&!p.gone){p.gone=RM12()?2:1;if(RM12())p.o=0}})}
+    state();if(RM12())draw()});
+   state();draw();if(!RM12())LIVE(m,step)}
+  /* модель 2: сухой и влажный воздух */
+  {const m=el.querySelector('[data-m="moist"]'),dots=m.querySelector('[data-dots]'),r=RNG(7);
+   const dry=SHUF([...Array(1000)].map((_,i)=>i<781?'n2':i<990?'o2':'ar'),r),wat=SHUF([...Array(1000).keys()],RNG(3));
+   dots.innerHTML=dry.map((k,i)=>`<circle cx="${(i%50)*10+5}" cy="${Math.floor(i/50)*10+5}" r="3.3" class="d ${k}"/>`).join('');const cs=[...dots.children];
+   const upd=()=>{const [t,fr]=vals(m,['m12t','m12f']),E=E12(t),e=E*fr/100,x=e/1013.25,n=Math.round(x*1000);
+    out(m,'m12t',`${sg(t)} °C`);out(m,'m12f',`${f(fr)} %`);
+    const w=new Set(wat.slice(0,n));cs.forEach((c,i)=>c.setAttribute('class','d '+(w.has(i)?'h2o':dry[i])));
+    m.querySelector('[data-ro]').innerHTML=ro('','Давление насыщения E',`${f(E,1)} гПа`,'наибольшее при этой температуре')+ro('','Давление пара e',`${f(e,1)} гПа`,`e = f × E`)+ro('hl','Водяной пар',`${f(x*100,x<.01?2:1)} %`,`${n} из 1000 молекул`);
+    const seg=a=>a.map(s=>`<i class="${s[0]}" style="width:${s[1]}%" title="${s[2]}"></i>`).join('');
+    const dv=[['n2',78.084],['o2',20.948],['ar',0.968]],wv=dv.map(s=>[s[0],s[1]*(1-x)]).concat([['h2o',x*100]]);
+    m.querySelector('[data-stk]').innerHTML=`<div class="sk"><span>Влажный воздух</span><div class="sb">${seg(wv.map(s=>[s[0],s[1],'']))}</div><em>N₂ ${f(wv[0][1],1)} %, O₂ ${f(wv[1][1],1)} %, H₂O ${f(x*100,x<.01?2:1)} %</em></div>
+     <div class="sk"><span>Сухой воздух</span><div class="sb">${seg(dv.map(s=>[s[0],s[1],'']))}</div><em>N₂ 78,1 %, O₂ 20,9 % – не зависит от влажности</em></div>`};
+   bind(m,upd);
+   m.querySelector('.m-btns').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const T=m.querySelector('#m12t'),F=m.querySelector('#m12f');
+    if(b.dataset.pre==='dry')F.value=0;else{const [t,fr]=b.dataset.pre.split(',');T.value=t;F.value=fr}
+    [T,F].forEach(x=>x.dispatchEvent(new Event('input',{bubbles:true})))})}
+  /* модель 3: сто молекул воздуха */
+  {const m=el.querySelector('[data-m="hund"]'),svg=m.querySelector('[data-h100]'),cv=m.querySelector('[data-h10k]');
+   const G=[['n2','Азот, N₂',78.084,75.5,28.01],['o2','Кислород, O₂',20.948,23.15,32.00],['ar','Аргон, Ar',0.934,1.292,39.95],['co2','Углекислый газ, CO₂',0.04,0.06,44.01]];
+   const a100=SHUF([...Array(100)].map((_,i)=>i<78?'n2':i<99?'o2':'ar'),RNG(5));
+   svg.innerHTML=a100.map((k,i)=>`<g class="hm ${k}" transform="translate(${(i%10)*30+15} ${Math.floor(i/10)*30+15})"><circle cx="-5" r="7.5"/>${k==='ar'?'':'<circle cx="5" r="7.5"/>'}</g>`).join('');
+   const a10k=SHUF([...Array(10000)].map((_,i)=>i<7808?'n2':i<9903?'o2':i<9996?'ar':'co2'),RNG(9));
+   let z=100,hl=null;
+   const paint=()=>{if(z!==10000)return;const s=cv.clientWidth;if(!s)return;const d=devicePixelRatio||1;cv.width=cv.height=Math.round(s*d);const c=cv.getContext('2d'),q=cv.width/100;
+    const col={n2:CV('--n2'),o2:CV('--lime-line'),ar:CV('--ar'),co2:CV('--bad')};c.clearRect(0,0,cv.width,cv.height);
+    a10k.forEach((k,i)=>{c.globalAlpha=hl&&hl!==k?.12:(k==='n2'?.55:1);c.fillStyle=col[k];const x=(i%100)*q,y=Math.floor(i/100)*q;if(k==='ar'||k==='co2'){c.globalAlpha=1;c.fillRect(x-q*.4,y-q*.4,q*1.8,q*1.8)}else c.fillRect(x+q*.1,y+q*.1,q*.8,q*.8)})};
+   const info=()=>{const n=z;m.querySelector('[data-gl]').innerHTML=`<table class="gl-t"><thead><tr><th>Газ</th><th>по объёму</th><th>по массе</th></tr></thead><tbody>${G.filter(g=>n===10000||g[0]!=='co2').map(g=>`<tr data-g="${g[0]}"${hl===g[0]?' class="on"':''}><td><i class="dot ${g[0]}"></i>${g[1]}<small>${f(n===100?{n2:78,o2:21,ar:1}[g[0]]:{n2:7808,o2:2095,ar:93,co2:4}[g[0]])} из ${f(n)}</small></td><td>${f(g[2],g[2]<1?3:2)} %</td><td>${f(g[3],g[3]<1?3:2)} %</td></tr>`).join('')}</tbody></table>`;
+    m.querySelector('[data-vm]').innerHTML=['объём','масса'].map((t,j)=>`<div class="sk"><span>по ${j?'массе':'объёму'}</span><div class="sb">${G.slice(0,3).map(g=>`<i class="${g[0]}" style="width:${g[2+j]}%"></i>`).join('')}</div></div>`).join('');
+    m.querySelector('[data-rare]').innerHTML=n===100?'Аргон – всего одна молекула из ста. Увеличьте кубик, чтобы увидеть ещё более редкие газы.':'Среди 10 000 молекул – 93 аргона и 4 углекислого газа (выделены крупнее). Неона так мало, что на 10 000 молекул не приходится и одной: одна молекула неона примерно на 55 000 молекул воздуха, гелия – примерно на 190 000.'};
+   const hi=k=>{hl=k;svg.querySelectorAll('.hm').forEach(x=>x.classList.toggle('dim',!!k&&!x.classList.contains(k)));m.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===k));paint()};
+   const gl=m.querySelector('[data-gl]');gl.addEventListener('mouseover',e=>{const t=e.target.closest('[data-g]');if(t)hi(t.dataset.g)});gl.addEventListener('mouseleave',()=>hi(null));
+   gl.addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(t)hi(hl===t.dataset.g?null:t.dataset.g)});
+   svg.addEventListener('mouseover',e=>{const t=e.target.closest('.hm');if(t)hi(t.classList[1])});svg.addEventListener('mouseleave',()=>hi(null));
+   const zs=m.querySelector('[data-z]');FP.slide(zs);zs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));z=+b.dataset.v;svg.toggleAttribute('hidden',z!==100);cv.hidden=z!==10000;hl=null;info();hi(null)});
+   info();new ResizeObserver(paint).observe(cv);document.addEventListener('fp-theme',()=>setTimeout(paint,50))}
+  /* модель 4: перемешивание и расслоение */
+  {const m=el.querySelector('[data-m="mix"]'),cv=m.querySelector('[data-cv]'),r=RNG(21);
+   const SP=[['n2',28,300],['o2',32,110],['ar',40,80],['he',4,80]],P=[];SP.forEach(s=>{for(let i=0;i<s[2];i++)P.push({k:s[0],M:s[1],x:r(),y:r()})});
+   let mix=1,col={},w=0,h=0,fr=0;const theme=()=>{col={n2:CV('--n2'),o2:CV('--lime-line'),ar:CV('--ar'),he:CV('--ink'),ln:CV('--line'),ink2:CV('--ink-2')}};theme();
+   const size=()=>{const d=devicePixelRatio||1;w=cv.clientWidth;h=cv.clientHeight;cv.width=Math.round(w*d);cv.height=Math.round(h*d)};
+   const gn=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)};
+   const EM={};const ro_=(hard)=>{const zone=(a,b)=>{const c={};let n=0;P.forEach(p=>{if(p.y>=a&&p.y<b){c[p.k]=(c[p.k]||0)+1;n++}});return SP.map(s=>{const v=n?(c[s[0]]||0)/n*100:0,key=a+s[0];EM[key]=hard||EM[key]==null?v:EM[key]+(v-EM[key])*.25;return [s[0],EM[key]]})};
+    const bar=(t,a)=>`<div class="sk"><span>${t}</span><div class="sb">${a.map(s=>`<i class="${s[0]}" style="width:${s[1]}%"></i>`).join('')}</div><em>гелий ${f(a[3][1])} %, аргон ${f(a[2][1])} %</em></div>`;
+    m.querySelector('[data-mro]').innerHTML=`<div class="kick">Состав по высоте</div>${bar('верхняя треть',zone(2/3,1.01))}${bar('средняя треть',zone(1/3,2/3))}${bar('нижняя треть',zone(0,1/3))}<p class="m-msg">${mix?'<b>Смесь однородна.</b> В каждой части столба состав одинаков – как в гомосфере.':'<b>Газы расслаиваются.</b> Лёгкий гелий уходит вверх, тяжёлый аргон собирается внизу – как в гетеросфере.'}</p>`};
+   const draw=()=>{const d=cv.width/(w||1),c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);
+    c.strokeStyle=col.ln;c.lineWidth=1;for(let i=1;i<3;i++){c.beginPath();c.setLineDash([4,5]);c.moveTo(0,h*i/3);c.lineTo(w,h*i/3);c.stroke()}c.setLineDash([]);
+    P.forEach(p=>{const x=8+p.x*(w-16),y=h-8-p.y*(h-16);c.beginPath();if(p.k==='he'){c.arc(x,y,3.2,0,6.2832);c.strokeStyle=col.he;c.lineWidth=1.4;c.stroke()}else{c.arc(x,y,p.k==='ar'?4.2:3.6,0,6.2832);c.fillStyle=col[p.k];c.globalAlpha=p.k==='n2'?.7:1;c.fill();c.globalAlpha=1}});
+    c.fillStyle=col.ink2;c.font='500 11px Unbounded, sans-serif';c.fillText('выше',10,16);c.fillText('ниже',10,h-12)};
+   const step=dt=>{const D=mix?.07:.0035,g=mix?.00015:.0011,t=performance.now()/1000;
+    P.forEach(p=>{let vy=-g*p.M,vx=0;if(mix){vx=.12*Math.sin(3.1416*p.y*2+t*.7)*Math.cos(3.1416*p.x*3);vy+=-.12*Math.cos(3.1416*p.y*2+t*.7)*Math.sin(3.1416*p.x*3)*1.5}
+     p.y+=vy*dt+Math.sqrt(2*D*dt)*gn();p.x+=vx*dt+Math.sqrt(2*D*dt)*gn()*.6;
+     if(p.y<0)p.y=-p.y;if(p.y>1)p.y=2-p.y;if(p.x<0)p.x=-p.x;if(p.x>1)p.x=2-p.x;p.y=Math.min(1,Math.max(0,p.y));p.x=Math.min(1,Math.max(0,p.x))})};
+   let last=performance.now();
+   const tick=()=>{const now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;for(let i=0;i<3;i++)step(dt*2/3*1.6);draw();if(++fr%12===0)ro_()};
+   const settle=()=>{for(let i=0;i<900;i++)step(.03)};
+   const sg_=m.querySelector('[data-mx]');FP.slide(sg_);sg_.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sg_.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));mix=+b.dataset.v;if(RM12()){settle();draw();ro_(1)}else ro_()});
+   new ResizeObserver(()=>{size();draw()}).observe(cv);document.addEventListener('fp-theme',()=>setTimeout(()=>{theme();draw()},50));
+   size();settle();draw();ro_(1);if(!RM12())LIVE(m,tick)}},
+ model(el){
+  const mol=(svg,n,no)=>{const r=RNG(4),pos=SHUF([...Array(100).keys()],r).slice(0,n),o=new Set(pos.slice(0,no));
+   svg.innerHTML=`<rect class="box" x="4" y="4" width="212" height="212" rx="18"/>`+pos.map(i=>`<circle class="d ${o.has(i)?'o2':'n2'}" cx="${(i%10)*20+20}" cy="${Math.floor(i/10)*20+20}" r="6"/>`).join('')};
+  mol(el.querySelector('[data-b0]'),100,21);
+  bind(el,()=>{const [H]=vals(el,['m12H']),p=ISA.P(H)/100,po=0.2095*p,po0=0.2095*1013.25,rr=ISA.RHO(H)/ISA.RHO0,n=Math.round(100*rr);out(el,'m12H',`${f(H)} м / ${f(H/FT)} ft`);
+   el.querySelector('[data-ro]').innerHTML=ro('','Давление воздуха',`${f(p)} гПа`,'по МСА')+ro('hl','Парциальное давление O₂',`${f(po,1)} гПа`,`${f(po/po0*100)} % от уровня моря`)+ro('','Доля O₂ в воздухе',`${f(20.95,2)} %`,'не меняется с высотой')+ro('','Молекул во вдохе',`${n} из 100`,`кислорода ${Math.round(n*0.21)} вместо 21`);
+   mol(el.querySelector('[data-b1]'),n,Math.round(n*0.21));el.querySelector('[data-bc]').textContent=`Вдох на высоте ${f(H)} м`;
+   el.querySelectorAll('[data-h]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===H));
+   const m=el.querySelector('[data-msg]');m.className='callout'+(po<0.7*po0?' warn':'');
+   m.innerHTML=po<0.7*po0?`<b>Кислорода меньше 70 % от уровня моря.</b> Доля кислорода та же, но воздух разрежен, и в каждом вдохе меньше молекул O₂.`:`<b>Доля кислорода всегда около 21 %.</b> С высотой падает общее давление, а с ним и парциальное давление кислорода.`});
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const s=el.querySelector('#m12H');s.value=b.dataset.h;s.dispatchEvent(new Event('input',{bubbles:true}))})}},
+ quiz:[['Что называют сухим воздухом?',['атмосферный воздух без водяного пара и аэрозолей','воздух при относительной влажности ниже 30 %','воздух выше тропопаузы','воздух в герметичной кабине'],'Сухой воздух – удобная модель: из воздуха мысленно убирают водяной пар и примеси.'],
+  ['Почему состав атмосферы приводят для сухого воздуха?',['доля водяного пара сильно меняется, а состав остальных газов постоянен','водяного пара в атмосфере нет','так требует МСА','влажный воздух тяжелее сухого'],'Без пара состав воздуха можно записать одной постоянной таблицей.'],
+  ['Доля кислорода в сухом воздухе на высоте 5000 м по сравнению с уровнем моря:',['практически та же, около 21 %','около 10 %','около 30 %','кислорода на этой высоте нет'],'До 90–100 км газы перемешаны. Меньше становится не доля, а парциальное давление кислорода.'],
+  ['Почему по массе кислорода в воздухе 23 %, а по объёму 21 %?',['молекула кислорода тяжелее средней молекулы воздуха','кислород сжимается сильнее азота','часть кислорода находится в виде озона','так измеряют только на уровне моря'],'Молярная масса O₂ – 32 кг/кмоль, сухого воздуха – 28,96 кг/кмоль.'],
   ['Почему состав сухого воздуха в гомосфере постоянен?',['из-за турбулентного перемешивания','из-за ионизации','из-за силы Кориолиса','из-за постоянной температуры'],'Перемешивание не даёт газам расслаиваться по массе.'],
   ['Где сосредоточен почти весь водяной пар?',['в тропосфере','в стратосфере','в мезосфере','равномерно по всей атмосфере'],'С водяным паром связаны облака и осадки, поэтому почти вся погода находится в тропосфере.'],
   ['Сколько теплоты выделяется при конденсации 1 г водяного пара?',['около 600 кал','около 80 кал','около 6 кал','теплота поглощается'],'Эта скрытая теплота питает конвекцию и грозы.'],
@@ -824,7 +1102,7 @@ const LAY=[[0,11,'Тропосфера','Нижний основной слой.
  [85,100,'Термосфера','Температура растёт с высотой и на 200–300 км достигает порядка 1500 К. Под действием ультрафиолетового и рентгеновского излучения Солнца газы ионизированы – здесь лежат основные области ионосферы. На высоте 100 км проходит линия Кармана – условная граница атмосферы и космоса. Выше 800 км – экзосфера.']];
 const s13={id:'s13',n:'1.3',title:'Строение атмосферы и характеристики слоёв',short:'Строение атмосферы',h1:'Слои <em class="acc">атмосферы</em> по вертикали',
  rpd:'Раздел 1 «Введение. Состав и строение атмосферы»',f:String.raw`\(\gamma = -\dfrac{dT}{dH}\)`,
- tabs:{theory:`<p class="lead">Атмосферу делят на слои по характеру вертикального распределения температуры, то есть по знаку и величине вертикального градиента \\(\\gamma\\). В тропосфере он положительный (температура падает), в изотермическом слое равен нулю, в слоях инверсии отрицательный. Давление и плотность во всех слоях с высотой убывают.</p>
+ tabs:{theory:`<p class="lead">Из подраздела 1.2 Вы знаете, что состав воздуха почти не меняется до 90–100 км. Зато с высотой сильно меняется его состояние: температура, давление и плотность. Атмосферу делят на слои по характеру вертикального распределения температуры, то есть по знаку и величине вертикального градиента \\(\\gamma\\). В тропосфере он положительный (температура падает), в изотермическом слое равен нулю, в слоях инверсии отрицательный. Давление и плотность во всех слоях с высотой убывают.</p>
  <div class="layers glass">${LAY.map(l=>`<div class="layer"><b>${l[2]}</b><span>${l[3]}</span></div>`).join('')}</div>
  <div class="cols"><div class="glass pad"><h3 class="h">Метеоусловия в тропосфере и нижней стратосфере</h3><div class="prose"><p>Тропосферу условно делят на нижнюю (до 2,5 км), среднюю (2,5–6 км) и верхнюю (от 6 км до тропопаузы). Особенно изменчива нижняя тропосфера: большой суточный ход температуры, влажности и ветра, облака, осадки, туманы, обледенение, болтанка.</p><p>В нижней стратосфере облаков почти нет, видимость хорошая, ветры сильные и устойчивые по направлению. Опасность представляют турбулентность ясного неба у струйных течений и участки с большим наклоном тропопаузы. Ось струйного течения обычно лежит на 1–1,5 км ниже тропопаузы.</p></div></div>
  <div class="glass pad"><h3 class="h">Озоносфера и ионосфера</h3><div class="prose"><p><b>Озоносфера</b> – слой повышенной концентрации озона в стратосфере. Озон поглощает ультрафиолетовое излучение Солнца и служит источником тепла для стратосферы. При полётах у тропопаузы в высоких широтах концентрация озона в наружном воздухе бывает повышенной, поэтому на магистральных ВС воздух для кабины проходит через нейтрализаторы озона.</p><p><b>Ионосфера</b> – область ионизированного воздуха в мезосфере и термосфере с высокой электропроводностью. Она отражает, преломляет и поглощает радиоволны, особенно КВ-диапазона; с ней связаны полярные сияния и магнитные бури. Возмущения ионосферы ухудшают дальнюю КВ-связь и точность спутниковой навигации.</p></div></div></div>

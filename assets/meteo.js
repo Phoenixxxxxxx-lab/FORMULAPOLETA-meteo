@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.13';FP.VDATE='13.12.2026';FP.VTIME='17:20'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.14';FP.VDATE='15.12.2026';FP.VTIME='16:40'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -371,9 +371,10 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['plan','Край Земли вблизи','приближайте Землю: край поднимается, атмосфера светится по плотности, высоты слоёв, DA 40 NG, эшелоны SSJ 100 и орбита МКС подписаны прямо на ней.'],
-  ['star','Плавный космос','пролёт по планетам больше не дёргается при прокрутке.'],
-  ['text','Подписи не мешают тексту','подпись спутника, попавшая на текст остановки, почти гаснет.']];
+  ['text','Подраздел 1.2 по шагам','газовый состав атмосферы разобран с нуля: от «из чего состоит воздух» до кислорода на высоте, с переходами из 1.1 и в 1.3.'],
+  ['star','Четыре новые модели','«Разбери воздух на части», «Сухой и влажный воздух», «Сто молекул воздуха», «Перемешивание против расслоения».'],
+  ['chart','Кислород на высоте','модель показывает «вдох» у земли и на высоте, готовые высоты кабины и эшелона SSJ 100.'],
+  ['doc','Проверь себя в 1.2','8 вопросов, в том числе про сухой воздух и доли по объёму и по массе.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
