@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.17';FP.VDATE='15.12.2026';FP.VTIME='19:30'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.18';FP.VDATE='20.12.2026';FP.VTIME='22:18'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -80,7 +80,9 @@ FP.toc=(()=>{let nav=null,hs=[],raf=0;
     hs=p&&!(FP.cur&&FP.cur.story)?[...p.querySelectorAll('h3')].filter(h=>h.offsetParent&&!h.closest('.q,.fp-modal,.drag-hint')&&h.textContent.trim()):[];
     root.classList.toggle('fp-has-toc',hs.length>=2);
     nav.innerHTML='<b>На этой странице</b>'+hs.map((h,i)=>`<a href="#" data-h="${i}">${h.textContent.replace(/\s+/g,' ').trim().slice(0,70).replace(/</g,'&lt;')}</a>`).join('');spy()};
-  document.addEventListener('fp-tab',()=>setTimeout(build,80));return {build}})();
+  /* пересобирается сразу при смене вкладки или раздела и ещё раз в следующем кадре, когда раскладка уже готова */
+  const now=()=>{build();requestAnimationFrame(build)};
+  document.addEventListener('fp-tab',now);return {build:now}})();
 
 /* ---------- логотип «Формула полёта» (лаймово-белый вариант) ---------- */
 let logoN=0;
@@ -346,13 +348,15 @@ FP.LEGAL = `
 <p><b>Версия.</b> ${FP.VERSION} – сборка от ${FP.VDATE}, ${FP.VTIME}.</p>
 <p><b>Статус тренажёра.</b> «Формула полёта» – инициативная разработка. Тренажёр не является официальным ресурсом какой-либо образовательной организации или метеорологической службы и не размещён ими.</p>
 <p><b>Контакты правообладателей.</b> Вопросы, замечания и обращения правообладателей: Назаркин М.&nbsp;Д., <a href="mailto:Milleinelium@yandex.ru">Milleinelium@yandex.ru</a>.</p>`;
+/* правовая информация по пунктам: каждый пункт раскрывается, как в АиДП; назначение и права открыты сразу */
+FP.LEGAL=FP.LEGAL.trim().split(/\n(?=<p(?: id="[^"]+")?><b>)/).map(c=>{const m=/^<p( id="[^"]+")?><b>([^<]+?)\.<\/b>\s*/.exec(c);if(!m)return c;const t=m[2];return `<details class="lg-s"${m[1]||''}${/^(О назначении|Правовая информация)/.test(t)?' open':''}><summary>${t}</summary><p>${c.slice(m[0].length)}</details>`}).join('\n');
 /* окно «Правовая информация» (главная, плашка о хранении данных): текст копируется из подвала, как в АиДП */
 FP.legal = (at)=>{let m=document.getElementById('fpLegal');
   if(!m){document.body.insertAdjacentHTML('beforeend',`<div class="legal" id="fpLegal" role="dialog" aria-modal="true" aria-labelledby="fpLegalT" hidden><div class="legal-box glass"><div class="legal-head"><h2 id="fpLegalT">Правовая информация</h2><button class="legal-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="legal-body">${FP.LEGAL.replace('id="fp-storage"','id="fp-storage-w"')}</div></div></div>`);
     m=document.getElementById('fpLegal');const close=()=>{m.classList.remove('on');setTimeout(()=>{m.hidden=true},300);document.body.style.overflow=''};
     m.querySelector('.legal-x').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()})}
   m.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>m.classList.add('on'));m.querySelector('.legal-x').focus();
-  if(at==='storage'){const d=m.querySelector('#fp-storage-w');if(d)setTimeout(()=>d.scrollIntoView({block:'start'}),30)}};
+  if(at==='storage'){const d=m.querySelector('#fp-storage-w');if(d)d.open=true;if(d)setTimeout(()=>d.scrollIntoView({block:'start'}),30)}};
 /* ---------- плашка о хранении данных в браузере (один раз, ключ fp-meteo-cookie-ok) ---------- */
 FP.cookie=()=>{const K='fp-meteo-cookie-ok';if(FP.store.get(K)==='1'||document.getElementById('fpCookie'))return;
   const busy=()=>root.classList.contains('lecture')||document.querySelector('#fpIntro:not([hidden]),.fp-news-ov,.fp-modal,.fp-dlg.on');
@@ -379,10 +383,11 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['star','1.3 в 3D','подраздел «Строение атмосферы» переписан по шагам, с объёмными моделями.'],
-  ['nav','Лифт в стратосферу','поднимитесь от земли до 100 км мимо самолётов, зонда, стратостата и метеоров.'],
-  ['doc','Бытовые примеры','плита и кастрюля, дым под потолком, стопка подушек – чтобы понять слои атмосферы.'],
-  ['tag','Нарисуйте профиль','мини-игра: нарисуйте температуру по высоте и сравните с моделью.']];
+  ['star','Спокойный перелёт','в истории 1.1 прокрутка только выбирает планету, а камера сама плавно летит к ней с постоянной скоростью, без пролётов мимо спутников.'],
+  ['text','Чище теория','убраны маршрут подраздела, точки у подписей и стрелки, шаг «Итог» без «что дальше».'],
+  ['gloss','Объёмные молекулы','значки газов и аэрозолей в 1.2 стали объёмными.'],
+  ['nav','«На этой странице»','оглавление справа сразу обновляется при смене раздела.'],
+  ['doc','Правовая информация','пункты раскрываются по одному.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
@@ -540,6 +545,7 @@ FP.topic = cfg=>{root.classList.add("fp-topic");
     {const nx=FP.$('#pager .sf-next');if(nx&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){nx.classList.remove('call');void nx.offsetWidth;nx.classList.add('call');io.disconnect()}},{threshold:.7});io.observe(nx)}}
     FP.$('#pager .sf-top').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     if(!o.keep)window.scrollTo(0,0);
+    FP.toc.build();
   }
   /* «Эта тема в РПД» и «Нашли ошибку?» */
   FP.$('#sRpdB').onclick=()=>FP.modal('Эта тема в РПД',`<p class="fm-kick">Дисциплина «Авиационная метеорология», раздел ${cfg.n}${TP.rpdT?` «${TP.rpdT}»`:''}</p>${TP.rpd?`<p>${TP.rpd[0].toUpperCase()+TP.rpd.slice(1)}.</p>`:''}${TP.pz?`<p><b>Практическое занятие:</b> ${TP.pz}.</p>`:''}${cur&&cur.rpd&&!TP.rpd?`<p>${cur.rpd}</p>`:''}<p class="fm-note">Названия разделов и тем – по рабочей программе дисциплины для профиля ЛЭГВС (25.03.03 «Аэронавигация»).</p>`);
