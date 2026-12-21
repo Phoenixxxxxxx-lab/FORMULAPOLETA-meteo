@@ -1070,3 +1070,9 @@ details.lg-s summary:hover{color:var(--lime-ink)}
 details.lg-s>p{margin:0 0 12px!important;padding:0 2px}
 @media (prefers-reduced-motion:no-preference){details.lg-s[open]>p{animation:lgIn .3s ease}}
 @keyframes lgIn{from{opacity:0;transform:translateY(-4px)}}
+
+/* 3.19: на большом мониторе материал и модели того же размера, что на ноутбуке; лишнее место занимает фон, колонка по центру */
+html.fp-topic:not(.lecture):not(.pane-fs):not(.no-pat) .work{max-width:1240px;margin-inline:auto}
+@media (min-width:1400px){
+  html.fp-has-toc:not(.lecture):not(.pane-fs):not(.no-pat) .fp-toc{right:max(18px,calc((100vw - 290px - 1240px) / 2 + 18px))}
+}

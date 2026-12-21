@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.18';FP.VDATE='20.12.2026';FP.VTIME='22:18'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.19';FP.VDATE='21.12.2026';FP.VTIME='17:04'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -23,7 +23,8 @@ FP.looks=()=>{const sl=FP.store.get('fp-meteo-side'),bg=FP.store.get('fp-meteo-b
   root.dataset.sideLook=FP.SIDE_LOOKS.some(x=>x[0]===sl)?sl:'graphite';root.dataset.bg=FP.BGS.some(x=>x[0]===bg)?bg:'planes';const df=FP.store.get('fp-meteo-dirfont');root.dataset.dirf=FP.DIRF.some(x=>x[0]===df)?df:'tektur';root.dataset.dirit=FP.store.get('fp-meteo-dirit')==='0'?'0':'1'};
 FP.looks();
 /* масштаб поля раздела под большой экран, как в АиДП: z = min(ширина/1700, высота/950), не больше 1,45 */
-FP.fit=()=>{let z=Math.min(innerWidth/1700,innerHeight/950);z=z<1.03?1:Math.min(z,1.45);FP.mz=Math.round(z*100)/100;root.style.setProperty('--mz',String(FP.mz))};
+/* масштаб не растёт: на большом мониторе текст и модели того же размера, что на ноутбуке (потолок ширины задан в meteo.css), лишнее место занимает фон */
+FP.fit=()=>{let z=1;FP.mz=Math.round(z*100)/100;root.style.setProperty('--mz',String(FP.mz))};
 FP.mz=1;FP.fit();addEventListener('resize',FP.fit);
 /* холсты моделей в увеличенном поле рисуются в полном разрешении */
 try{const d=Object.getOwnPropertyDescriptor(Window.prototype,'devicePixelRatio')||Object.getOwnPropertyDescriptor(window,'devicePixelRatio');
@@ -383,11 +384,7 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['star','Спокойный перелёт','в истории 1.1 прокрутка только выбирает планету, а камера сама плавно летит к ней с постоянной скоростью, без пролётов мимо спутников.'],
-  ['text','Чище теория','убраны маршрут подраздела, точки у подписей и стрелки, шаг «Итог» без «что дальше».'],
-  ['gloss','Объёмные молекулы','значки газов и аэрозолей в 1.2 стали объёмными.'],
-  ['nav','«На этой странице»','оглавление справа сразу обновляется при смене раздела.'],
-  ['doc','Правовая информация','пункты раскрываются по одному.']];
+  ['full','Одинаковый размер на любом экране','на большом мониторе текст и модели больше не растут: они того же размера, что на ноутбуке, а лишнее место занимает фон.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';
   ov.innerHTML=`<div class="fp-news" role="dialog" aria-modal="true" aria-labelledby="fpNewsT"><h4 id="fpNewsT">Что нового</h4><p class="nv-sub">Версия ${FP.VERSION} от ${FP.VDATE}</p><ul>${FP.NEWS.map(x=>`<li><i aria-hidden="true"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul><button type="button" class="nv-ok">Окей</button></div>`;
