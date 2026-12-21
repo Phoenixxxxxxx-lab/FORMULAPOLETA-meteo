@@ -616,16 +616,29 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
     dimK=mx;scrim.style.opacity=(.3+.7*mx).toFixed(3);const cur=Math.min(NS-1,Math.round(u));dots.forEach((d,i)=>d.classList.toggle('on',i===cur))};
    let curU=0;const sc={ch,upd(p){curU=p*NS;camU=stopOf(curU);capsUpd(camU);hint.style.opacity=(1-ss(0,.03,p)).toFixed(2)}};
    if(hasGL){const R=mkR(ch.querySelector('canvas')),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.005,4000);
-    const V=THREE.Vector3,UP=new V(0,1,0),D2R=Math.PI/180;
+    const V=THREE.Vector3,UP=new V(0,1,0),D2R=Math.PI/180,PHS=matchMedia('(max-width:860px)').matches,AN=Math.min(8,R.capabilities.getMaxAnisotropy());
+    /* карты 4096 – только на ПК и только когда камера подлетает к телу (до этого 2048) */
+    const UPG=[],hiTex=(mat,key,file,o)=>{if(!PHS)UPG.push({mat,key,file,o})};
+    const upgTick=()=>{for(const u of UPG){if(u.done||!u.o.wp)continue;if(C.position.distanceTo(u.o.wp)<u.o.rad*18){u.done=1;TXL.load('assets/space/'+u.file,t=>{t.anisotropy=AN;u.mat[u.key]=t;u.mat.needsUpdate=true})}}};
+    /* формы FPM1 (астероиды и аппараты NASA 3D Resources): int16 координаты, int8 нормали, цвет по группам */
+    const fpm=url=>fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{const dv=new DataView(b),ng=dv.getUint16(8,true),hs=[],G=new THREE.Group(),p4=n=>Math.ceil(n/4)*4;let o=12;
+     for(let i=0;i<ng;i++){hs.push({c:[dv.getUint8(o),dv.getUint8(o+1),dv.getUint8(o+2)],m:dv.getUint8(o+3)/255,r:dv.getUint8(o+4)/255,big:dv.getUint8(o+5),nv:dv.getUint32(o+8,true),ni:dv.getUint32(o+12,true)});o+=16}
+     for(const h of hs){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Int16Array(b,o,h.nv*3),3,true));o+=p4(h.nv*6);
+      g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(b,o,h.nv*3),3,true));o+=p4(h.nv*3);
+      g.setIndex(new THREE.BufferAttribute(h.big?new Uint32Array(b,o,h.ni):new Uint16Array(b,o,h.ni),1));o+=p4(h.ni*(h.big?4:2));
+      G.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(`rgb(${h.c.join(',')})`),metalness:h.m,roughness:h.r,side:THREE.DoubleSide})))}
+     return G});
     {const n=7000,g=new THREE.BufferGeometry(),a=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,r=900+Math.random()*300,q=Math.sqrt(1-u*u);a.set([q*Math.cos(t)*r,u*r,q*Math.sin(t)*r],i*3);const b=.4+Math.random()*.6,w=Math.random();c.set([b*(.85+w*.15),b*(.9+w*.1),b],i*3)}
      g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));S.add(new THREE.Points(g,new THREE.PointsMaterial({size:1.5,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:.85})))}
+    {const mw=new THREE.Mesh(new THREE.SphereGeometry(1500,64,32),new THREE.MeshBasicMaterial({map:ld(PHS?'milkyway-2048.webp':'milkyway-4096.webp'),side:THREE.BackSide,depthWrite:false,color:new THREE.Color(.42,.42,.46)}));mw.rotation.set(.5,0,1.05);mw.renderOrder=-1;S.add(mw)}
     S.add(new THREE.AmbientLight(0xffffff,.05));S.add(new THREE.PointLight(0xfff4e6,1.45,0,0));
-    const sun=new THREE.Mesh(new THREE.SphereGeometry(5,96,64),new THREE.MeshBasicMaterial({map:ld('sun-1024.webp'),color:new THREE.Color(1.5,1.3,1.1)}));S.add(sun);
+    const sun=new THREE.Mesh(new THREE.SphereGeometry(5,96,64),new THREE.MeshBasicMaterial({map:ld('sun-2048.webp'),color:new THREE.Color(1.5,1.3,1.1)}));S.add(sun);
     {const g1=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,240,200,1)','rgba(255,180,70,.5)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));g1.scale.set(28,28,1);S.add(g1);
      const g2=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,200,120,.35)','rgba(255,150,60,.12)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));g2.scale.set(80,80,1);S.add(g2)}
     const sg=(r,n)=>new THREE.SphereGeometry(r,n,Math.round(n*.66));
-    const PLN=[['Меркурий',11,-40,.45,'mercury-1024.webp'],['Венера',16,35,.85,null],['Земля',23,-25,1,'E'],['Марс',30,8,.6,'mars-1024.webp'],
-     ['Юпитер',55,-12,3.1,'jupiter-1024.webp'],['Сатурн',72,10,2.6,'saturn-1024.webp'],['Уран',88,-14,1.6,'uranus-1024.webp'],['Нептун',100,8,1.55,'neptune-1024.webp']];
+    const PLN=[['Меркурий',11,-40,.45,'mercury'],['Венера',16,35,.85,'venus'],['Земля',23,-25,1,'E'],['Марс',30,8,.6,'mars'],
+     ['Юпитер',55,-12,3.1,'jupiter'],['Сатурн',72,10,2.6,'saturn'],['Уран',88,-14,1.6,'uranus'],['Нептун',100,8,1.55,'neptune']];
+    const HI4={mercury:1,venus:1,mars:1,jupiter:1,saturn:1},NRM={mercury:'mercury-n-2048.webp'};
     const TILT={Меркурий:0,Венера:.05,Земля:.41,Марс:.44,Юпитер:0,Сатурн:.47,Уран:1.71,Нептун:.49};
     /* спутники: [название, планета, текстура, радиус, расстояние в радиусах планеты, угол, наклон орбиты] */
     const MOONS=[['Тритон','Нептун','triton-1024.webp',.3,3.1,70,.3],['Титания','Уран','titania-512.webp',.2,3.2,-60,0],['Титан','Сатурн','titan-512.webp',.42,3.9,62,0],['Энцелад','Сатурн','enceladus-1024.webp',.12,2.75,-70,0],
@@ -634,24 +647,32 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
     PLN.forEach(([nm,r,ang,rad,tx],i)=>{const a=ang*D2R,pos=new V(Math.cos(a)*r,0,Math.sin(a)*r);
      S.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:241},(_,j)=>new V(Math.cos(j/240*Math.PI*2)*r,0,Math.sin(j/240*Math.PI*2)*r))),orbM));
      const g=new THREE.Group();g.position.copy(pos);S.add(g);const tl=new THREE.Group();tl.rotation.z=TILT[nm];g.add(tl);let m;
-     if(tx==='E'){m=new THREE.Mesh(sg(rad,160),new THREE.MeshStandardMaterial({map:earthTex(),roughness:.8,metalness:0}));
-      const cl=new THREE.Mesh(sg(rad*1.008,128),new THREE.MeshStandardMaterial({map:cloudTex(),transparent:true,opacity:.8,depthWrite:false,roughness:1}));m.add(cl);m.userData.cl=cl;
+     if(tx==='E'){/* Земля: Blue Marble, рельеф и блеск океана, огни городов на ночной стороне, облака (Solar System Scope) */
+      const em=new THREE.MeshStandardMaterial({map:earthTex(),normalMap:ld('earth-n-2048.webp'),normalScale:new THREE.Vector2(.7,.7),roughnessMap:ld('earth-rough-2048.webp'),roughness:1,metalness:0});
+      em.onBeforeCompile=sh=>{sh.uniforms.nMap={value:ld('earth-night-2048.webp')};sh.fragmentShader='uniform sampler2D nMap;\n'+sh.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',
+       '{vec3 sv=normalize((viewMatrix*vec4(0.,0.,0.,1.)).xyz+vViewPosition);float nd=dot(normalize(vNormal),sv);outgoingLight+=texture2D(nMap,vUv).rgb*vec3(1.,.82,.55)*smoothstep(.08,-.22,nd)*1.2;}\ngl_FragColor = vec4( outgoingLight, diffuseColor.a );')};
+      m=new THREE.Mesh(sg(rad,160),em);
+      const cm=new THREE.MeshStandardMaterial({color:0xffffff,alphaMap:ld('earth-clouds-2048.webp'),transparent:true,opacity:.95,depthWrite:false,roughness:1});
+      const cl=new THREE.Mesh(sg(rad*1.008,128),cm);m.add(cl);m.userData.cl=cl;
+      hiTex(em,'map','earth-4096.webp',{get wp(){return P['Земля']&&P['Земля'].wp},rad});hiTex(cm,'alphaMap','earth-clouds-4096.webp',{get wp(){return P['Земля']&&P['Земля'].wp},rad});
       g.add(new THREE.Mesh(sg(rad*1.04,96),fresnel(0x5fb0ff,3.2,1.5)));
-     }else m=new THREE.Mesh(sg(rad,rad>2?160:96),new THREE.MeshStandardMaterial({map:tx?ld(tx):tex(512,256,bands([[236,214,170],[222,194,146],[248,236,206]],4,2.2)),roughness:1,metalness:0}));
+     }else{const mt=new THREE.MeshStandardMaterial({map:ld(tx+'-2048.webp'),roughness:1,metalness:0});if(NRM[tx]){mt.normalMap=ld(NRM[tx]);mt.normalScale=new THREE.Vector2(.8,.8)}
+      if(tx==='uranus')mt.color=new THREE.Color(.78,.95,.97);m=new THREE.Mesh(sg(rad,rad>2?160:96),mt);if(HI4[tx])hiTex(mt,'map',tx+'-4096.webp',{wp:pos,rad})}
      tl.add(m);P[nm]={g,tl,m,wp:pos.clone(),rad,spin:nm==='Юпитер'||nm==='Земля'?0:.05+.03*(i%3)};
      if(nm==='Венера')g.add(new THREE.Mesh(sg(rad*1.05,64),fresnel(0xffe2a8,2.6,.9)));
      if(nm==='Марс')g.add(new THREE.Mesh(sg(rad*1.04,64),fresnel(0xffb38a,3,.6)));
      if(nm==='Уран'||nm==='Нептун')g.add(new THREE.Mesh(sg(rad*1.04,64),fresnel(nm==='Уран'?0x9fe8f0:0x7fa4ff,3,.8)));
      if(nm==='Сатурн'){const ri=rad*1.284,ro=rad*2.353,rg=new THREE.RingGeometry(ri,ro,256,1),uv=rg.attributes.uv,ps=rg.attributes.position,v=new V();
       for(let j=0;j<uv.count;j++){v.fromBufferAttribute(ps,j);uv.setXY(j,(v.length()-ri)/(ro-ri),.5)}
-      const ring=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({map:ld('saturn-ring-2048.webp'),transparent:true,side:THREE.DoubleSide,depthWrite:false,color:new THREE.Color(.95,.9,.82)}));ring.rotation.x=-Math.PI/2;tl.add(ring)}
+      const ring=new THREE.Mesh(rg,new THREE.MeshBasicMaterial({map:ld('saturn-rings-2048.png'),transparent:true,side:THREE.DoubleSide,depthWrite:false,color:new THREE.Color(1.45,1.38,1.25)}));ring.rotation.x=-Math.PI/2;tl.add(ring)}
      items.push({t:nm,o:g,ks:[0]})});
     MOONS.forEach(([nm,pl,tx,r,dd,ang,inc])=>{const o=P[pl],piv=new THREE.Group();piv.rotation.x=inc;(pl==='Сатурн'||pl==='Уран'?o.tl:o.g).add(piv);
-     const m=new THREE.Mesh(sg(r,96),new THREE.MeshStandardMaterial({map:ld(tx),roughness:1,metalness:0}));const a=Math.atan2(-o.wp.z,-o.wp.x)-ang*D2R;m.position.set(Math.cos(a)*o.rad*dd,0,Math.sin(a)*o.rad*dd);piv.add(m);
+     const mt=new THREE.MeshStandardMaterial({map:ld(nm==='Луна'?'moon-2048.webp':tx),roughness:1,metalness:0});if(nm==='Луна'){mt.normalMap=ld('moon-n-2048.webp');mt.normalScale=new THREE.Vector2(.9,.9)}
+     const m=new THREE.Mesh(sg(r,nm==='Луна'?128:96),mt);const a=Math.atan2(-o.wp.z,-o.wp.x)-ang*D2R;m.position.set(Math.cos(a)*o.rad*dd,0,Math.sin(a)*o.rad*dd);piv.add(m);
      if(nm==='Титан')m.add(new THREE.Mesh(sg(r*1.09,64),fresnel(0xffb04a,2.2,1.4)));
-     P[nm]={g:m,m,wp:new V(),rad:r,spin:.02,moon:1};const ks=SPACE.map((s,i)=>s.kf&&s.kf.some(k=>k[0]===nm||k[0]===pl)?i:-1).filter(i=>i>=0);items.push({t:nm,o:m,ks})});
+     P[nm]={g:m,m,wp:new V(),rad:r,spin:.02,moon:1};if(nm==='Луна')hiTex(mt,'map','moon-4096.webp',P[nm]);const ks=SPACE.map((s,i)=>s.kf&&s.kf.some(k=>k[0]===nm||k[0]===pl)?i:-1).filter(i=>i>=0);items.push({t:nm,o:m,ks})});
     items.push({t:'Солнце',o:sun,ks:[0]});
-    const J=P['Юпитер'],GU=.4775,GV=.799,sL=new V(-Math.cos(2*Math.PI*GU)*Math.sin(Math.PI*GV),Math.cos(Math.PI*GV),Math.sin(2*Math.PI*GU)*Math.sin(Math.PI*GV));
+    const J=P['Юпитер'],GU=.36,GV=.6,sL=new V(-Math.cos(2*Math.PI*GU)*Math.sin(Math.PI*GV),Math.cos(Math.PI*GV),Math.sin(2*Math.PI*GU)*Math.sin(Math.PI*GV));
     {const o=new THREE.Object3D();o.position.copy(sL).multiplyScalar(J.rad*1.01);J.m.add(o);items.push({t:'Большое Красное Пятно',o,ks:[4]})}
     const EA=P['Земля'],eL=new V(-Math.cos(2*Math.PI*.6)*Math.sin(Math.PI*.27),Math.cos(Math.PI*.27),Math.sin(2*Math.PI*.6)*Math.sin(Math.PI*.27));
     const q1=new THREE.Quaternion(),q2=new THREE.Quaternion(),cd=new V(),s1=new V(),tg=new V();
@@ -659,7 +680,7 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
      const es=Math.asin(clamp(s1.y,-1,1)),ec=Math.asin(clamp(cd.y,-1,1)),e2=es+(ec-es)*keep,hl=Math.hypot(s1.x,s1.z)||1;tg.set(s1.x/hl*Math.cos(e2),Math.sin(e2),s1.z/hl*Math.cos(e2));
      q2.setFromUnitVectors(s1,tg);o.m.quaternion.multiplyQuaternions(q2,q1)};
     /* ---- пояс астероидов: три уровня детализации ---- */
-    const CA=-62*D2R,CR=40,belt=[];let rs=7;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+    const CA=-62*D2R,CR=40,belt=[],heroM=[];let rs=7;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
     const cer=new THREE.Mesh(sg(.34,128),new THREE.MeshStandardMaterial({map:ld('ceres-512.webp'),roughness:1}));cer.position.set(Math.cos(CA)*CR,.1,Math.sin(CA)*CR);S.add(cer);
     P['Церера']={g:cer,m:cer,wp:cer.position.clone(),rad:.34,spin:.03};items.push({t:'Церера – карликовая планета',o:cer,ks:[5]});
     {const bl=new THREE.Object3D();bl.position.set(Math.cos(2.6)*40,0,Math.sin(2.6)*40);S.add(bl);items.push({t:'Пояс астероидов',o:bl,ks:[0]})}
@@ -693,20 +714,26 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
       E3.set(rnd()*6.3,rnd()*6.3,rnd()*6.3);Q.setFromEuler(E3);SV.set(s,s,s);M4.compose(PV,Q,SV);mid.setMatrixAt(i,M4)}
      S.add(mid);belt.push(mid);
      /* крупные подробные глыбы у самой траектории */
-     const heroG=[0,1,2,3].map(k=>rockGeo(20+k*7,200,140,9,1));
+     const heroG=[0,1,2,3].map(k=>rockGeo(20+k*7,200,140,9,1));heroM.length=0;
      [[.1,.9,.34],[.28,-.8,.26],[.45,.55,.16],[.58,-.42,.12],[.74,.38,.08],[.18,2.2,.6],[.38,-1.9,.5],[.88,-.35,.05],[.66,1.2,.3]].forEach(([t,side,s],k)=>{
       const p0=bPath.getPoint(t),tn=bPath.getTangent(t),sd=tn.clone().cross(UP).normalize();const m=new THREE.Mesh(heroG[k%4],rockMV);
-      m.position.copy(p0).addScaledVector(sd,side).addScaledVector(UP,(rnd()-.5)*.5);m.scale.setScalar(s);m.rotation.set(rnd()*6,rnd()*6,rnd()*6);m.userData.rs=(rnd()-.5)*.08;S.add(m);belt.push(m)})
+      m.position.copy(p0).addScaledVector(sd,side).addScaledVector(UP,(rnd()-.5)*.5);m.scale.setScalar(s);m.rotation.set(rnd()*6,rnd()*6,rnd()*6);m.userData.rs=(rnd()-.5)*.08;S.add(m);belt.push(m);heroM.push(m)})
      const dc=document.createElement('canvas');dc.width=dc.height=32;{const g=dc.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.5,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,32,32)}
      const n=9000,g=new THREE.BufferGeometry(),a=new Float32Array(n*3);for(let i=0;i<n;i++){const r=36+rnd()*9,t=rnd()*Math.PI*2;a.set([Math.cos(t)*r,(rnd()-.5)*1.8,Math.sin(t)*r],i*3)}
      g.setAttribute('position',new THREE.BufferAttribute(a,3));const dp=new THREE.Points(g,new THREE.PointsMaterial({size:.05,map:new THREE.CanvasTexture(dc),color:0x8f887c,transparent:true,opacity:.6,depthWrite:false}));S.add(dp);belt.push(dp)}
+    /* при подлёте к поясу и к Марсу подгружаются формы NASA: глыбы получают формы реальных астероидов, аппараты – свои модели */
+    let ldA=0,ldC=0;const AST=['eros','itokawa','bennu','toutatis','geographos','kleopatra','golevka','mithra'];
+    const rockR=new THREE.MeshStandardMaterial({color:0x8d867b,roughness:.96,metalness:0,side:THREE.DoubleSide});
+    const loadAst=()=>{ldA=1;Promise.all(AST.map(n=>fpm('assets/space/3d/ast-'+n+'.fpm').catch(()=>null))).then(gs=>{const ok=gs.filter(Boolean);if(!ok.length)return;
+     heroM.forEach((m,k)=>{const g=ok[k%ok.length].children[0].geometry;m.geometry=g;m.material=rockR})})};
+    const CRF=[];const loadCraft=()=>{ldC=1;CRF.forEach(([g,f,s,rot])=>fpm('assets/space/3d/craft-'+f+'.fpm').then(M=>{g.children.forEach(c=>c.visible=false);M.scale.setScalar(s);if(rot)M.rotation.set(...rot);g.add(M)}).catch(()=>{}))};
     const craft=(t,pos,ks)=>{const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0xd8d8d8,metalness:.6,roughness:.4}),pm=new THREE.MeshStandardMaterial({color:0x2a3a66,metalness:.3,roughness:.5});
      g.add(new THREE.Mesh(new THREE.BoxGeometry(.18,.12,.12),m));g.add(new THREE.Mesh(new THREE.BoxGeometry(.5,.01,.14),pm));const d=new THREE.Mesh(new THREE.CylinderGeometry(.1,.02,.06,16,1,true),m);d.position.y=.1;g.add(d);
      g.position.copy(pos);S.add(g);items.push({t,o:g,ks});return g};
     const E=P['Земля'].wp;
-    craft('Солнечный зонд «Паркер»',new V(8.4,.7,-2.2),[7]).scale.setScalar(.6);
-    craft('Аппараты на орбите Марса',P['Марс'].wp.clone().add(new V(.75,.35,.55)),[6]).scale.setScalar(.25);
-    const iss=craft('МКС',E.clone(),[8]);iss.scale.setScalar(.06);
+    {const g=craft('Солнечный зонд «Паркер»',new V(8.4,.7,-2.2),[7]);g.scale.setScalar(.6);CRF.push([g,'parker',.32,[0,0,-.4]])}
+    {const g=craft('Аппараты на орбите Марса',P['Марс'].wp.clone().add(new V(.75,.35,.55)),[6]);g.scale.setScalar(.25);CRF.push([g,'mro',.34,[.3,.8,0]])}
+    const iss=craft('МКС',E.clone(),[8]);iss.scale.setScalar(.06);CRF.push([iss,'iss',.4,[.4,0,.2]]);
     const geo=[];for(let i=0;i<8;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color:0xC6F432}));S.add(s);geo.push(s)}
     items.push({t:'Метеоспутники',o:geo[2],ks:[8]});
     const lbs=lblLayer(ch.querySelector('.lbls'),items);
@@ -730,7 +757,7 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
      {const fd=Math.sin(drift)*.5+.5,A=view(FL.from,fd),B=view(FL.to,fd),e=sm5(FL.q),dd=A.pos.distanceTo(B.pos);
       if(FL.q>=1){C.position.copy(B.pos);lk.copy(B.look)}
       else{C.position.lerpVectors(A.pos,B.pos,e);C.position.y+=Math.sin(Math.PI*e)*Math.min(22,dd*.14);lk.lerpVectors(A.look,B.look,ss(0,.7,e))}}
-     C.lookAt(lk);{const bf=ss(3.3,3.7,camU)*(1-ss(6.6,7.5,camU));belt.forEach(b=>{b.visible=bf>.01;const m=b.material;if(m){if(m.userData.o0===undefined){m.userData.o0=m.opacity;m.transparent=true}m.opacity=m.userData.o0*bf}if(b.userData.rs)b.rotation.y+=dt*b.userData.rs})}
+     C.lookAt(lk);upgTick();if(!ldA&&camU>2.6)loadAst();if(!ldC&&camU>3.6)loadCraft();{const bf=ss(3.3,3.7,camU)*(1-ss(6.6,7.5,camU));belt.forEach(b=>{b.visible=bf>.01;const m=b.material;if(m){if(m.userData.o0===undefined){m.userData.o0=m.opacity;m.transparent=true}m.opacity=m.userData.o0*bf}if(b.userData.rs)b.rotation.y+=dt*b.userData.rs})}
      sun.rotation.y+=dt*.01;EA.m.userData.cl.rotation.y+=dt*.012;
      aim(J,sL,.55,.25);aim(EA,eL,.6,.35+Math.sin(t*.05)*.15);
      const ia=t*.35;iss.position.copy(E).add(new V(Math.cos(ia)*1.1,Math.sin(ia)*.3,Math.sin(ia)*1.1));
@@ -751,8 +778,8 @@ const s11={id:'s11',n:'1.1',title:'Общие сведения об атмосф
     for(let i=0;i<12;i++){const a=i/12*Math.PI*2,tk=new THREE.Mesh(new THREE.BoxGeometry(.04,.5,.04),gold);tk.position.set(Math.cos(a)*5.05,0,Math.sin(a)*5.05);const w=new THREE.Group();w.add(tk);w.rotation.x=.41;G.add(w)}
     const ax=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,12,8),gold);ax.rotation.z=.41;G.add(ax);
     const earth=new THREE.Mesh(new THREE.SphereGeometry(.7,48,32),new THREE.MeshStandardMaterial({map:earthTex(),roughness:.8}));G.add(earth);
-    const sunA=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),new THREE.MeshBasicMaterial({map:ld('sun-1024.webp'),color:new THREE.Color(1.4,1.2,1)}));const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,220,150,1)','rgba(255,170,60,.4)'),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));sg.scale.set(3.4,3.4,1);sunA.add(sg);G.add(sunA);
-    const venT=tex(512,256,bands([[236,214,170],[222,194,146],[248,236,206]],4,2.2));const pls=[[1.6,'mercury-1024.webp',.14],[2.4,venT,.2],[3.6,'mars-1024.webp',.17],[4.3,'jupiter-1024.webp',.3]].map(([r,c,s])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(s,48,32),new THREE.MeshStandardMaterial({map:typeof c==='string'?ld(c):c,roughness:.9}));G.add(m);const o=new THREE.Mesh(new THREE.TorusGeometry(r,.012,6,128),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25}));o.rotation.x=Math.PI/2;G.add(o);return {m,r,o}});
+    const sunA=new THREE.Mesh(new THREE.SphereGeometry(.55,48,32),new THREE.MeshBasicMaterial({map:ld('sun-2048.webp'),color:new THREE.Color(1.4,1.2,1)}));const sg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,220,150,1)','rgba(255,170,60,.4)'),blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));sg.scale.set(3.4,3.4,1);sunA.add(sg);G.add(sunA);
+    const pls=[[1.6,'mercury-2048.webp',.14],[2.4,'venus-2048.webp',.2],[3.6,'mars-2048.webp',.17],[4.3,'jupiter-2048.webp',.3]].map(([r,c,s])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(s,48,32),new THREE.MeshStandardMaterial({map:typeof c==='string'?ld(c):c,roughness:.9}));G.add(m);const o=new THREE.Mesh(new THREE.TorusGeometry(r,.012,6,128),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.25}));o.rotation.x=Math.PI/2;G.add(o);return {m,r,o}});
     const earthOrb=new THREE.Mesh(new THREE.TorusGeometry(3,.014,6,128),new THREE.MeshBasicMaterial({color:0xC6F432,transparent:true,opacity:0}));earthOrb.rotation.x=Math.PI/2;G.add(earthOrb);
     let dragX=0,tgX=0;cvA.addEventListener('pointermove',e=>{const r=cvA.getBoundingClientRect();tgX=((e.clientX-r.left)/r.width-.5)*.8});
     arm=(p,t)=>{fit(R,C,st);{const wide=C.aspect>.9,ox=wide?-5.2:0;C.position.set(ox,wide?3.2:4.5,wide?15:22);C.lookAt(ox,wide?0:-1.6,0)}const k=ss(.83,.95,p);dragX+=(tgX-dragX)*.05;G.rotation.y=t*.12+dragX;G.rotation.x=.15;
