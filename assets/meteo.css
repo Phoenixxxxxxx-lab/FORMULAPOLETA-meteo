@@ -1079,3 +1079,7 @@ html.fp-topic:not(.lecture):not(.pane-fs):not(.no-pat) .work{max-width:1240px;ma
 
 /* 3.21: светлой темы нет – переключатель скрыт */
 #themeBtn,.theme-sw{display:none!important}
+
+/* 3.23: полоса вкладок окна инструментов не сжимается, когда список длинный */
+.fp-dlg-tabs,.fp-dlg-top{flex:none}
+.fp-dlg-body{flex:1 1 auto;min-height:0}
