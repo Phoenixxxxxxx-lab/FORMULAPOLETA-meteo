@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.20';FP.VDATE='21.12.2026';FP.VTIME='17:12'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.21';FP.VDATE='21.12.2026';FP.VTIME='18:05'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -40,7 +40,8 @@ try{const d=Object.getOwnPropertyDescriptor(Window.prototype,'devicePixelRatio')
  ['blur','focus','visibilitychange'].forEach(e=>addEventListener(e,sync))}
 
 /* тема: тёмная основная, светлая по выбору; ключ общий с основным сайтом */
-if (FP.store.get('fp-theme') === 'light') root.dataset.theme = 'light';
+/* светлой темы нет: оформление только тёмное, сохранённое значение fp-theme не используется и не меняется */
+delete root.dataset.theme;
 
 /* ---------- физика МСА (ГОСТ 4401-81) ---------- */
 const T0=288.15,P0=101325,L=0.0065,R=287.05287,G=9.80665,K=1.4,H11=11000,T11=216.65;
@@ -384,7 +385,8 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['glass','Модели в светлой теме','цвета молекул и линий в моделях больше не пропадают при открытии страницы в светлой теме.'],
+  ['star','Только тёмное оформление','светлая тема убрана, переключателя в шапке больше нет.'],
+  ['glass','Модели в тёмной теме','цвета молекул и линий в моделях всегда на месте.'],
   ['full','Размер как на ноутбуке','на большом мониторе текст и модели не растут.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';

@@ -1076,3 +1076,6 @@ html.fp-topic:not(.lecture):not(.pane-fs):not(.no-pat) .work{max-width:1240px;ma
 @media (min-width:1400px){
   html.fp-has-toc:not(.lecture):not(.pane-fs):not(.no-pat) .fp-toc{right:max(18px,calc((100vw - 290px - 1240px) / 2 + 18px))}
 }
+
+/* 3.21: светлой темы нет – переключатель скрыт */
+#themeBtn,.theme-sw{display:none!important}
