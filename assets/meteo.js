@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const FP = window.FP = {};
-FP.VERSION='3.24';FP.VDATE='30.12.2026';FP.VTIME='01:24'; /* номер выпуска: поднимать при каждой выкладке */
+FP.VERSION='3.25';FP.VDATE='31.12.2026';FP.VTIME='02:48'; /* номер выпуска: поднимать при каждой выкладке */
 const root = document.documentElement;
 root.classList.add('js');
 
@@ -385,7 +385,7 @@ const NI={glass:'<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 10
   back:'<path d="M10 6l-6 6 6 6M4 12h16"/>',
   plan:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'};
 FP.NEWS=[
-  ['star','Свой значок вкладки','у метеорологии теперь лаймовый значок без фона.'],
+  ['star','Свой значок вкладки','у метеорологии теперь лаймовый значок без фона, он сам подстраивается под светлую и тёмную вкладку.'],
   ['gloss','Глоссарий и поиск','вкладки «Поиск – Глоссарий – Мой прогресс – Калькулятор» больше не уходят под край окна.']];
 FP.news=()=>{const K='fp-meteo-news-seen';if(FP.store.get(K)===FP.VERSION)return;
   const ov=document.createElement('div');ov.className='fp-news-ov';

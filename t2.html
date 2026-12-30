@@ -10,6 +10,27 @@
 <link rel="icon" href="assets/favicon-48.png?v=2" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>
+/* значок вкладки в цвет темы браузера: светлый на тёмной вкладке, тёмный на светлой; меняется без перезагрузки */
+(function () {
+  if (!window.matchMedia) return;
+  var q = matchMedia('(prefers-color-scheme: dark)'), was = null;
+  function f() {
+    if (q.matches === was) return;
+    var l = document.querySelector('link[rel="icon"][type="image/svg+xml"]'); if (!l) return;
+    was = q.matches;
+    var h = l.getAttribute('href'), d = was, n = h.indexOf('data:') === 0
+      ? h.replace(/%40media%20.*?%7B/, '%40media%20' + (d ? 'all' : 'not%20all') + '%7B')
+      : h.replace(/favicon(-dark|-light)?\.svg/, d ? 'favicon-dark.svg' : 'favicon-light.svg');
+    if (n === h) return;
+    var c = l.cloneNode(); c.setAttribute('href', n); l.parentNode.replaceChild(c, l);
+  }
+  f();
+  if (q.addEventListener) q.addEventListener('change', f); else if (q.addListener) q.addListener(f);
+  document.addEventListener('visibilitychange', f);
+  setInterval(f, 5000); /* фоновая вкладка событие смены темы не получает */
+})();
+</script>
 <meta name="theme-color" content="#0B0B0C">
 <link rel="stylesheet" href="assets/meteo.css">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{if(window.FP)FP.typeset(document.body)})}}};</script>
